@@ -396,7 +396,7 @@ fun ReaderScreen(book: Book, onBack: () -> Unit) {
             } else {
                 PagesView(book, fg, { p, l -> progress = p; label = l }, { chrome = !chrome })
             }
-            box.AnimatedVisibility(
+            TopChrome(
                 visible = chrome,
                 modifier = Modifier.align(Alignment.TopCenter),
                 enter = fadeIn() + slideInVertically { -it },
@@ -423,4 +423,15 @@ fun ReaderScreen(book: Book, onBack: () -> Unit) {
         }
         StatusLine(progress, label, fg, accent)
     }
+}
+
+@Composable
+fun TopChrome(
+    visible: Boolean,
+    modifier: Modifier,
+    enter: androidx.compose.animation.EnterTransition,
+    exit: androidx.compose.animation.ExitTransition,
+    content: @Composable () -> Unit
+) {
+    AnimatedVisibility(visible = visible, modifier = modifier, enter = enter, exit = exit) { content() }
 }
