@@ -69,7 +69,7 @@ object Library {
             val a = JSONArray(f.readText())
             (0 until a.length()).map {
                 val o = a.getJSONObject(it)
-                Book(o.getString("id"), o.getString("title"), o.optString("author", ""),
+                Book(o.getString("id"), cleanTitle(o.getString("title")), o.optString("author", ""),
                     o.getString("file"), o.optString("format", "epub"),
                     o.optBoolean("cover", false), o.optString("src", ""))
             }.filter { it.format in FORMATS && valid(c, it) }
@@ -102,7 +102,7 @@ object Library {
         val ext = f.extension.lowercase()
         val dest = File(File(c.filesDir, "books").apply { mkdirs() }, "$id.$ext")
         try { f.copyTo(dest, overwrite = true) } catch (e: Exception) { return null }
-        var title = f.nameWithoutExtension
+        var title = cleanTitle(f.nameWithoutExtension)
         var author = ""
         var cover: Bitmap? = null
         try {
@@ -201,4 +201,11 @@ private fun cbzCover(f: File): Bitmap? = ZipFile(f).use { z ->
         .filter { !it.isDirectory && it.name.substringAfterLast('.').lowercase() in exts }
         .minByOrNull { it.name }
     if (e == null) null else decodeScaled(z.getInputStream(e).use { it.readBytes() })
+}
+
+fun cleanTitle(s: String): String {
+    val t = s.trim()
+    if (t.contains(' ')) return t
+    val r = t.replace('_', ' ').replace('-', ' ').replace(Regex("\\s+"), " ").trim()
+    return if (r.isEmpty()) t else r.replaceFirstChar { it.uppercase() }
 }
