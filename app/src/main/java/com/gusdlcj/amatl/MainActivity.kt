@@ -288,7 +288,6 @@ fun SettingRow(icon: ImageVector, title: String, subtitle: String, onClick: (() 
         }
     }
 }
-EOFcat >> app/src/main/java/com/gusdlcj/amatl/MainActivity.kt <<'EOF'
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit, go: (String) -> Unit) {
