@@ -390,13 +390,13 @@ fun ReaderScreen(book: Book, onBack: () -> Unit) {
         Modifier.fillMaxSize().background(bg)
             .windowInsetsPadding(WindowInsets.displayCutout)
     ) {
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) { val box = this
             if (book.format == "epub") {
                 EpubView(book, bg, fg, { p, l -> progress = p; label = l }, { chrome = !chrome })
             } else {
                 PagesView(book, fg, { p, l -> progress = p; label = l }, { chrome = !chrome })
             }
-            AnimatedVisibility(
+            box.AnimatedVisibility(
                 visible = chrome,
                 modifier = Modifier.align(Alignment.TopCenter),
                 enter = fadeIn() + slideInVertically { -it },
