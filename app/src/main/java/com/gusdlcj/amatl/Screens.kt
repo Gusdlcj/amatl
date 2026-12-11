@@ -31,7 +31,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
-fun LibraryScreen(books: List<Book>, onScan: () -> Unit, onDelete: (Book) -> Unit) {
+fun LibraryScreen(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, onDelete: (Book) -> Unit) {
     var toDelete by remember { mutableStateOf<Book?>(null) }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
@@ -49,7 +49,7 @@ fun LibraryScreen(books: List<Book>, onScan: () -> Unit, onDelete: (Book) -> Uni
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                     contentPadding = PaddingValues(bottom = 96.dp)
                 ) {
-                    items(books, key = { it.id }) { b -> BookCard(b) { toDelete = b } }
+                    items(books, key = { it.id }) { b -> BookCard(b, { onOpen(b) }) { toDelete = b } }
                 }
             }
         }
@@ -73,12 +73,12 @@ fun LibraryScreen(books: List<Book>, onScan: () -> Unit, onDelete: (Book) -> Uni
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun BookCard(book: Book, onLong: () -> Unit) {
+fun BookCard(book: Book, onOpen: () -> Unit, onLong: () -> Unit) {
     val ctx = LocalContext.current
     val cover = remember(book.id) {
         if (book.hasCover) BitmapFactory.decodeFile(Library.coverFile(ctx, book).path)?.asImageBitmap() else null
     }
-    Column(Modifier.combinedClickable(onClick = { }, onLongClick = onLong)) {
+    Column(Modifier.combinedClickable(onClick = onOpen, onLongClick = onLong)) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(0.68f)
                 .clip(RoundedCornerShape(10.dp))

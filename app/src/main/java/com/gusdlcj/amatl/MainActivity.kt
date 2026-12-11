@@ -8,7 +8,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.*
@@ -16,6 +21,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +49,33 @@ fun openUrl(c: Context, url: String) {
 private data class Tab(val label: String, val icon: ImageVector)
 
 @Composable
+private fun FloatingNav(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, accent: Color, fg: Color, bg: Color) {
+    val shape = RoundedCornerShape(32.dp)
+    Box(Modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Row(
+            Modifier.fillMaxWidth().shadow(6.dp, shape).clip(shape).background(bg)
+                .border(1.dp, fg.copy(alpha = 0.14f), shape).padding(6.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            tabs.forEachIndexed { i, t ->
+                val sel = i == selected
+                val fill by animateColorAsState(
+                    if (sel) accent.copy(alpha = 0.16f) else Color.Transparent, label = "tabfill")
+                val tint = if (sel) accent else fg.copy(alpha = 0.65f)
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(26.dp)).background(fill)
+                        .clickable { onSelect(i) }.padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(t.icon, t.label, tint = tint)
+                    Text(t.label, color = tint, style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun AmatlApp() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -50,6 +84,7 @@ fun AmatlApp() {
     var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
     var tab by remember { mutableStateOf(0) }
     var screen by remember { mutableStateOf("main") }
+    var reading by remember { mutableStateOf<Book?>(null) }
     var books by remember { mutableStateOf(Library.load(ctx)) }
 
     val accent = if (dark) Color(0xFFE07A5F) else Color(0xFFB23A22)
@@ -83,23 +118,7 @@ fun AmatlApp() {
             containerColor = bg,
             bottomBar = {
                 if (screen == "main") {
-                    NavigationBar(containerColor = bg) {
-                        tabs.forEachIndexed { i, t ->
-                            NavigationBarItem(
-                                selected = tab == i,
-                                onClick = { tab = i },
-                                icon = { Icon(t.icon, contentDescription = t.label) },
-                                label = { Text(t.label) },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = accent,
-                                    selectedTextColor = accent,
-                                    indicatorColor = accent.copy(alpha = 0.15f),
-                                    unselectedIconColor = fg.copy(alpha = 0.6f),
-                                    unselectedTextColor = fg.copy(alpha = 0.6f)
-                                )
-                            )
-                        }
-                    }
+                    FloatingNav(tabs, tab, { tab = it }, accent, fg, bg)
                 }
             }
         ) { padding ->
@@ -109,12 +128,20 @@ fun AmatlApp() {
                     label = "nav"
                 ) { key ->
                     when (key) {
-                        "main:0" -> LibraryScreen(books, { screen = "scan" }) { b ->
+                        "main:0" -> LibraryScreen(
+                            books,
+                            { screen = "scan" },
+                            { b -> reading = b; screen = "reader" }
+                        ) { b ->
                             Library.delete(ctx, b)
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
                         "main:3" -> ProfileScreen(books.size) { screen = "settings" }
+                        "reader" -> {
+                            val b = reading
+                            if (b != null) ReaderScreen(b) { screen = "main" }
+                        }
                         "scan" -> ScanScreen({ screen = "main" }) { picked ->
                             scope.launch {
                                 val added = withContext(Dispatchers.IO) {
