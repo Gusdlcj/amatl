@@ -259,6 +259,7 @@ fun openPages(f: File, fmt: String): PageSource? = try {
     }
 } catch (e: Exception) { null }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun PagesView(book: Book, fg: Color, onProgress: (Float, String) -> Unit, onTap: () -> Unit) {
     val ctx = LocalContext.current
@@ -267,7 +268,7 @@ fun PagesView(book: Book, fg: Color, onProgress: (Float, String) -> Unit, onTap:
     val progressCb by rememberUpdatedState(onProgress)
     val tapCb by rememberUpdatedState(onTap)
     val scope = rememberCoroutineScope()
-    DisposableEffect(src) { onDispose { src?.close() } }
+    DisposableEffect(src) { onDispose { src?.close?.invoke() } }
     if (src == null || src.count == 0) {
         Text("No se pudo abrir este archivo.", Modifier.padding(24.dp), color = fg)
         return
