@@ -199,10 +199,10 @@ fun EpubView(book: Book, bg: Color, fg: Color, onProgress: (Float, String) -> Un
                     }
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
                     override fun onPageFinished(view: WebView, url: String?) {
-                        view.evaluateJavascript(readerJs(bgHex, fgHex, 19, pendingFrac), null)
+                        view.evaluateJavascript(readerJs2(bgHex, fgHex, 19, pendingFrac), null)
                         view.postDelayed({
                             view.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) }
-                        }, 350)
+                        }, 600)
                     }
                 }
                 val gd = GestureDetector(c, object : GestureDetector.SimpleOnGestureListener() {
@@ -369,7 +369,7 @@ fun ReaderScreen(book: Book, onBack: () -> Unit) {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onDispose {
             ctl.show(WindowInsetsCompat.Type.systemBars())
-            WindowCompat.setDecorFitsSystemWindows(window, true)
+            WindowCompat.setDecorFitsSystemWindows(window, false)
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             if (Build.VERSION.SDK_INT >= 28) {
                 val lp = window.attributes
@@ -435,3 +435,36 @@ fun TopChrome(
 ) {
     AnimatedVisibility(visible = visible, modifier = modifier, enter = enter, exit = exit) { content() }
 }
+
+fun readerJs2(bg: String, fg: String, size: Int, frac: Float): String = """
+(function(){
+var d=document.getElementById('am');
+if(!d){
+d=document.createElement('div');d.id='am';
+while(document.body.firstChild){d.appendChild(document.body.firstChild);}
+document.body.appendChild(d);
+var s=document.createElement('style');
+s.textContent='html,body{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;width:auto!important;overflow:hidden!important;background:$bg!important}#am,#am *{color:$fg!important;background-color:transparent!important;font-family:Georgia,serif!important}#am{font-size:${size}px!important;line-height:1.6!important;text-align:justify}#am p{margin:0 0 .8em 0!important}';
+(document.head||document.documentElement).appendChild(s);
+var im=document.createElement('style');im.id='amimg';
+(document.head||document.documentElement).appendChild(im);
+}
+function lay(){
+var W=window.innerWidth,H=window.innerHeight;
+d.style.cssText='box-sizing:border-box!important;width:'+W+'px!important;height:'+H+'px!important;padding:28px 22px!important;column-width:'+(W-44)+'px!important;column-gap:44px!important;column-fill:auto!important;';
+document.getElementById('amimg').textContent='#am img,#am svg{max-width:100%!important;max-height:'+(H-80)+'px!important;height:auto!important;object-fit:contain}';
+}
+window.AM={
+pages:function(){return Math.max(1,Math.round(document.documentElement.scrollWidth/window.innerWidth));},
+cur:function(){return Math.round(window.scrollX/window.innerWidth);},
+go:function(i){window.scrollTo(i*window.innerWidth,0);},
+next:function(){var c=AM.cur(),n=AM.pages();if(c<n-1){AM.go(c+1);return 1;}return 0;},
+prev:function(){var c=AM.cur();if(c>0){AM.go(c-1);return 1;}return 0;},
+frac:function(){return AM.cur()/AM.pages();}
+};
+function place(){var f=$frac;if(f<0){AM.go(AM.pages()-1);}else{AM.go(Math.floor(f*AM.pages()));}}
+lay();
+setTimeout(function(){lay();place();},150);
+window.addEventListener('resize',function(){var f=AM.frac();lay();AM.go(Math.floor(f*AM.pages()));});
+})();
+"""

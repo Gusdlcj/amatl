@@ -1,8 +1,10 @@
 package com.gusdlcj.amatl
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -12,6 +14,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -27,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,7 +55,7 @@ private data class Tab(val label: String, val icon: ImageVector)
 @Composable
 private fun FloatingNav(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, accent: Color, fg: Color, bg: Color) {
     val shape = RoundedCornerShape(32.dp)
-    Box(Modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 10.dp)) {
+    Box(Modifier.fillMaxWidth().background(bg).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(
             Modifier.fillMaxWidth().shadow(6.dp, shape).clip(shape).background(bg)
                 .border(1.dp, fg.copy(alpha = 0.14f), shape).padding(6.dp),
@@ -80,13 +84,15 @@ fun AmatlApp() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
-    var dark by remember { mutableStateOf(prefs.getBoolean("dark", false)) }
+    var mode by remember { mutableStateOf(prefs.getString("theme", "system") ?: "system") }
     var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
     var tab by remember { mutableStateOf(0) }
     var screen by remember { mutableStateOf("main") }
     var reading by remember { mutableStateOf<Book?>(null) }
     var books by remember { mutableStateOf(Library.load(ctx)) }
 
+    val sysDark = isSystemInDarkTheme()
+    val dark = when (mode) { "dark" -> true; "light" -> false; else -> sysDark }
     val accent = if (dark) Color(0xFFE07A5F) else Color(0xFFB23A22)
     val bg = when {
         dark && amoled -> Color.Black
@@ -99,9 +105,22 @@ fun AmatlApp() {
         primary = accent, background = bg, surface = bg,
         onBackground = fg, onSurface = fg
     )
+
+    val act = ctx as Activity
+    SideEffect {
+        val w = act.window
+        WindowCompat.setDecorFitsSystemWindows(w, false)
+        w.statusBarColor = android.graphics.Color.TRANSPARENT
+        w.navigationBarColor = android.graphics.Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
+        val c = WindowCompat.getInsetsController(w, w.decorView)
+        c.isAppearanceLightStatusBars = !dark
+        c.isAppearanceLightNavigationBars = !dark
+    }
+
     val tabs = listOf(
         Tab("Biblioteca", Icons.Outlined.LocalLibrary),
-        Tab("Lectura", Icons.Outlined.MenuBook),
+        Tab("Libros", Icons.Outlined.CloudDownload),
         Tab("Notas", Icons.Outlined.EditNote),
         Tab("Perfil", Icons.Outlined.Person)
     )
@@ -154,7 +173,8 @@ fun AmatlApp() {
                         }
                         "settings" -> SettingsScreen({ screen = "main" }) { screen = it }
                         "appearance" -> AppearanceScreen(
-                            dark, { dark = it; prefs.edit().putBoolean("dark", it).apply() },
+                            mode, { mode = it; prefs.edit().putString("theme", it).apply() },
+                            dark,
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
                         ) { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }

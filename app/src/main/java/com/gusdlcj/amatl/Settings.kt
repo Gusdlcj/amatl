@@ -27,64 +27,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
-fun SettingRow(icon: ImageVector, title: String, subtitle: String, onClick: (() -> Unit)? = null) {
-    Row(
-        Modifier.fillMaxWidth()
-            .clickable(enabled = onClick != null) { onClick?.invoke() }
-            .padding(horizontal = 24.dp, vertical = 18.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, null, Modifier.size(28.dp))
-        Spacer(Modifier.width(24.dp))
-        Column {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-        }
-    }
-}
-
-@Composable
-fun SettingsScreen(onBack: () -> Unit, go: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        TopBar("Ajustes", onBack)
-        SettingRow(Icons.Outlined.Palette, "Apariencia",
-            "Tema, modo AMOLED e icono de la app.") { go("appearance") }
-        SettingRow(Icons.Outlined.AutoStories, "Lectura",
-            "Fuente, interlineado y márgenes. (Próximamente)")
-        SettingRow(Icons.Outlined.Translate, "Diccionario con IA",
-            "Define palabras al mantenerlas pulsadas. (Próximamente)")
-        SettingRow(Icons.Outlined.Timer, "Temporizador",
-            "Sesiones de lectura y rachas. (Próximamente)")
-        SettingRow(Icons.Outlined.Info, "Acerca de",
-            "Amatl 0.1.0, toca para más info.") { go("about") }
-    }
-}
-
-@Composable
-fun SwitchRow(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-        }
-        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
-    }
-}
-
-@Composable
-fun AppearanceScreen(dark: Boolean, onDark: (Boolean) -> Unit, amoled: Boolean, onAmoled: (Boolean) -> Unit, onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        TopBar("Apariencia", onBack)
-        SwitchRow("Modo oscuro", "Cacao oscuro con texto en crema.", dark, onDark)
-        SwitchRow("Modo AMOLED", "Negro puro. Requiere modo oscuro.", amoled, onAmoled, enabled = dark)
-        SettingRow(Icons.Outlined.Apps, "Icono de la app", "6 variantes del logo. (Próximamente)")
-    }
-}
-
-@Composable
 fun RowScope.ActionTile(icon: ImageVector, label: String, url: String) {
     val ctx = LocalContext.current
     Column(
