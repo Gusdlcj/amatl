@@ -158,7 +158,7 @@ fun AmatlApp() {
                             Library.save(ctx, books)
                         }
                         "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:3" -> ProfileScreen(books.size) { screen = "settings" }
+                        "main:3" -> ProfileScreen2(books.size) { screen = "settings" }
                         "reader" -> {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }

@@ -279,6 +279,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var sel by remember { mutableStateOf<SelInfo?>(null) }
     var noteFor by remember { mutableStateOf<SelInfo?>(null) }
     var clearKey by remember { mutableStateOf(0) }
+    val tm = rememberTimer()
     var hlMode by remember { mutableStateOf(false) }
     var hlKey by remember { mutableStateOf("gold") }
     var pdfSel by remember { mutableStateOf<PdfSel?>(null) }
@@ -386,6 +387,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                         orient = n
                         sp.edit().putString("r_orient", n).apply()
                     }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
+                    IconButton(onClick = { tm.dialog = true }) { Icon(Icons.Outlined.Timer, "Temporizador", tint = if (tm.left > 0) accent else fg) }
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
                     }
@@ -411,9 +413,10 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                     { sel = null; clearKey += 1 }, Modifier.align(Alignment.BottomCenter))
             }
         }
-        StatusLine(progress, label, fg, accent)
+        StatusLine2(progress, label, fg, accent, tm.left)
     }
 
+    TimerDialogs(tm)
     noteFor?.let { info ->
         var t by remember { mutableStateOf("") }
         AlertDialog(
