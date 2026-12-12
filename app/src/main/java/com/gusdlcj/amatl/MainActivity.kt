@@ -86,6 +86,7 @@ fun AmatlApp() {
     val prefs = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
     var mode by remember { mutableStateOf(prefs.getString("theme", "system") ?: "system") }
     var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
+    var accentKey by remember { mutableStateOf(prefs.getString("accent", "gold") ?: "gold") }
     var tab by remember { mutableStateOf(0) }
     var screen by remember { mutableStateOf("main") }
     var reading by remember { mutableStateOf<Book?>(null) }
@@ -93,7 +94,7 @@ fun AmatlApp() {
 
     val sysDark = isSystemInDarkTheme()
     val dark = when (mode) { "dark" -> true; "light" -> false; else -> sysDark }
-    val accent = if (dark) Color(0xFFE07A5F) else Color(0xFFB23A22)
+    val accent = accentOf(accentKey).let { if (dark) it.dark else it.light }
     val bg = when {
         dark && amoled -> Color.Black
         dark -> Color(0xFF1E1A18)
@@ -171,8 +172,8 @@ fun AmatlApp() {
                                 screen = "main"
                             }
                         }
-                        "settings" -> SettingsScreen2({ screen = "main" }) { screen = it }
-                        "appearance" -> AppearanceScreen(
+                        "settings" -> SettingsScreen3({ screen = "main" }) { screen = it }
+                        "appearance" -> AppearanceScreen2(accentKey, { accentKey = it; prefs.edit().putString("accent", it).apply() },
                             mode, { mode = it; prefs.edit().putString("theme", it).apply() },
                             dark,
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }

@@ -90,8 +90,8 @@ object Library {
         val known = load(c).map { it.src }.toSet()
         val root = Environment.getExternalStorageDirectory()
         return root.walkTopDown()
-            .onEnter { it == root || (it.name != "Android" && !it.name.startsWith(".")) }
-            .filter { it.isFile && it.length() > 0 && it.extension.lowercase() in FORMATS && it.absolutePath !in known }
+            .onEnter { it == root || goodDir(it) }
+            .filter { !isTrashFile(it) && it.isFile && it.length() > 0 && it.extension.lowercase() in FORMATS && it.absolutePath !in known }
             .map { Found(it.absolutePath, it.name, it.length()) }
             .sortedBy { it.name.lowercase() }
             .toList()
