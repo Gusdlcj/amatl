@@ -1,6 +1,7 @@
 package com.gusdlcj.amatl
 
 import android.app.Activity
+import androidx.compose.ui.platform.LocalConfiguration
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Build
@@ -81,7 +82,7 @@ fun ReaderPanel2(
             shadowElevation = 12.dp
         ) {
             Column(
-                Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())
+                Modifier.heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.75f).coerceAtMost(460f).dp).verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp).padding(bottom = 16.dp)
             ) {
                 Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 12.dp)
@@ -246,6 +247,7 @@ fun ReaderScreen3(book: Book, onBack: () -> Unit) {
                                 overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
                         }
                     }
+                    IconButton(onClick = { val l = act.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE; val n = if (l) "portrait" else "landscape"; orient = n; sp.edit().putString("r_orient", n).apply() }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
                     }
@@ -257,12 +259,63 @@ fun ReaderScreen3(book: Book, onBack: () -> Unit) {
                 enter = fadeIn() + slideInVertically { it },
                 exit = fadeOut() + slideOutVertically { it }
             ) {
-                ReaderPanel2(rp, orient, bg, fg, appBg, appFg, { update(it) }) {
+                ReaderPanel3(book.format == "epub", rp, orient, bg, fg, appBg, appFg, { update(it) }) {
                     orient = it
                     sp.edit().putString("r_orient", it).apply()
                 }
             }
         }
         StatusLine(progress, label, fg, accent)
+    }
+}
+
+@Composable
+fun ReaderPanel3(
+    epub: Boolean, rp: ReaderPrefs, orient: String, bg: Color, fg: Color, appBg: Color, appFg: Color,
+    onChange: (ReaderPrefs) -> Unit, onOrient: (String) -> Unit
+) {
+    if (epub) {
+        ReaderPanel2(rp, orient, bg, fg, appBg, appFg, onChange, onOrient)
+    } else {
+        val cs = MaterialTheme.colorScheme.copy(onSurface = fg, background = bg, surface = bg)
+        val card = fg.copy(alpha = 0.07f)
+        MaterialTheme(colorScheme = cs) {
+            Surface(
+                Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                color = bg, contentColor = fg,
+                border = BorderStroke(1.dp, fg.copy(alpha = 0.12f)),
+                shadowElevation = 12.dp
+            ) {
+                Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
+                    Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 12.dp)
+                        .size(width = 36.dp, height = 4.dp).clip(RoundedCornerShape(2.dp))
+                        .background(fg.copy(alpha = 0.3f)))
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card).padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Outlined.Info, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(12.dp))
+                        Text("El tamaño de letra, la fuente y los temas solo funcionan en libros EPUB. Los PDF y CBZ son páginas fijas, como una imagen.",
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card)
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Outlined.ScreenRotation, null, Modifier.size(20.dp), tint = fg.copy(alpha = 0.8f))
+                        Spacer(Modifier.width(10.dp))
+                        Text("Giro", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                        Segmented(
+                            listOf("auto" to "Sistema", "portrait" to "Vertical", "landscape" to "Horizontal"),
+                            orient, onOrient
+                        )
+                    }
+                }
+            }
+        }
     }
 }

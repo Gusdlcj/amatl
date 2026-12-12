@@ -171,7 +171,7 @@ fun AmatlApp() {
                                 screen = "main"
                             }
                         }
-                        "settings" -> SettingsScreen({ screen = "main" }) { screen = it }
+                        "settings" -> SettingsScreen2({ screen = "main" }) { screen = it }
                         "appearance" -> AppearanceScreen(
                             mode, { mode = it; prefs.edit().putString("theme", it).apply() },
                             dark,
