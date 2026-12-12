@@ -137,7 +137,7 @@ fun AmatlApp() {
             containerColor = bg,
             bottomBar = {
                 if (screen == "main") {
-                    FloatingNav(tabs, tab, { tab = it }, accent, fg, bg)
+                    FloatingNav2(tabs.map { it.icon }, tabs.map { it.label }, tab, { tab = it }, accent, fg, bg)
                 }
             }
         ) { padding ->
@@ -159,7 +159,7 @@ fun AmatlApp() {
                         "main:3" -> ProfileScreen(books.size) { screen = "settings" }
                         "reader" -> {
                             val b = reading
-                            if (b != null) ReaderScreen2(b) { screen = "main" }
+                            if (b != null) ReaderScreen3(b) { screen = "main" }
                         }
                         "scan" -> ScanScreen({ screen = "main" }) { picked ->
                             scope.launch {
