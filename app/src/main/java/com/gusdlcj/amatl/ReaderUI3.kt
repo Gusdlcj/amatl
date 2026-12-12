@@ -279,6 +279,8 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var sel by remember { mutableStateOf<SelInfo?>(null) }
     var noteFor by remember { mutableStateOf<SelInfo?>(null) }
     var clearKey by remember { mutableStateOf(0) }
+    var hlMode by remember { mutableStateOf(false) }
+    var hlKey by remember { mutableStateOf("gold") }
 
     fun update(n: ReaderPrefs) {
         rp = n
@@ -345,7 +347,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                 EpubView3(book, rp, bg, fg, mine, clearKey,
                     { p, l -> progress = p; label = l }, { tap() }, { sel = it })
             } else {
-                PagesView(book, fg, { p, l -> progress = p; label = l }, { tap() })
+                PagesView2(book, fg, mine, hlMode, hlKey, { p, l -> progress = p; label = l }, { tap() }, { pg, rect, crop -> all = all + newPdfNote(ctx, book, pg, rect, hlKey, crop); Notes.save(ctx, all) })
             }
             if (panel) {
                 Box(Modifier.fillMaxSize()
@@ -381,6 +383,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                         orient = n
                         sp.edit().putString("r_orient", n).apply()
                     }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
+                    if (book.format != "epub") { IconButton(onClick = { hlMode = !hlMode; if (hlMode) panel = false }) { Icon(Icons.Outlined.Edit, "Subrayar", tint = if (hlMode) accent else fg) } }
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
                     }
@@ -397,9 +400,10 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                     sp.edit().putString("r_orient", it).apply()
                 }
             }
+            if (hlMode && book.format != "epub" && !panel) { HlModeBar(bg, fg, hlKey, { hlKey = it }, { hlMode = false }, Modifier.align(Alignment.BottomCenter)) }
             val s = sel
             if (s != null && !panel) {
-                SelectionBar(bg, fg, { k -> add(s, k, "") }, { noteFor = s },
+                SelectionBar2(bg, fg, { k -> add(s, k, "") }, { noteFor = s }, { wiki(ctx, s.text) },
                     { sel = null; clearKey += 1 }, Modifier.align(Alignment.BottomCenter))
             }
         }

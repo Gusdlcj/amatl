@@ -157,7 +157,7 @@ fun AmatlApp() {
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
-                        "main:2" -> NotesScreen(books) { b, n -> ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE).edit().putString("pos_" + b.id, n.ch.toString() + ";" + n.frac).apply(); reading = b; screen = "reader" }
+                        "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
                         "main:3" -> ProfileScreen(books.size) { screen = "settings" }
                         "reader" -> {
                             val b = reading
