@@ -1,6 +1,9 @@
 package com.gusdlcj.amatl
 
 import android.app.Activity
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.platform.LocalConfiguration
 import android.content.Context
 import android.content.pm.ActivityInfo
@@ -225,6 +228,7 @@ fun ReaderScreen3(book: Book, onBack: () -> Unit) {
             } else {
                 PagesView(book, fg, { p, l -> progress = p; label = l }, { tap() })
             }
+            if (panel) { Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { panel = false } }.pointerInput(Unit) { detectVerticalDragGestures { _, d -> if (d > 12f) panel = false } }) }
             TopChrome(
                 visible = chrome,
                 modifier = Modifier.align(Alignment.TopCenter),
