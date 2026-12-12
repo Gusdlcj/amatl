@@ -119,6 +119,7 @@ fun EpubView3(
     val selCb by rememberUpdatedState(onSel)
     val notesNow by rememberUpdatedState(notes)
     var web by remember { mutableStateOf<WebView?>(null) }
+    var curl by remember { mutableStateOf<CurlAnim?>(null) }
     DisposableEffect(doc) { onDispose { web?.destroy(); doc?.zip?.close() } }
     if (doc == null) {
         Text("No se pudo abrir este EPUB.", Modifier.padding(24.dp), color = fg)
@@ -145,7 +146,7 @@ fun EpubView3(
 
     fun turn(next: Boolean) {
         val w = web ?: return
-        w.pivotX = if (next) 0f else w.width.toFloat(); w.pivotY = w.height / 2f; w.cameraDistance = 20000f; w.rotationY = if (next) -32f else 32f; w.alpha = 0.55f; w.animate().rotationY(0f).alpha(1f).setDuration(240).start()
+        snapCurl(w, !next)?.let { curl = it }
         w.evaluateJavascript(if (next) "AM.next()" else "AM.prev()") { r ->
             if (r == "1") {
                 w.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) }
@@ -183,6 +184,7 @@ fun EpubView3(
         }
     }
 
+    Box(Modifier.fillMaxSize()) {
     AndroidView(
         modifier = Modifier.fillMaxSize(),
         factory = { c ->
@@ -239,6 +241,8 @@ fun EpubView3(
         },
         update = { if (web !== it) web = it }
     )
+    CurlOverlay(curl) { curl = null }
+    }
 }
 
 @Composable

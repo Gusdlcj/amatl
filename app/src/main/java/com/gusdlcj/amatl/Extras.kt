@@ -63,7 +63,7 @@ fun Modifier.pageFlip(state: PagerState, page: Int): Modifier = this
         if (off > 0f && off < 1f) {
             cameraDistance = 24f * density
             transformOrigin = TransformOrigin(0f, 0.5f)
-            rotationY = -off * 85f
+            rotationY = -off * 14f
         }
         alpha = if (off >= 1f || off <= -1f) 0f else 1f
     }

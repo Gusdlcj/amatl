@@ -188,7 +188,7 @@ fun AmatlApp() {
                         "medals" -> MedalsScreen(books) { screen = "main" }
                         "editprofile" -> EditProfileScreen { screen = "main" }
                         "history" -> HistoryScreen { screen = "main" }
-                        "ai" -> AiScreen { screen = "settings" }
+                        "ai" -> AiScreen2 { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
                     }
