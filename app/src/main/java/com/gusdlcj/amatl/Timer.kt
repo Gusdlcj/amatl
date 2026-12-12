@@ -112,8 +112,12 @@ class TimerSt {
     private var app: Context? = null
     private val fin = Runnable { finish() }
 
+    var pausedAt by mutableStateOf(0L)
+    fun pause() { if (endAt > 0L && pausedAt == 0L) { pausedAt = System.currentTimeMillis(); h.removeCallbacks(fin); app?.let { Notif.cancel(it) } } }
+    fun resume(c: Context) { if (pausedAt > 0L) { val t = System.currentTimeMillis(); endAt += t - pausedAt; pausedAt = 0L; now = t; app = c.applicationContext; schedule(); Notif.running(c.applicationContext, endAt, minutes) } }
+
     val left: Int
-        get() = if (endAt == 0L) 0 else ((endAt - now + 999L) / 1000L).toInt().coerceAtLeast(0)
+        get() = if (endAt == 0L) 0 else ((endAt - (if (pausedAt > 0L) pausedAt else now) + 999L) / 1000L).toInt().coerceAtLeast(0)
 
     private fun schedule() {
         h.removeCallbacks(fin)
@@ -124,7 +128,7 @@ class TimerSt {
         app = c.applicationContext
         now = System.currentTimeMillis()
         minutes = m
-        endAt = now + m * 60000L
+        endAt = now + m * 60000L; pausedAt = 0L
         dialog = false
         done = false
         schedule()
@@ -144,7 +148,7 @@ class TimerSt {
 
     fun stop() {
         h.removeCallbacks(fin)
-        endAt = 0L
+        endAt = 0L; pausedAt = 0L
         minutes = 0
         dialog = false
         app?.let { Notif.cancel(it) }
@@ -157,7 +161,7 @@ class TimerSt {
 
     private fun finish() {
         doneMin = minutes
-        endAt = 0L
+        endAt = 0L; pausedAt = 0L
         minutes = 0
         done = true
         app?.let { Notif.done(it, doneMin) }

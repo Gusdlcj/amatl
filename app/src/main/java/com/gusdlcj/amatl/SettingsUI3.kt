@@ -85,7 +85,7 @@ fun SettingsScreen3(onBack: () -> Unit, go: (String) -> Unit) {
         PSec("Lectura", listOf(
             PItem(Icons.Outlined.AutoStories, "Libros y lectura", "Fuente, interlineado y márgenes", null),
             PItem(Icons.Outlined.Timer, "Temporizador", "Sesiones de lectura y rachas", null),
-            PItem(Icons.Outlined.AutoAwesome, "Diccionario con IA", "Define palabras al mantenerlas pulsadas", null))),
+            PItem(Icons.Outlined.AutoAwesome, "Inteligencia artificial", "Clave de API para describir tus libros", "ai"))),
         PSec("Biblioteca", listOf(
             PItem(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Rutas de búsqueda y archivos ignorados", null))),
         PSec("Información", listOf(

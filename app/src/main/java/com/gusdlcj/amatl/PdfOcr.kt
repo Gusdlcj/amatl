@@ -190,7 +190,7 @@ fun PagesView3(
             }
             val b = bmp
             if (b != null) {
-                PdfPage2(b, i, notes, sel, hlKey, cache, onSel)
+                Box(Modifier.fillMaxSize().pageFlip(state, i)) { PdfPage2(b, i, notes, sel, hlKey, cache, onSel) }
             } else {
                 Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
             }

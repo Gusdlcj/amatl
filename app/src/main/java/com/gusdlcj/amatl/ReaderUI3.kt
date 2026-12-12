@@ -145,6 +145,7 @@ fun EpubView3(
 
     fun turn(next: Boolean) {
         val w = web ?: return
+        w.pivotX = if (next) 0f else w.width.toFloat(); w.pivotY = w.height / 2f; w.cameraDistance = 20000f; w.rotationY = if (next) -32f else 32f; w.alpha = 0.55f; w.animate().rotationY(0f).alpha(1f).setDuration(240).start()
         w.evaluateJavascript(if (next) "AM.next()" else "AM.prev()") { r ->
             if (r == "1") {
                 w.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) }
@@ -219,6 +220,10 @@ fun EpubView3(
                     }
                 }
                 val gd = GestureDetector(c, object : GestureDetector.SimpleOnGestureListener() {
+                    override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                        if (kotlin.math.abs(vx) > 700f && kotlin.math.abs(vx) > kotlin.math.abs(vy)) { turn(vx < 0f); return true }
+                        return false
+                    }
                     override fun onSingleTapUp(e: MotionEvent): Boolean {
                         val w = self.width.toFloat()
                         when {
@@ -280,6 +285,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var noteFor by remember { mutableStateOf<SelInfo?>(null) }
     var clearKey by remember { mutableStateOf(0) }
     val tm = rememberTimer()
+    DisposableEffect(Unit) { val sv = sp.getFloat("r_bright", -1f); if (sv >= 0f) { val lp = act.window.attributes; lp.screenBrightness = sv; act.window.attributes = lp }; onDispose { val lp = act.window.attributes; lp.screenBrightness = -1f; act.window.attributes = lp } }
     var hlMode by remember { mutableStateOf(false) }
     var hlKey by remember { mutableStateOf("gold") }
     var pdfSel by remember { mutableStateOf<PdfSel?>(null) }
@@ -404,6 +410,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                     sp.edit().putString("r_orient", it).apply()
                 }
             }
+            TopChrome(visible = chrome, modifier = Modifier.align(Alignment.TopCenter).padding(top = 70.dp), enter = fadeIn(), exit = fadeOut()) { BrightnessBar(act, accent, fg, bg) }
             val ps = pdfSel
             if (ps != null && !panel && book.format != "epub") { SelectionBar2(bg, fg, { k -> addPdf(ps, k, "") }, { pdfNote = ps }, { wiki(ctx, ps.text) }, { pdfSel = null }, Modifier.align(Alignment.BottomCenter)) }
             pdfNote?.let { info -> var t2 by remember { mutableStateOf("") }; AlertDialog(onDismissRequest = { pdfNote = null }, title = { Text("Agregar nota") }, text = { OutlinedTextField(value = t2, onValueChange = { t2 = it }, label = { Text("Tu nota") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { addPdf(info, "gold", t2); pdfNote = null }) { Text("Guardar") } }, dismissButton = { TextButton(onClick = { pdfNote = null }) { Text("Cancelar") } }) }

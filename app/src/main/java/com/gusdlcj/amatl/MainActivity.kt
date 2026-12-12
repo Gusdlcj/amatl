@@ -40,6 +40,9 @@ const val REPO = "https://github.com/Gusdlcj/amatl"
 const val AUTHOR = "https://github.com/Gusdlcj"
 
 class MainActivity : ComponentActivity() {
+    override fun onPause() { super.onPause(); TIMER.pause() }
+    override fun onResume() { super.onResume(); TIMER.resume(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { AmatlApp() }
@@ -90,6 +93,7 @@ fun AmatlApp() {
     var tab by remember { mutableStateOf(0) }
     var screen by remember { mutableStateOf("main") }
     var reading by remember { mutableStateOf<Book?>(null) }
+    var sheetBook by remember { mutableStateOf<Book?>(null) }
     var books by remember { mutableStateOf(Library.load(ctx)) }
 
     val sysDark = isSystemInDarkTheme()
@@ -128,12 +132,13 @@ fun AmatlApp() {
 
     BackHandler(enabled = screen != "main") {
         screen = when (screen) {
-            "appearance", "about", "support" -> "settings"
+            "appearance", "about", "support", "ai" -> "settings"
             else -> "main"
         }
     }
 
     MaterialTheme(colorScheme = scheme) {
+        sheetBook?.let { b -> BookSheet(b, { sheetBook = null }) { sheetBook = null; reading = b; screen = "reader" } }
         Scaffold(
             containerColor = bg,
             bottomBar = {
@@ -151,14 +156,14 @@ fun AmatlApp() {
                         "main:0" -> LibraryScreen(
                             books,
                             { screen = "scan" },
-                            { b -> reading = b; screen = "reader" }
+                            { b -> sheetBook = b }
                         ) { b ->
                             Library.delete(ctx, b)
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
                         "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:3" -> ProfileScreen4(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" })
+                        "main:3" -> ProfileScreen5(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }
@@ -182,6 +187,8 @@ fun AmatlApp() {
                         "support" -> SupportScreen { screen = "settings" }
                         "medals" -> MedalsScreen(books) { screen = "main" }
                         "editprofile" -> EditProfileScreen { screen = "main" }
+                        "history" -> HistoryScreen { screen = "main" }
+                        "ai" -> AiScreen { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
                     }
