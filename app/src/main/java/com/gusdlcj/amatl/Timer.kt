@@ -230,7 +230,7 @@ fun TimerButton(tm: TimerSt, fg: Color, accent: Color) {
 fun TimerDialogs(tm: TimerSt) {
     val ctx = LocalContext.current
     var custom by remember { mutableStateOf("") }
-    if (tm.dialog) {
+    if (tm.dialog && false) {
         val running = tm.left > 0
         AlertDialog(
             onDismissRequest = { tm.dialog = false },

@@ -417,6 +417,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     }
 
     TimerDialogs(tm)
+    TimerSheet(tm)
     noteFor?.let { info ->
         var t by remember { mutableStateOf("") }
         AlertDialog(

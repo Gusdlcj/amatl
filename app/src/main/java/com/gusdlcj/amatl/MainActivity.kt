@@ -158,7 +158,7 @@ fun AmatlApp() {
                             Library.save(ctx, books)
                         }
                         "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:3" -> ProfileScreen3(books.size) { screen = "settings" }
+                        "main:3" -> ProfileScreen4(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" })
                         "reader" -> {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }
@@ -180,6 +180,8 @@ fun AmatlApp() {
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
                         ) { screen = "settings" }
                         "support" -> SupportScreen { screen = "settings" }
+                        "medals" -> MedalsScreen(books) { screen = "main" }
+                        "editprofile" -> EditProfileScreen { screen = "main" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
                     }
