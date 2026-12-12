@@ -387,7 +387,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                         orient = n
                         sp.edit().putString("r_orient", n).apply()
                     }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
-                    IconButton(onClick = { tm.dialog = true }) { Icon(Icons.Outlined.Timer, "Temporizador", tint = if (tm.left > 0) accent else fg) }
+                    TimerButton(tm, fg, accent)
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
                     }

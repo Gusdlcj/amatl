@@ -89,6 +89,7 @@ fun SettingsScreen3(onBack: () -> Unit, go: (String) -> Unit) {
         PSec("Biblioteca", listOf(
             PItem(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Rutas de búsqueda y archivos ignorados", null))),
         PSec("Información", listOf(
+            PItem(Icons.Outlined.Favorite, "Apoyo", "Comparte, da una estrella o invítame un café", "support"),
             PItem(Icons.Outlined.Info, "Acerca de", "Amatl 0.1.0, autor y código abierto", "about")))
     )
     var q by remember { mutableStateOf("") }

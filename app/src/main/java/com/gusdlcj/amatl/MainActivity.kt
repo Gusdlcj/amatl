@@ -128,7 +128,7 @@ fun AmatlApp() {
 
     BackHandler(enabled = screen != "main") {
         screen = when (screen) {
-            "appearance", "about" -> "settings"
+            "appearance", "about", "support" -> "settings"
             else -> "main"
         }
     }
@@ -158,7 +158,7 @@ fun AmatlApp() {
                             Library.save(ctx, books)
                         }
                         "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:3" -> ProfileScreen2(books.size) { screen = "settings" }
+                        "main:3" -> ProfileScreen3(books.size) { screen = "settings" }
                         "reader" -> {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }
@@ -179,6 +179,7 @@ fun AmatlApp() {
                             dark,
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
                         ) { screen = "settings" }
+                        "support" -> SupportScreen { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
                     }

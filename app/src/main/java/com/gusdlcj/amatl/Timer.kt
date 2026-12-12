@@ -1,17 +1,39 @@
 package com.gusdlcj.amatl
 
+import android.Manifest
+import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.BatteryManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.ComponentActivity
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.NotificationCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.delay
@@ -19,30 +41,134 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+object Notif {
+    private const val RUN = "amatl_timer"
+    private const val END = "amatl_timer_end"
+
+    private fun nm(c: Context) = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+    private fun setup(c: Context) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm(c).createNotificationChannel(
+                NotificationChannel(RUN, "Temporizador de lectura", NotificationManager.IMPORTANCE_LOW))
+            nm(c).createNotificationChannel(
+                NotificationChannel(END, "Sesión terminada", NotificationManager.IMPORTANCE_HIGH))
+        }
+    }
+
+    private fun open(c: Context): PendingIntent = PendingIntent.getActivity(
+        c, 0,
+        Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+    )
+
+    fun running(c: Context, endAt: Long, min: Int) {
+        setup(c)
+        val n = NotificationCompat.Builder(c, RUN)
+            .setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle("Leyendo con Amatl")
+            .setContentText("Sesión de " + min + " min")
+            .setUsesChronometer(true).setChronometerCountDown(true)
+            .setWhen(endAt).setShowWhen(true)
+            .setOngoing(true).setOnlyAlertOnce(true)
+            .setContentIntent(open(c)).build()
+        try { nm(c).notify(1, n) } catch (e: Exception) { }
+    }
+
+    fun done(c: Context, min: Int) {
+        setup(c)
+        nm(c).cancel(1)
+        val n = NotificationCompat.Builder(c, END)
+            .setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle("¡Sesión completada!")
+            .setContentText("Leíste " + min + " minutos.")
+            .setAutoCancel(true).setContentIntent(open(c)).build()
+        try { nm(c).notify(2, n) } catch (e: Exception) { }
+    }
+
+    fun cancel(c: Context) {
+        nm(c).cancel(1)
+        nm(c).cancel(2)
+    }
+}
+
+fun askNotif(c: Context) {
+    if (Build.VERSION.SDK_INT >= 33 &&
+        c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        (c as? Activity)?.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
+    }
+}
+
+fun mmss(s: Int): String = (s / 60).toString() + ":" + String.format("%02d", s % 60)
+
 class TimerSt {
+    var endAt by mutableStateOf(0L)
     var minutes by mutableStateOf(0)
-    var left by mutableStateOf(0)
+    var now by mutableStateOf(System.currentTimeMillis())
     var done by mutableStateOf(false)
     var doneMin by mutableStateOf(0)
     var dialog by mutableStateOf(false)
+    private val h = Handler(Looper.getMainLooper())
+    private var app: Context? = null
+    private val fin = Runnable { finish() }
 
-    fun start(m: Int) {
+    val left: Int
+        get() = if (endAt == 0L) 0 else ((endAt - now + 999L) / 1000L).toInt().coerceAtLeast(0)
+
+    private fun schedule() {
+        h.removeCallbacks(fin)
+        h.postDelayed(fin, (endAt - System.currentTimeMillis()).coerceAtLeast(0L))
+    }
+
+    fun start(c: Context, m: Int) {
+        app = c.applicationContext
+        now = System.currentTimeMillis()
         minutes = m
-        left = m * 60
+        endAt = now + m * 60000L
         dialog = false
+        done = false
+        schedule()
+        Notif.running(c.applicationContext, endAt, minutes)
+    }
+
+    fun extend(c: Context, m: Int) {
+        if (endAt == 0L) {
+            start(c, m)
+            return
+        }
+        minutes += m
+        endAt += m * 60000L
+        schedule()
+        app?.let { Notif.running(it, endAt, minutes) }
     }
 
     fun stop() {
+        h.removeCallbacks(fin)
+        endAt = 0L
         minutes = 0
-        left = 0
         dialog = false
+        app?.let { Notif.cancel(it) }
+    }
+
+    fun dismissDone() {
+        done = false
+        app?.let { Notif.cancel(it) }
+    }
+
+    private fun finish() {
+        doneMin = minutes
+        endAt = 0L
+        minutes = 0
+        done = true
+        app?.let { Notif.done(it, doneMin) }
     }
 }
+
+val TIMER = TimerSt()
 
 @Composable
 fun rememberTimer(): TimerSt {
     val ctx = LocalContext.current
-    val tm = remember { TimerSt() }
     var active by remember { mutableStateOf(true) }
     val pending = remember { intArrayOf(0) }
     DisposableEffect(Unit) {
@@ -63,64 +189,123 @@ fun rememberTimer(): TimerSt {
     LaunchedEffect(Unit) {
         while (true) {
             delay(1000)
+            TIMER.now = System.currentTimeMillis()
             if (active) {
                 pending[0] += 1
                 if (pending[0] >= 10) {
                     Stats.add(ctx, pending[0])
                     pending[0] = 0
                 }
-                if (tm.left > 0) {
-                    tm.left -= 1
-                    if (tm.left == 0) {
-                        tm.doneMin = tm.minutes
-                        tm.minutes = 0
-                        tm.done = true
-                    }
-                }
             }
         }
     }
-    return tm
+    return TIMER
+}
+
+@Composable
+fun TimerButton(tm: TimerSt, fg: Color, accent: Color) {
+    val running = tm.left > 0
+    var ticks by remember { mutableStateOf(0) }
+    LaunchedEffect(tm.now) { ticks += 1 }
+    val ang by animateFloatAsState(ticks * 6f, tween(1000, easing = LinearEasing), label = "hand")
+    val col = if (running) accent else fg
+    TextButton(onClick = { tm.dialog = true }, contentPadding = PaddingValues(horizontal = 8.dp)) {
+        Canvas(Modifier.size(24.dp)) {
+            val r = size.minDimension / 2f - 2.dp.toPx()
+            val mid = center
+            drawCircle(col, r, mid, style = Stroke(2.dp.toPx()))
+            drawLine(col, Offset(mid.x, 0f), Offset(mid.x, 2.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
+            rotate(if (running) ang else 0f, mid) {
+                drawLine(col, mid, Offset(mid.x, mid.y - r * 0.7f), 2.dp.toPx(), StrokeCap.Round)
+            }
+        }
+        if (running) {
+            Spacer(Modifier.width(6.dp))
+            Text(mmss(tm.left), color = accent, fontSize = 14.sp)
+        }
+    }
 }
 
 @Composable
 fun TimerDialogs(tm: TimerSt) {
+    val ctx = LocalContext.current
+    var custom by remember { mutableStateOf("") }
     if (tm.dialog) {
+        val running = tm.left > 0
         AlertDialog(
             onDismissRequest = { tm.dialog = false },
-            title = { Text("Temporizador de lectura") },
+            title = { Text(if (running) "Sesión en curso" else "Temporizador de lectura") },
             text = {
                 Column {
-                    Text(
-                        if (tm.left > 0) "Hay una sesión en curso. Puedes detenerla o iniciar otra."
-                        else "Elige cuánto quieres leer. Te avisaremos al terminar."
-                    )
-                    Spacer(Modifier.height(16.dp))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(10, 20, 30, 45).forEach { m ->
-                            FilledTonalButton(
-                                onClick = { tm.start(m) },
-                                modifier = Modifier.weight(1f),
-                                contentPadding = PaddingValues(0.dp)
-                            ) { Text(m.toString()) }
+                    if (running) {
+                        Text("Quedan " + mmss(tm.left) + ". ¿Quieres leer más? Suma tiempo:")
+                        Spacer(Modifier.height(12.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(5, 10, 15).forEach { m ->
+                                FilledTonalButton(
+                                    onClick = { tm.extend(ctx, m) },
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) { Text("+" + m) }
+                            }
+                        }
+                    } else {
+                        Text("Elige cuánto quieres leer o escribe tu propio tiempo.")
+                        Spacer(Modifier.height(12.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(10, 20, 30, 45).forEach { m ->
+                                FilledTonalButton(
+                                    onClick = { askNotif(ctx); tm.start(ctx, m) },
+                                    modifier = Modifier.weight(1f),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) { Text(m.toString()) }
+                            }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedTextField(
+                                value = custom,
+                                onValueChange = { custom = it.filter { ch -> ch.isDigit() }.take(3) },
+                                label = { Text("Minutos") },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                modifier = Modifier.weight(1f)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Button(onClick = {
+                                val m = custom.toIntOrNull() ?: 0
+                                if (m in 1..600) { askNotif(ctx); tm.start(ctx, m) }
+                            }) { Text("Iniciar") }
                         }
                     }
-                    Spacer(Modifier.height(6.dp))
-                    Text("minutos", style = MaterialTheme.typography.labelMedium)
                 }
             },
             confirmButton = {
-                if (tm.left > 0) TextButton(onClick = { tm.stop() }) { Text("Detener") }
+                if (running) TextButton(onClick = { tm.stop() }) { Text("Detener") }
             },
             dismissButton = { TextButton(onClick = { tm.dialog = false }) { Text("Cerrar") } }
         )
     }
     if (tm.done) {
         AlertDialog(
-            onDismissRequest = { tm.done = false },
+            onDismissRequest = { tm.dismissDone() },
             title = { Text("¡Sesión completada!") },
-            text = { Text("Leíste " + tm.doneMin + " minutos. ¡Buen trabajo!") },
-            confirmButton = { TextButton(onClick = { tm.done = false }) { Text("Aceptar") } }
+            text = {
+                Column {
+                    Text("Leíste " + tm.doneMin + " minutos. ¿Quieres seguir un rato más?")
+                    Spacer(Modifier.height(12.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(5, 10, 15).forEach { m ->
+                            FilledTonalButton(
+                                onClick = { tm.start(ctx, m) },
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(0.dp)
+                            ) { Text("+" + m) }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { tm.dismissDone() }) { Text("Terminar") } }
         )
     }
 }
@@ -153,8 +338,7 @@ fun StatusLine2(progress: Float, label: String, fg: Color, accent: Color, left: 
             Row {
                 Text((p * 100).toInt().toString() + "%", color = dim, fontSize = 11.sp)
                 if (left > 0) {
-                    Text("  ·  " + (left / 60) + ":" + String.format("%02d", left % 60),
-                        color = accent, fontSize = 11.sp)
+                    Text("  ·  " + mmss(left), color = accent, fontSize = 11.sp)
                 }
             }
             Text(time + "  ·  " + battery + "%", color = dim, fontSize = 11.sp)
