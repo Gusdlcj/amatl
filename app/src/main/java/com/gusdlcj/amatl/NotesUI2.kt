@@ -55,7 +55,7 @@ fun NoteCard(n: Note, enabled: Boolean, onOpen: () -> Unit, onDel: () -> Unit) {
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(Modifier.width(4.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(hlColor(n.color)))
             Spacer(Modifier.width(10.dp))
-            if (n.page >= 0) {
+            if (n.page >= 0 && n.text.isBlank()) {
                 if (crop != null) {
                     Image(crop, null, Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(RoundedCornerShape(10.dp)),
                         contentScale = ContentScale.Fit, alignment = Alignment.CenterStart)
@@ -88,11 +88,7 @@ fun NotesScreen2(books: List<Book>, onOpen: (Book, Note) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Text("Notas", Modifier.padding(start = 24.dp, top = 24.dp, bottom = 12.dp),
             style = MaterialTheme.typography.headlineMedium, color = accent)
-        TabRow(selectedTabIndex = tab, containerColor = Color.Transparent, contentColor = accent) {
-            listOf("Todas", "Por libro", "Con nota").forEachIndexed { i, t ->
-                Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) })
-            }
-        }
+        PillTabs(listOf("Todas", "Por libro", "Con nota"), tab) { tab = it }
         if (shown.isEmpty()) {
             Text(
                 if (tab == 2) "Aún no tienes subrayados con nota."

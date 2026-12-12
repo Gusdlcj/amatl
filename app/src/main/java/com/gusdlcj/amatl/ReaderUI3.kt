@@ -281,6 +281,9 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var clearKey by remember { mutableStateOf(0) }
     var hlMode by remember { mutableStateOf(false) }
     var hlKey by remember { mutableStateOf("gold") }
+    var pdfSel by remember { mutableStateOf<PdfSel?>(null) }
+    var pdfNote by remember { mutableStateOf<PdfSel?>(null) }
+    val addPdf: (PdfSel, String, String) -> Unit = { ps, k, t -> all = all + Note(UUID.randomUUID().toString(), book.id, book.title, 0, 0, 0, 0f, ps.text, k, t, System.currentTimeMillis(), ps.page, ps.rects); Notes.save(ctx, all); pdfSel = null }
 
     fun update(n: ReaderPrefs) {
         rp = n
@@ -347,7 +350,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                 EpubView3(book, rp, bg, fg, mine, clearKey,
                     { p, l -> progress = p; label = l }, { tap() }, { sel = it })
             } else {
-                PagesView2(book, fg, mine, hlMode, hlKey, { p, l -> progress = p; label = l }, { tap() }, { pg, rect, crop -> all = all + newPdfNote(ctx, book, pg, rect, hlKey, crop); Notes.save(ctx, all) })
+                PagesView3(book, fg, mine, pdfSel, hlKey, { pdfSel = it }, { p, l -> progress = p; label = l }, { tap() })
             }
             if (panel) {
                 Box(Modifier.fillMaxSize()
@@ -383,7 +386,6 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                         orient = n
                         sp.edit().putString("r_orient", n).apply()
                     }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
-                    if (book.format != "epub") { IconButton(onClick = { hlMode = !hlMode; if (hlMode) panel = false }) { Icon(Icons.Outlined.Edit, "Subrayar", tint = if (hlMode) accent else fg) } }
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
                     }
@@ -400,7 +402,9 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                     sp.edit().putString("r_orient", it).apply()
                 }
             }
-            if (hlMode && book.format != "epub" && !panel) { HlModeBar(bg, fg, hlKey, { hlKey = it }, { hlMode = false }, Modifier.align(Alignment.BottomCenter)) }
+            val ps = pdfSel
+            if (ps != null && !panel && book.format != "epub") { SelectionBar2(bg, fg, { k -> addPdf(ps, k, "") }, { pdfNote = ps }, { wiki(ctx, ps.text) }, { pdfSel = null }, Modifier.align(Alignment.BottomCenter)) }
+            pdfNote?.let { info -> var t2 by remember { mutableStateOf("") }; AlertDialog(onDismissRequest = { pdfNote = null }, title = { Text("Agregar nota") }, text = { OutlinedTextField(value = t2, onValueChange = { t2 = it }, label = { Text("Tu nota") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { addPdf(info, "gold", t2); pdfNote = null }) { Text("Guardar") } }, dismissButton = { TextButton(onClick = { pdfNote = null }) { Text("Cancelar") } }) }
             val s = sel
             if (s != null && !panel) {
                 SelectionBar2(bg, fg, { k -> add(s, k, "") }, { noteFor = s }, { wiki(ctx, s.text) },
