@@ -65,7 +65,7 @@ fun AiScreen2(onBack: () -> Unit) {
     var safe by remember { mutableStateOf(AI.safe(ctx)) }
     var key by remember(prov.id) { mutableStateOf(AI.key(ctx, prov)) }
     var savedKey by remember(prov.id) { mutableStateOf(AI.key(ctx, prov)) }
-    var model by remember(prov.id) { mutableStateOf(AI.model(ctx, prov)) }
+    var model by remember(prov.id) { mutableStateOf(autoName(ctx, prov)) }
     var sys by remember { mutableStateOf(AI.sys(ctx)) }
     var sysSaved by remember { mutableStateOf(AI.sys(ctx)) }
     var provSheet by remember { mutableStateOf(false) }
@@ -111,7 +111,7 @@ fun AiScreen2(onBack: () -> Unit) {
             )
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Button(onClick = { AI.setKey(ctx, key); savedKey = key.trim() }, enabled = key.trim() != savedKey) {
+                Button(onClick = { forgetModel(ctx, prov); AI.setKey(ctx, key); savedKey = key.trim() }, enabled = key.trim() != savedKey) {
                     Text("Guardar")
                 }
                 TextButton(onClick = { openUrl(ctx, prov.url) }) { Text("Obtener clave") }
@@ -119,8 +119,8 @@ fun AiScreen2(onBack: () -> Unit) {
         }
         SectionTitle("Selección de modelo")
         AiBox {
-            AiHead(Icons.Outlined.Tune, "Modelo de IA", "Elige uno o escribe el nombre exacto.")
-            ValueChip(model) { modelSheet = true }
+            AiHead(Icons.Outlined.Tune, "Modelo automático", "Amatl detecta el mejor modelo disponible en tu cuenta.")
+            ValueChip(model) { }
         }
         SectionTitle("Comportamiento del prompt")
         AiBox {

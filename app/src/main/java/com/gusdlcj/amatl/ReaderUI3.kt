@@ -131,7 +131,7 @@ fun EpubView3(
     val bgHex = hex(bg)
     val fgHex = hex(fg)
     val jsNow by rememberUpdatedState<(Float) -> String>({ f ->
-        readerJs3(bgHex, fgHex, rp.size, rp.line, rp.margin, fontCss(rp.font), f)
+        readerJs4(bgHex, fgHex, rp.size, rp.line, rp.margin, fontCss(rp.font), f)
     })
     val styleKey = "" + rp.size + rp.line + rp.margin + rp.font + bgHex + fgHex
     var lastKey by remember { mutableStateOf(styleKey) }
@@ -206,6 +206,7 @@ fun EpubView3(
                         val empty = WebResourceResponse("text/plain", "UTF-8", ByteArrayInputStream(ByteArray(0)))
                         if (request.url.host != "amatl.local") return empty
                         val p = request.url.path?.trimStart('/') ?: return empty
+                        if (p.startsWith("__f/")) return try { WebResourceResponse("font/ttf", "UTF-8", c.assets.open("fonts/" + p.removePrefix("__f/"))) } catch (x: Exception) { empty }
                         val e = doc.zip.getEntry(p) ?: return empty
                         return try {
                             WebResourceResponse(mimeOf(p), "UTF-8", doc.zip.getInputStream(e))

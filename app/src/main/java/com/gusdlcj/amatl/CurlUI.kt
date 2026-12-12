@@ -28,8 +28,8 @@ class CurlAnim(val bmp: Bitmap, val mirror: Boolean, val id: Long = System.nanoT
 fun snapCurl(v: View, mirror: Boolean): CurlAnim? = try {
     if (v.width <= 0 || v.height <= 0) null
     else {
-        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
-        v.draw(android.graphics.Canvas(b))
+        val b = Bitmap.createBitmap(v.width / 2, v.height / 2, Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(b); cv.scale(0.5f, 0.5f); v.draw(cv)
         CurlAnim(b, mirror)
     }
 } catch (e: Throwable) { null }
@@ -37,7 +37,7 @@ fun snapCurl(v: View, mirror: Boolean): CurlAnim? = try {
 fun DrawScope.drawCurl(a: CurlAnim, p: Float) {
     val w = size.width
     val h = size.height
-    val n = 80
+    val n = 48
     val pi = PI.toFloat()
     val r = w * 0.055f
     val f = w - p * (w + r * 1.4f)
@@ -89,7 +89,7 @@ fun CurlOverlay(a: CurlAnim?, done: () -> Unit) {
     if (a == null) return
     val p = remember(a.id) { Animatable(0f) }
     LaunchedEffect(a.id) {
-        p.animateTo(1f, tween(460, easing = FastOutSlowInEasing))
+        p.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
         done()
     }
     Canvas(Modifier.fillMaxSize()) { drawCurl(a, p.value) }

@@ -109,7 +109,7 @@ fun ReaderPanel2(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("Fuente", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                    Segmented(listOf("serif" to "Serif", "sans" to "Sans"), rp.font) { onChange(rp.copy(font = it)) }
+                    FontPicker(Modifier.weight(3f), rp.font) { onChange(rp.copy(font = it)) }
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(

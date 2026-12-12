@@ -76,7 +76,6 @@ fun readerColors(theme: String, appBg: Color, appFg: Color): Pair<Color, Color> 
     else -> appBg to appFg
 }
 
-fun fontCss(f: String): String = if (f == "sans") "Roboto,Arial,sans-serif" else "Georgia,serif"
 
 fun readerJs3(bg: String, fg: String, size: Int, line: Float, m: Int, font: String, frac: Float): String = """
 (function(){

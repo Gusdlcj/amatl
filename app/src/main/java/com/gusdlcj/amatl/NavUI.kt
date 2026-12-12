@@ -32,7 +32,7 @@ fun FloatingNav2(
         ) {
             icons.forEachIndexed { i, ic ->
                 val sel = i == selected
-                val w by animateFloatAsState(if (sel) 1.7f else 1f, label = "navw")
+                val w by animateFloatAsState(if (sel) 1.7f else 1f, androidx.compose.animation.core.spring(dampingRatio = 0.85f, stiffness = 380f), label = "navw")
                 val fill by animateColorAsState(
                     if (sel) accent.copy(alpha = 0.2f) else Color.Transparent, label = "navfill")
                 Box(

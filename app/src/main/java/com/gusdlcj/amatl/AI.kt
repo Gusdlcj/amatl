@@ -116,7 +116,7 @@ object AI {
 
     fun describe(c: Context, b: Book): Result<String> {
         val p = prov(c)
-        val m = model(c, p)
+        val m = resolveModel(c, p)
         return try {
             val k = key(c, p)
             if (k.isBlank()) throw Exception("Falta la clave de API")
@@ -170,7 +170,7 @@ object AI {
             record(c, p, m, r.second, r.third, "OK")
             Result.success(out)
         } catch (e: Exception) {
-            record(c, p, m, 0L, 0L, e.message ?: "Error")
+            forgetModel(c, p); record(c, p, m, 0L, 0L, e.message ?: "Error")
             Result.failure(e)
         }
     }

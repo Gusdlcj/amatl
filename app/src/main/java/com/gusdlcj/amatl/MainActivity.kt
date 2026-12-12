@@ -150,6 +150,7 @@ fun AmatlApp() {
             Box(Modifier.fillMaxSize().padding(padding)) {
                 Crossfade(
                     targetState = if (screen == "main") "main:" + tab else screen,
+                    animationSpec = androidx.compose.animation.core.tween(160),
                     label = "nav"
                 ) { key ->
                     when (key) {
@@ -168,7 +169,7 @@ fun AmatlApp() {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }
                         }
-                        "scan" -> ScanScreen({ screen = "main" }) { picked ->
+                        "scan" -> ScanScreen2({ screen = "main" }) { picked ->
                             scope.launch {
                                 val added = withContext(Dispatchers.IO) {
                                     picked.mapNotNull { Library.add(ctx, File(it.path)) }
