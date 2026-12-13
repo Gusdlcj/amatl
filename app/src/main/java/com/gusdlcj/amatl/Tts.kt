@@ -141,7 +141,7 @@ class TtsC(private val c: Context, private val b: Book) {
         }
     }
 
-    fun setRate(r: Float) {
+    fun changeRate(r: Float) {
         rate = r
         if (playing) {
             token += 1
@@ -219,7 +219,7 @@ fun TtsPanel(t: TtsC, bg: Color, fg: Color, accent: Color, modifier: Modifier) {
                         Box(
                             Modifier.clip(RoundedCornerShape(16.dp))
                                 .background(if (on) accent.copy(alpha = 0.2f) else fg.copy(alpha = 0.08f))
-                                .clickable { t.setRate(r) }.padding(horizontal = 12.dp, vertical = 8.dp)
+                                .clickable { t.changeRate(r) }.padding(horizontal = 12.dp, vertical = 8.dp)
                         ) { Text(r.toString() + "x", color = if (on) accent else fg, style = MaterialTheme.typography.labelLarge) }
                     }
                 }
