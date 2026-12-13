@@ -31,7 +31,7 @@ d.style.cssText='box-sizing:border-box!important;width:'+W+'px!important;height:
 document.getElementById('amimg').textContent='#am img,#am svg{max-width:100%!important;max-height:'+(H-2*PV-20)+'px!important;height:auto!important;object-fit:contain}';
 }
 window.AM={
-pages:function(){return Math.max(1,Math.ceil((document.documentElement.scrollWidth-12)/window.innerWidth));},
+pages:function(){var W=window.innerWidth,mx=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,d.scrollWidth);try{var r=document.createRange();r.selectNodeContents(d);var rs=r.getClientRects();var e=0;for(var i=0;i<rs.length;i++){if(rs[i].width>0){e=Math.max(e,rs[i].right+window.scrollX);}}mx=Math.max(mx,e+8);}catch(x){}return Math.max(1,Math.ceil((mx-12)/W));},
 cur:function(){return Math.round(window.scrollX/window.innerWidth);},
 go:function(i){window.scrollTo(i*window.innerWidth,0);},
 next:function(){var c=AM.cur(),n=AM.pages();if(c<n-1){AM.go(c+1);return 1;}return 0;},
