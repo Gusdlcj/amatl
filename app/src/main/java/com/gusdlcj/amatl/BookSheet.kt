@@ -38,7 +38,7 @@ fun BookSheet(b: Book, onClose: () -> Unit, onRead: () -> Unit) {
     val cover = remember(b.id) {
         if (b.hasCover) BitmapFactory.decodeFile(Library.coverFile(ctx, b).path)?.asImageBitmap() else null
     }
-    var desc by remember { mutableStateOf(AI.cached(ctx, b)) }
+    var desc by remember { mutableStateOf(AI2.cached(ctx, b)) }
     var busy by remember { mutableStateOf(false) }
     var err by remember { mutableStateOf<String?>(null) }
     val hasKey = AI.key(ctx).isNotBlank()
@@ -50,7 +50,7 @@ fun BookSheet(b: Book, onClose: () -> Unit, onRead: () -> Unit) {
         busy = true
         err = null
         scope.launch {
-            val r = withContext(Dispatchers.IO) { AI.describe(ctx, b) }
+            val r = withContext(Dispatchers.IO) { AI2.describe(ctx, b) }
             r.onSuccess { desc = it }
             r.onFailure { err = it.message ?: "Error" }
             busy = false

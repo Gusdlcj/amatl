@@ -92,7 +92,7 @@ fun NotesScreen2(books: List<Book>, onOpen: (Book, Note) -> Unit) {
         if (shown.isEmpty()) {
             Text(
                 if (tab == 2) "Aún no tienes subrayados con nota."
-                else "Aún no tienes subrayados. En un EPUB mantén pulsado un texto; en un PDF usa el lápiz de la barra superior.",
+                else "Aún no tienes subrayados. Mantén pulsado un texto mientras lees, en EPUB o PDF, y elige un color o agrega una nota.",
                 Modifier.padding(24.dp), color = fg.copy(alpha = 0.7f)
             )
         } else {

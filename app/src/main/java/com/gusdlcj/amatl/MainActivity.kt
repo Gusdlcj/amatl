@@ -154,7 +154,7 @@ fun AmatlApp() {
                     label = "nav"
                 ) { key ->
                     when (key) {
-                        "main:0" -> LibraryScreen(
+                        "main:0" -> LibraryScreen2(
                             books,
                             { screen = "scan" },
                             { b -> sheetBook = b }

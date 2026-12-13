@@ -45,7 +45,7 @@ object AI {
 
     fun clearLog(c: Context) { sp(c).edit().remove("log").putLong("u_in", 0L).putLong("u_out", 0L).apply() }
 
-    private fun record(c: Context, p: Prov, m: String, tin: Long, tout: Long, res: String) {
+    fun record(c: Context, p: Prov, m: String, tin: Long, tout: Long, res: String) {
         val a = JSONArray()
         a.put(SimpleDateFormat("d MMM HH:mm", Locale.getDefault()).format(Date()) + " · " + p.name + " · " + m +
             " · " + tin + "→" + tout + " · " + res)
@@ -60,7 +60,7 @@ object AI {
         return if (f.exists()) f.readText() else null
     }
 
-    private fun excerpt(c: Context, b: Book): String {
+    fun excerpt(c: Context, b: Book): String {
         if (b.format != "epub") return ""
         val doc = openEpub(Library.bookFile(c, b)) ?: return ""
         return try {
@@ -83,7 +83,7 @@ object AI {
         }
     }
 
-    private fun post(url: String, heads: Map<String, String>, body: JSONObject): JSONObject {
+    fun post(url: String, heads: Map<String, String>, body: JSONObject): JSONObject {
         val con = URL(url).openConnection() as HttpURLConnection
         con.requestMethod = "POST"
         heads.forEach { (k, v) -> con.setRequestProperty(k, v) }
@@ -106,7 +106,7 @@ object AI {
         return JSONObject(txt)
     }
 
-    private fun base(id: String): String = when (id) {
+    fun base(id: String): String = when (id) {
         "openai" -> "https://api.openai.com/v1"
         "deepseek" -> "https://api.deepseek.com"
         "groq" -> "https://api.groq.com/openai/v1"

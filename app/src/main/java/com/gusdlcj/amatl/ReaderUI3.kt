@@ -120,6 +120,7 @@ fun EpubView3(
     val notesNow by rememberUpdatedState(notes)
     var web by remember { mutableStateOf<WebView?>(null) }
     var curl by remember { mutableStateOf<CurlAnim?>(null) }
+    val pcalc = remember(book.id) { PageCalc(doc?.let { cumChars(it) } ?: LongArray(1)) }
     DisposableEffect(doc) { onDispose { web?.destroy(); doc?.zip?.close() } }
     if (doc == null) {
         Text("No se pudo abrir este EPUB.", Modifier.padding(24.dp), color = fg)
@@ -140,7 +141,7 @@ fun EpubView3(
     fun url() = "https://amatl.local/" + android.net.Uri.encode(doc.spine[ch], "/")
 
     fun report(frac: Float) {
-        progressCb((ch + frac) / doc.spine.size, "Cap. " + (ch + 1) + "/" + doc.spine.size)
+        pageReport(web, book.id, ch, frac, doc, pcalc, progressCb)
         prefs.edit().putString("pos_" + book.id, "$ch;$frac").apply()
     }
 
@@ -290,8 +291,12 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var noteFor by remember { mutableStateOf<SelInfo?>(null) }
     var clearKey by remember { mutableStateOf(0) }
     var jump by remember { mutableStateOf(0) }
-    val doJump: (Float) -> Unit = { f -> if (jumpTo(sp, book, label, f)) jump += 1 }
+    val doJump: (Float) -> Unit = { f -> if (jumpTo2(sp, book, label, f)) jump += 1 }
     val tm = rememberTimer()
+    val tts = remember { TtsC(ctx, book) }
+    var info by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { tts.release() } }
+    LaunchedEffect(progress) { if (progress > 0f) sp.edit().putFloat("prog_" + book.id, progress).putLong("last_" + book.id, System.currentTimeMillis()).apply() }
     DisposableEffect(Unit) { val sv = sp.getFloat("r_bright", -1f); if (sv >= 0f) { val lp = act.window.attributes; lp.screenBrightness = sv; act.window.attributes = lp }; onDispose { val lp = act.window.attributes; lp.screenBrightness = -1f; act.window.attributes = lp } }
     var hlMode by remember { mutableStateOf(false) }
     var hlKey by remember { mutableStateOf("gold") }
@@ -400,6 +405,8 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                         orient = n
                         sp.edit().putString("r_orient", n).apply()
                     }) { Icon(Icons.Outlined.ScreenRotation, "Girar", tint = fg) }
+                    IconButton(onClick = { tts.show() }, Modifier.size(40.dp)) { Icon(Icons.Outlined.Headphones, "Leer en voz alta", tint = if (tts.playing) accent else fg) }
+                    IconButton(onClick = { info = true }, Modifier.size(40.dp)) { Icon(Icons.Outlined.Info, "Información", tint = fg) }
                     TimerButton(tm, fg, accent)
                     TextButton(onClick = { panel = !panel }) {
                         Text("Aa", color = fg, style = MaterialTheme.typography.titleMedium)
@@ -418,7 +425,8 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
                 }
             }
             TopChrome(visible = chrome, modifier = Modifier.align(Alignment.TopCenter).padding(top = 70.dp), enter = fadeIn(), exit = fadeOut()) { BrightnessBar(act, accent, fg, bg) }
-            TopChrome(visible = chrome && !panel, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp), enter = fadeIn(), exit = fadeOut()) { PageBar(progress, label, accent, fg, bg, doJump) }
+            TopChrome(visible = chrome && !panel, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp), enter = fadeIn(), exit = fadeOut()) { if (!tts.open) PageBar(progress, label, accent, fg, bg, doJump) }
+            if (tts.open) { if (!panel) TtsPanel(tts, bg, fg, accent, Modifier.align(Alignment.BottomCenter)) }
             val ps = pdfSel
             if (ps != null && !panel && book.format != "epub") { SelectionBar2(bg, fg, { k -> addPdf(ps, k, "") }, { pdfNote = ps }, { wiki(ctx, ps.text) }, { pdfSel = null }, Modifier.align(Alignment.BottomCenter)) }
             pdfNote?.let { info -> var t2 by remember { mutableStateOf("") }; AlertDialog(onDismissRequest = { pdfNote = null }, title = { Text("Agregar nota") }, text = { OutlinedTextField(value = t2, onValueChange = { t2 = it }, label = { Text("Tu nota") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { addPdf(info, "gold", t2); pdfNote = null }) { Text("Guardar") } }, dismissButton = { TextButton(onClick = { pdfNote = null }) { Text("Cancelar") } }) }
@@ -432,6 +440,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     }
 
     TimerDialogs(tm)
+    if (info) InfoSheet(book) { info = false }
     TimerSheet(tm)
     noteFor?.let { info ->
         var t by remember { mutableStateOf("") }
