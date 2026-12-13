@@ -10,7 +10,7 @@ while(document.body.firstChild){d.appendChild(document.body.firstChild);}
 document.body.appendChild(d);
 if(!document.documentElement.lang){document.documentElement.lang='es';}
 var s=document.createElement('style');
-s.textContent='@font-face{font-family:AmRS;src:url(https://amatl.local/__f/robotoslab.ttf)}html,body{margin:0!important;padding:0!important;height:auto!important;min-height:0!important;width:auto!important;overflow:hidden!important;background:$bg!important}#am,#am *{color:$fg!important;background-color:transparent!important;font-family:$font!important;break-before:auto!important;break-after:auto!important;break-inside:auto!important;page-break-before:auto!important;page-break-after:auto!important;page-break-inside:auto!important}#am{font-size:${size}px!important;line-height:$line!important;text-align:justify;-webkit-hyphens:auto;hyphens:auto}#am p{margin:0 0 .8em 0!important}#am h1,#am h2,#am h3{margin:.7em 0!important}';
+s.textContent='@font-face{font-family:AmRS;src:url(https://amatl.local/__f/robotoslab.ttf)}html,body{margin:0!important;padding:0!important;height:100%!important;width:100%!important;overflow:hidden!important;background:$bg!important}#am,#am *{color:$fg!important;background-color:transparent!important;font-family:$font!important;break-before:auto!important;break-after:auto!important;break-inside:auto!important;page-break-before:auto!important;page-break-after:auto!important;page-break-inside:auto!important}#am{font-size:${size}px!important;line-height:$line!important;text-align:justify;-webkit-hyphens:auto;hyphens:auto}#am p{margin:0 0 .8em 0!important}#am h1,#am h2,#am h3{margin:.7em 0!important}';
 (document.head||document.documentElement).appendChild(s);
 var im=document.createElement('style');im.id='amimg';
 (document.head||document.documentElement).appendChild(im);
@@ -27,13 +27,13 @@ if(v>H*0.1){els[i].style.setProperty(k.replace(/[A-Z]/g,function(x){return '-'+x
 }
 function lay(){
 var W=window.innerWidth,H=window.innerHeight,PV=H<500?14:28;
-d.style.cssText='box-sizing:border-box!important;width:'+W+'px!important;height:'+H+'px!important;padding:'+PV+'px '+M+'px!important;column-width:'+(W-2*M)+'px!important;column-gap:'+(2*M)+'px!important;column-fill:auto!important;';
+d.style.cssText='position:fixed!important;top:0!important;left:0!important;overflow:hidden!important;box-sizing:border-box!important;width:'+W+'px!important;height:'+H+'px!important;padding:'+PV+'px '+M+'px!important;column-width:'+(W-2*M)+'px!important;column-gap:'+(2*M)+'px!important;column-fill:auto!important;';
 document.getElementById('amimg').textContent='#am img,#am svg{max-width:100%!important;max-height:'+(H-2*PV-20)+'px!important;height:auto!important;object-fit:contain}';
 }
 window.AM={
-pages:function(){var W=window.innerWidth,mx=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth,d.scrollWidth);try{var r=document.createRange();r.selectNodeContents(d);var rs=r.getClientRects();var e=0;for(var i=0;i<rs.length;i++){if(rs[i].width>0){e=Math.max(e,rs[i].right+window.scrollX);}}mx=Math.max(mx,e+8);}catch(x){}return Math.max(1,Math.ceil((mx-12)/W));},
-cur:function(){return Math.round(window.scrollX/window.innerWidth);},
-go:function(i){window.scrollTo(i*window.innerWidth,0);},
+pages:function(){return Math.max(1,Math.ceil((d.scrollWidth-12)/window.innerWidth));},
+cur:function(){return Math.round(d.scrollLeft/window.innerWidth);},
+go:function(i){d.scrollLeft=i*window.innerWidth;},
 next:function(){var c=AM.cur(),n=AM.pages();if(c<n-1){AM.go(c+1);return 1;}return 0;},
 prev:function(){var c=AM.cur();if(c>0){AM.go(c-1);return 1;}return 0;},
 frac:function(){return AM.cur()/AM.pages();}
@@ -42,8 +42,11 @@ function place(){var f=$frac;if(f<0){AM.go(AM.pages()-1);}else{AM.go(Math.floor(
 function redo(){var f=AM.frac();lay();AM.go(Math.floor(f*AM.pages()+1e-6));}
 lay();cap();
 setTimeout(function(){lay();place();},150);
-setTimeout(redo,900);
+setTimeout(redo,700);
+setTimeout(redo,1800);
 window.addEventListener('load',redo);
 window.addEventListener('resize',redo);
+var imgs=d.querySelectorAll('img');
+for(var i=0;i<imgs.length;i++){imgs[i].addEventListener('load',redo);}
 })();
 """

@@ -190,7 +190,7 @@ fun PagesView3(
             }
             val b = bmp
             if (b != null) {
-                PdfPage2(b, i, notes, sel, hlKey, cache, onSel)
+                ZoomBox { PdfPage2(b, i, notes, sel, hlKey, cache, onSel) }
             } else {
                 Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
             }
