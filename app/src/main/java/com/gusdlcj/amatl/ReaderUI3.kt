@@ -162,6 +162,8 @@ fun EpubView3(
     }
 
     LaunchedEffect(web, ch) { web?.loadUrl(url()) }
+    SideEffect { READER.web = web; READER.open = { n -> pendingFrac = 0f; ch = n }; READER.onPage = { web?.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) } } }
+    DisposableEffect(Unit) { onDispose { READER.detach() } }
 
     LaunchedEffect(notes) {
         web?.evaluateJavascript("if(window.AMH)AMH.apply(" + hlJson(notes, ch) + ")", null)
@@ -217,6 +219,8 @@ fun EpubView3(
                     override fun onPageFinished(view: WebView, url: String?) {
                         view.evaluateJavascript(jsNow(pendingFrac), null)
                         view.evaluateJavascript(HL_JS, null)
+                        view.evaluateJavascript(AMT_JS, null)
+                        READER.loaded(ch)
                         view.evaluateJavascript("AMH.apply(" + hlJson(notesNow, ch) + ")", null)
                         view.postDelayed({
                             view.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) }
@@ -294,6 +298,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     val doJump: (Float) -> Unit = { f -> if (jumpTo2(sp, book, label, f)) jump += 1 }
     val tm = rememberTimer()
     val tts = remember { TtsC(ctx, book) }
+    SideEffect { READER.color = "rgba(" + (accent.red * 255).toInt() + "," + (accent.green * 255).toInt() + "," + (accent.blue * 255).toInt() + ",0.4)" }
     var info by remember { mutableStateOf(false) }
     DisposableEffect(Unit) { onDispose { tts.release() } }
     LaunchedEffect(progress) { if (progress > 0f) sp.edit().putFloat("prog_" + book.id, progress).putLong("last_" + book.id, System.currentTimeMillis()).apply() }

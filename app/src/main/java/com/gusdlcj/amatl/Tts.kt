@@ -1,6 +1,10 @@
 package com.gusdlcj.amatl
 
 import android.content.Context
+import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -20,17 +24,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import java.util.Locale
 
-class TtsC(private val c: Context, private val b: Book) {
+var CUR_TTS: TtsC? = null
+
+class TtsC(private val c: Context, val b: Book) {
     private val h = Handler(Looper.getMainLooper())
     private var tts: TextToSpeech? = null
     private var ready = false
     private var doc: EpubDoc? = null
     private var ch = 0
     private var sents: List<String> = emptyList()
+    private var offs = IntArray(0)
     private var token = 0
+    private var focus: AudioFocusRequest? = null
     var open by mutableStateOf(false)
     var playing by mutableStateOf(false)
     var idx by mutableStateOf(0)
@@ -41,6 +48,47 @@ class TtsC(private val c: Context, private val b: Book) {
     var msg by mutableStateOf("")
     var showSpeed by mutableStateOf(false)
 
+    private val tickR = object : Runnable {
+        override fun run() {
+            tick()
+            if (sleepEnd > 0L) h.postDelayed(this, 1000)
+        }
+    }
+
+    init { CUR_TTS = this }
+
+    private fun appCtx() = c.applicationContext
+
+    private fun svcStart() {
+        try { appCtx().startForegroundService(Intent(appCtx(), TtsService::class.java)) } catch (e: Exception) { }
+    }
+    private fun svcUpdate() { try { TtsService.inst?.update() } catch (e: Exception) { } }
+    private fun svcStop() { try { appCtx().stopService(Intent(appCtx(), TtsService::class.java)) } catch (e: Exception) { } }
+
+    private fun focusOn() {
+        try {
+            val am = appCtx().getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            if (focus == null) {
+                focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(
+                        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+                    )
+                    .setOnAudioFocusChangeListener { f ->
+                        if (f == AudioManager.AUDIOFOCUS_LOSS || f == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) h.post { pause() }
+                    }.build()
+            }
+            am.requestAudioFocus(focus!!)
+        } catch (e: Exception) { }
+    }
+
+    private fun focusOff() {
+        try {
+            val am = appCtx().getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            focus?.let { am.abandonAudioFocusRequest(it) }
+        } catch (e: Exception) { }
+    }
+
     fun show() {
         open = true
         if (b.format != "epub") {
@@ -48,13 +96,20 @@ class TtsC(private val c: Context, private val b: Book) {
             return
         }
         msg = ""
+        askNotif(c)
         if (tts == null) {
-            tts = TextToSpeech(c.applicationContext) { st ->
+            tts = TextToSpeech(appCtx()) { st ->
                 h.post {
                     if (st == TextToSpeech.SUCCESS) {
                         val r = tts?.setLanguage(Locale("es"))
                         ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
                         if (!ready) msg = "Instala la voz en español en Ajustes del teléfono, Salida de texto a voz."
+                        try {
+                            tts?.setAudioAttributes(
+                                AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+                            )
+                        } catch (e: Exception) { }
                         tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                             override fun onStart(id: String?) {}
                             override fun onDone(id: String?) { adv(id) }
@@ -94,17 +149,26 @@ class TtsC(private val c: Context, private val b: Book) {
         val d = doc ?: return
         val e = d.zip.getEntry(d.spine[n])
         val txt = if (e == null) "" else try {
-            htmlToText(d.zip.getInputStream(e).bufferedReader().readText(), true)
+            htmlToText(decodeEnt(d.zip.getInputStream(e).bufferedReader().readText()), true)
         } catch (x: Exception) { "" }
         sents = txt.split(Regex("(?<=[.!?…])\\s+|\\n+")).map { it.trim() }.filter { it.length > 1 }.flatMap { it.chunked(3500) }
         total = sents.size
+        offs = IntArray(sents.size)
+        var a = 0
+        sents.forEachIndexed { i, s ->
+            offs[i] = a
+            a += s.count { !it.isWhitespace() }
+        }
     }
 
     fun play() {
         if (!ready) return
         playing = true
         token += 1
+        focusOn()
         speakNow()
+        svcStart()
+        svcUpdate()
     }
 
     private fun speakNow() {
@@ -114,6 +178,9 @@ class TtsC(private val c: Context, private val b: Book) {
                 playing = false
                 token += 1
                 idx = 0
+                READER.clear()
+                focusOff()
+                svcUpdate()
                 return
             }
             ch += 1
@@ -122,22 +189,34 @@ class TtsC(private val c: Context, private val b: Book) {
         }
         tts?.setSpeechRate(rate)
         tts?.speak(sents[idx], TextToSpeech.QUEUE_FLUSH, null, "u" + token + "_" + idx)
+        READER.mark(ch, sents[idx], offs[idx])
     }
 
     fun pause() {
         playing = false
         token += 1
         tts?.stop()
+        focusOff()
+        svcUpdate()
     }
 
     fun toggle() { if (playing) pause() else play() }
 
     fun skip(n: Int) {
         if (sents.isEmpty()) return
-        idx = (idx + n).coerceIn(0, sents.size - 1)
+        val d = doc
+        val t = idx + n
+        if (t < 0 && ch > 0 && d != null) {
+            ch -= 1
+            loadCh(ch)
+            idx = (sents.size + t).coerceAtLeast(0)
+        } else idx = t.coerceAtLeast(0)
         if (playing) {
             token += 1
             speakNow()
+        } else {
+            idx = idx.coerceAtMost(sents.size - 1)
+            READER.mark(ch, sents[idx], offs[idx])
         }
     }
 
@@ -147,11 +226,30 @@ class TtsC(private val c: Context, private val b: Book) {
             token += 1
             speakNow()
         }
+        svcUpdate()
     }
 
-    fun sleep(min: Int) { sleepEnd = System.currentTimeMillis() + min * 60000L }
-    fun extend() { sleepEnd = (if (sleepEnd > 0L) sleepEnd else System.currentTimeMillis()) + 15 * 60000L }
-    fun clearSleep() { sleepEnd = 0L }
+    fun cycleRate() {
+        val l = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
+        changeRate(l[(l.indexOf(rate) + 1) % l.size])
+    }
+
+    fun sleep(min: Int) {
+        sleepEnd = System.currentTimeMillis() + min * 60000L
+        h.removeCallbacks(tickR)
+        h.post(tickR)
+    }
+
+    fun extend() {
+        sleepEnd = (if (sleepEnd > 0L) sleepEnd else System.currentTimeMillis()) + 15 * 60000L
+        h.removeCallbacks(tickR)
+        h.post(tickR)
+    }
+
+    fun clearSleep() {
+        sleepEnd = 0L
+        h.removeCallbacks(tickR)
+    }
 
     fun tick() {
         now = System.currentTimeMillis()
@@ -163,16 +261,21 @@ class TtsC(private val c: Context, private val b: Book) {
 
     fun stop() {
         pause()
-        sleepEnd = 0L
+        clearSleep()
         open = false
         showSpeed = false
+        READER.clear()
+        svcStop()
     }
 
     fun release() {
-        pause()
+        stop()
         try { tts?.shutdown() } catch (e: Exception) { }
         try { doc?.zip?.close() } catch (e: Exception) { }
         tts = null
+        ready = false
+        h.removeCallbacksAndMessages(null)
+        if (CUR_TTS === this) CUR_TTS = null
     }
 
     val left: Int get() = if (sleepEnd == 0L) 0 else ((sleepEnd - now) / 1000L).toInt().coerceAtLeast(0)
@@ -180,12 +283,6 @@ class TtsC(private val c: Context, private val b: Book) {
 
 @Composable
 fun TtsPanel(t: TtsC, bg: Color, fg: Color, accent: Color, modifier: Modifier) {
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(1000)
-            t.tick()
-        }
-    }
     val shape = RoundedCornerShape(24.dp)
     Column(
         modifier.padding(12.dp).shadow(10.dp, shape).clip(shape).background(bg)
