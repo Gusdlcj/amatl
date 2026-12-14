@@ -197,7 +197,7 @@ fun HlModeBar(
 
 @Composable
 fun SelectionBar2(
-    bg: Color, fg: Color, onColor: (String) -> Unit, onNote: () -> Unit, onWiki: () -> Unit,
+    bg: Color, fg: Color, onColor: (String) -> Unit, onNote: () -> Unit, onWiki: () -> Unit, onDefine: () -> Unit,
     onClose: () -> Unit, modifier: Modifier
 ) {
     val shape = RoundedCornerShape(32.dp)
@@ -213,6 +213,7 @@ fun SelectionBar2(
         }
         IconButton(onClick = onNote, Modifier.size(44.dp)) { Icon(Icons.Outlined.EditNote, "Nota", tint = fg) }
         IconButton(onClick = onWiki, Modifier.size(44.dp)) { Icon(Icons.Outlined.Public, "Wikipedia", tint = fg) }
+        IconButton(onClick = onDefine, Modifier.size(44.dp)) { Icon(Icons.Outlined.MenuBook, "Definir", tint = fg) }
         IconButton(onClick = onClose, Modifier.size(44.dp)) { Icon(Icons.Outlined.Close, "Cerrar", tint = fg) }
     }
 }

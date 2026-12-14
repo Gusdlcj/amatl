@@ -294,6 +294,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
     var sel by remember { mutableStateOf<SelInfo?>(null) }
     var noteFor by remember { mutableStateOf<SelInfo?>(null) }
     var clearKey by remember { mutableStateOf(0) }
+    var defText by remember { mutableStateOf<String?>(null) }
     var jump by remember { mutableStateOf(0) }
     val doJump: (Float) -> Unit = { f -> if (jumpTo2(sp, book, label, f)) jump += 1 }
     val tm = rememberTimer()
@@ -433,11 +434,11 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
             TopChrome(visible = chrome && !panel, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp), enter = fadeIn(), exit = fadeOut()) { if (!tts.open) PageBar(progress, label, accent, fg, bg, doJump) }
             if (tts.open) { if (!panel) TtsPanel(tts, bg, fg, accent, Modifier.align(Alignment.BottomCenter)) }
             val ps = pdfSel
-            if (ps != null && !panel && book.format != "epub") { SelectionBar2(bg, fg, { k -> addPdf(ps, k, "") }, { pdfNote = ps }, { wiki(ctx, ps.text) }, { pdfSel = null }, Modifier.align(Alignment.BottomCenter)) }
+            if (ps != null && !panel && book.format != "epub") { SelectionBar2(bg, fg, { k -> addPdf(ps, k, "") }, { pdfNote = ps }, { wiki(ctx, ps.text) }, { defText = ps.text }, { pdfSel = null }, Modifier.align(Alignment.BottomCenter)) }
             pdfNote?.let { info -> var t2 by remember { mutableStateOf("") }; AlertDialog(onDismissRequest = { pdfNote = null }, title = { Text("Agregar nota") }, text = { OutlinedTextField(value = t2, onValueChange = { t2 = it }, label = { Text("Tu nota") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { addPdf(info, "gold", t2); pdfNote = null }) { Text("Guardar") } }, dismissButton = { TextButton(onClick = { pdfNote = null }) { Text("Cancelar") } }) }
             val s = sel
             if (s != null && !panel) {
-                SelectionBar2(bg, fg, { k -> add(s, k, "") }, { noteFor = s }, { wiki(ctx, s.text) },
+                SelectionBar2(bg, fg, { k -> add(s, k, "") }, { noteFor = s }, { wiki(ctx, s.text) }, { defText = s.text },
                     { sel = null; clearKey += 1 }, Modifier.align(Alignment.BottomCenter))
             }
         }
@@ -446,6 +447,7 @@ fun ReaderScreen4(book: Book, onBack: () -> Unit) {
 
     TimerDialogs(tm)
     if (info) InfoSheet(book) { info = false }
+    defText?.let { DefineSheet(it) { defText = null } }
     TimerSheet(tm)
     noteFor?.let { info ->
         var t by remember { mutableStateOf("") }
