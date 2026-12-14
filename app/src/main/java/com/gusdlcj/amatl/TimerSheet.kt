@@ -77,7 +77,7 @@ fun TimerSheet(tm: TimerSt) {
                     HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = fg.copy(alpha = 0.08f))
                     SheetRow(Icons.Outlined.Add, "Sumar 15 minutos", "", accent) { tm.extend(ctx, 15) }
                 } else {
-                    listOf(10, 20, 30, 45).forEachIndexed { i, m ->
+                    timerPresets(ctx).forEachIndexed { i, m ->
                         if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = fg.copy(alpha = 0.08f))
                         SheetRow(Icons.Outlined.PlayArrow, m.toString() + " minutos", "", accent) {
                             askNotif(ctx)

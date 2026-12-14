@@ -132,7 +132,7 @@ fun AmatlApp() {
 
     BackHandler(enabled = screen != "main") {
         screen = when (screen) {
-            "appearance", "about", "support", "ai", "dict" -> "settings"
+            "appearance", "about", "support", "ai", "dict", "reading", "timer", "folders" -> "settings"
             else -> "main"
         }
     }
@@ -191,6 +191,9 @@ fun AmatlApp() {
                         "editprofile" -> EditProfileScreen { screen = "main" }
                         "history" -> HistoryScreen { screen = "main" }
                         "dict" -> DictScreen { screen = "settings" }
+                        "reading" -> ReadSettings { screen = "settings" }
+                        "timer" -> TimerSettings { screen = "settings" }
+                        "folders" -> FolderSettings { screen = "settings" }
                         "ai" -> AiScreen2 { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)

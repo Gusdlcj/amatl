@@ -164,7 +164,7 @@ class TimerSt {
         endAt = 0L; pausedAt = 0L
         minutes = 0
         done = true
-        app?.let { Notif.done(it, doneMin) }
+        app?.let { if (it.getSharedPreferences("amatl", Context.MODE_PRIVATE).getBoolean("t_notify", true)) Notif.done(it, doneMin) }
     }
 }
 

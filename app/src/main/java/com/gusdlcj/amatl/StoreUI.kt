@@ -51,7 +51,7 @@ fun StoreRow(g: GBook, book: Book?, loading: Boolean, onGet: () -> Unit, onRead:
         Column(Modifier.weight(1f)) {
             Text(g.title, maxLines = 3, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
             if (g.author.isNotBlank()) {
-                Text(g.author, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                Text(g.author + " · " + g.lang.uppercase(), maxLines = 1, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.7f))
             }
         }
@@ -71,6 +71,7 @@ fun StoreScreen(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> Un
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val sp = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
+    Store.dir = ctx.cacheDir
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
     val langs = listOf("es", "en", "")
@@ -84,7 +85,7 @@ fun StoreScreen(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> Un
     var mine by remember { mutableStateOf(mapOf<Int, Book>()) }
 
     LaunchedEffect(q, li) {
-        delay(450)
+        if (q.isNotBlank()) delay(450)
         busy = true
         err = ""
         try {

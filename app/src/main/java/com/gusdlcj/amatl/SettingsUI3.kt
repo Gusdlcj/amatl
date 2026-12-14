@@ -83,12 +83,12 @@ fun SettingsScreen3(onBack: () -> Unit, go: (String) -> Unit) {
         PSec("Interfaz y apariencia", listOf(
             PItem(Icons.Outlined.Palette, "Apariencia", "Tema, color de acento y AMOLED", "appearance"))),
         PSec("Lectura", listOf(
-            PItem(Icons.Outlined.AutoStories, "Libros y lectura", "Fuente, interlineado y márgenes", null),
+            PItem(Icons.Outlined.AutoStories, "Libros y lectura", "Fuente, interlineado y márgenes", "reading"),
             PItem(Icons.Outlined.Translate, "Diccionario", "En línea y sin conexión (StarDict)", "dict"),
-            PItem(Icons.Outlined.Timer, "Temporizador", "Sesiones de lectura y rachas", null),
+            PItem(Icons.Outlined.Timer, "Temporizador", "Sesiones de lectura y rachas", "timer"),
             PItem(Icons.Outlined.AutoAwesome, "Inteligencia artificial", "Proveedor, modelo y clave de API", "ai"))),
         PSec("Biblioteca", listOf(
-            PItem(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Rutas de búsqueda y archivos ignorados", null))),
+            PItem(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Rutas de búsqueda y archivos ignorados", "folders"))),
         PSec("Información", listOf(
             PItem(Icons.Outlined.Favorite, "Apoyo", "Comparte, da una estrella o invítame un café", "support"),
             PItem(Icons.Outlined.Info, "Acerca de", "Amatl 0.1.0, autor y código abierto", "about")))
