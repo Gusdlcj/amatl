@@ -88,6 +88,8 @@ fun StoreScreen(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> Un
         if (q.isNotBlank()) delay(450)
         busy = true
         err = ""
+        list = emptyList()
+        next = null
         try {
             val p = withContext(Dispatchers.IO) { Store.fetch(Store.url(q, langs[li])) }
             list = p.items
@@ -97,7 +99,7 @@ fun StoreScreen(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> Un
         } catch (e: Exception) {
             list = emptyList()
             next = null
-            err = "No se pudo conectar. Revisa tu internet."
+            err = "La tienda no respondió (puede estar lenta). Cambia de pestaña para reintentar."
         }
         busy = false
     }

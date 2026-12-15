@@ -34,7 +34,7 @@ window.AM={
 pages:function(){return Math.max(1,Math.ceil((d.scrollWidth-12)/window.innerWidth));},
 cur:function(){return Math.round(d.scrollLeft/window.innerWidth);},
 go:function(i){d.scrollLeft=i*window.innerWidth;},
-next:function(){var c=AM.cur(),n=AM.pages();if(c<n-1){AM.go(c+1);return 1;}return 0;},
+next:function(){var c=AM.cur(),n=AM.pages(),b=d.scrollLeft;if(c<n-1){AM.go(c+1);if(Math.abs(d.scrollLeft-b)>2)return 1;}return 0;},
 prev:function(){var c=AM.cur();if(c>0){AM.go(c-1);return 1;}return 0;},
 frac:function(){return AM.cur()/AM.pages();}
 };
