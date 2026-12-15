@@ -125,15 +125,17 @@ fun AmatlApp() {
     }
 
     val tabs = listOf(
-        Tab("Biblioteca", Icons.Outlined.LocalLibrary),
+        Tab("Biblioteca", Icons.Outlined.MenuBook),
         Tab("Libros", Icons.Outlined.CloudDownload),
-        Tab("Notas", Icons.Outlined.EditNote),
-        Tab("Perfil", Icons.Outlined.Person)
+        Tab("Notas", Icons.Outlined.Bookmark),
+        Tab("Ajustes", Icons.Outlined.Settings)
     )
 
     BackHandler(enabled = screen != "main") {
         screen = when (screen) {
             "appearance", "about", "support", "ai", "dict", "reading", "timer", "folders" -> "settings"
+            "editprofile", "medals", "history" -> "profile"
+            "profile" -> "settings"
             else -> "main"
         }
     }
@@ -143,8 +145,8 @@ fun AmatlApp() {
         Scaffold(
             containerColor = bg,
             bottomBar = {
-                if (screen == "main") {
-                    FloatingNav2(tabs.map { it.icon }, tabs.map { it.label }, tab, { tab = it }, accent, fg, bg)
+                if (screen == "main" || screen == "settings") {
+                    AmatlNav(tabs.map { it.icon }, tabs.map { it.label }, if (screen == "settings") 3 else tab, { i -> if (i == 3) screen = "settings" else { tab = i; screen = "main" } }, accent, fg, bg)
                 }
             }
         ) { padding ->
@@ -166,7 +168,7 @@ fun AmatlApp() {
                         }
                         "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
                         "main:1" -> StoreScreen(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
-                        "main:3" -> ProfileScreen5(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
+                        "profile" -> ProfileScreen5(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
                             if (b != null) ReaderScreen4(b) { screen = "main" }
@@ -188,9 +190,9 @@ fun AmatlApp() {
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
                         ) { screen = "settings" }
                         "support" -> SupportScreen { screen = "settings" }
-                        "medals" -> MedalsScreen(books) { screen = "main" }
-                        "editprofile" -> EditProfileScreen { screen = "main" }
-                        "history" -> HistoryScreen { screen = "main" }
+                        "medals" -> MedalsScreen(books) { screen = "profile" }
+                        "editprofile" -> EditProfileScreen { screen = "profile" }
+                        "history" -> HistoryScreen { screen = "profile" }
                         "dict" -> DictScreen { screen = "settings" }
                         "reading" -> ReadSettings { screen = "settings" }
                         "timer" -> TimerSettings { screen = "settings" }

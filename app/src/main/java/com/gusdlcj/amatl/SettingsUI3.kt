@@ -81,6 +81,7 @@ fun SettingsScreen3(onBack: () -> Unit, go: (String) -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val secs = listOf(
         PSec("Interfaz y apariencia", listOf(
+            PItem(Icons.Outlined.Person, "Perfil", "Estadísticas, medallas e historial", "profile"),
             PItem(Icons.Outlined.Palette, "Apariencia", "Tema, color de acento y AMOLED", "appearance"))),
         PSec("Lectura", listOf(
             PItem(Icons.Outlined.AutoStories, "Libros y lectura", "Fuente, interlineado y márgenes", "reading"),
