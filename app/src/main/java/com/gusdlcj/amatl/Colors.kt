@@ -2,21 +2,15 @@ package com.gusdlcj.amatl
 
 import androidx.compose.ui.graphics.Color
 
-data class AccentOpt(val key: String, val name: String, val light: Color, val dark: Color)
+data class AccentOpt(val key: String, val name: String, val light: Color, val dark: Color, val swatch: Color = light)
 
 val ACCENTS = listOf(
-    AccentOpt("gold", "Oro", Color(0xFFA5801F), Color(0xFFD4AF5A)),
-    AccentOpt("terra", "Terracota", Color(0xFFB23A22), Color(0xFFE07A5F)),
-    AccentOpt("green", "Salvia", Color(0xFF4F7A57), Color(0xFF8DBB95)),
-    AccentOpt("blue", "Azul", Color(0xFF3B6FD4), Color(0xFF8FAEF0)),
-    AccentOpt("violet", "Violeta", Color(0xFF7E57C2), Color(0xFFB79CE8)),
-    AccentOpt("rose", "Rosa", Color(0xFFC2456E), Color(0xFFEE8AA8)),
-    AccentOpt("teal", "Turquesa", Color(0xFF00838F), Color(0xFF4DD0E1)),
-    AccentOpt("orange", "Naranja", Color(0xFFE65100), Color(0xFFFFA45C)),
-    AccentOpt("lime", "Lima", Color(0xFF7C8B00), Color(0xFFC6D84A)),
-    AccentOpt("indigo", "Índigo", Color(0xFF3949AB), Color(0xFF9FA8DA)),
-    AccentOpt("brown", "Café", Color(0xFF6D4C41), Color(0xFFBCAAA4)),
-    AccentOpt("red", "Rojo", Color(0xFFC62828), Color(0xFFEF7B7B))
+    AccentOpt("amate", "Amate", Color(0xFF66734F), Color(0xFF9AA989), Color(0xFF66734F)),
+    AccentOpt("gold", "Oro mate", Color(0xFFB8942F), Color(0xFFD0AE61), Color(0xFFB8942F)),
+    AccentOpt("paper", "Papel", Color(0xFF8A7C66), Color(0xFFC9BCA4), Color(0xFFD8CBB5)),
+    AccentOpt("ink", "Tinta", Color(0xFF4D4941), Color(0xFFB5AE9F), Color(0xFF4D4941)),
+    AccentOpt("wood", "Madera", Color(0xFF805B43), Color(0xFFB58C68), Color(0xFF805B43)),
+    AccentOpt("emerald", "Esmeralda", Color(0xFF36745C), Color(0xFF91AA91), Color(0xFF36745C))
 )
 
-fun accentOf(key: String): AccentOpt = ACCENTS.firstOrNull { it.key == key } ?: ACCENTS[0]
+fun accentOf(key: String): AccentOpt = ACCENTS.firstOrNull { it.key == key } ?: ACCENTS[1]

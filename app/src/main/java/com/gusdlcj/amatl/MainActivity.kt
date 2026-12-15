@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -88,7 +89,7 @@ fun AmatlApp() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
-    var mode by remember { mutableStateOf(prefs.getString("theme", "system") ?: "system") }
+    var mode by remember { mutableStateOf(prefs.getString("theme", "light") ?: "light") }
     var amoled by remember { mutableStateOf(prefs.getBoolean("amoled", false)) }
     var accentKey by remember { mutableStateOf(prefs.getString("accent", "gold") ?: "gold") }
     var tab by remember { mutableStateOf(0) }
@@ -102,13 +103,13 @@ fun AmatlApp() {
     val accent = accentOf(accentKey).let { if (dark) it.dark else it.light }
     val bg = when {
         dark && amoled -> Color.Black
-        dark -> Color(0xFF1E1A18)
-        else -> Color(0xFFF7F3EC)
+        dark -> Color(0xFF211F1B)
+        else -> Color(0xFFF3EBDD)
     }
-    val fg = if (dark) Color(0xFFEFE6D8) else Color(0xFF2B2623)
+    val fg = if (dark) Color(0xFFEEE4D2) else Color(0xFF292722)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.copy(
-        primary = accent, background = bg, surface = bg,
+        primary = accent, onPrimary = (if (accent.luminance() > 0.2f) Color(0xFF292722) else Color.White), background = bg, surface = bg,
         onBackground = fg, onSurface = fg
     )
 
@@ -184,7 +185,7 @@ fun AmatlApp() {
                             }
                         }
                         "settings" -> SettingsScreen3({ screen = "main" }) { screen = it }
-                        "appearance" -> AppearanceScreen2(accentKey, { accentKey = it; prefs.edit().putString("accent", it).apply() },
+                        "appearance" -> AppearanceScreen3(accentKey, { accentKey = it; prefs.edit().putString("accent", it).apply() },
                             mode, { mode = it; prefs.edit().putString("theme", it).apply() },
                             dark,
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
