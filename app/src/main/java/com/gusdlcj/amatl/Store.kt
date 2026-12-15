@@ -14,10 +14,10 @@ class GPage(val items: List<GBook>, val next: String?)
 
 object Store {
     var dir: File? = null
-    private val mem = HashMap<String, String>()
-    private val covers = HashMap<String, Bitmap>()
+    val mem = java.util.concurrent.ConcurrentHashMap<String, String>()
+    val covers = java.util.concurrent.ConcurrentHashMap<String, Bitmap>()
 
-    private fun open(u: String): HttpURLConnection {
+    fun open(u: String): HttpURLConnection {
         val c = URL(u).openConnection() as HttpURLConnection
         c.setRequestProperty("User-Agent", "Amatl/0.1 (https://github.com/Gusdlcj/amatl)")
         c.connectTimeout = 20000
@@ -41,7 +41,8 @@ object Store {
     private fun raw(u: String): String {
         mem[u]?.let { return it }
         val f = dir?.let { File(it, "g_" + Math.abs(u.hashCode()) + ".json") }
-        if (f != null && f.exists() && System.currentTimeMillis() - f.lastModified() < 43200000L) {
+        if (f != null && f.exists()) {
+            if (System.currentTimeMillis() - f.lastModified() > 3600000L) StoreWarm.refresh(u, f)
             val t = f.readText()
             mem[u] = t
             return t
