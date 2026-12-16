@@ -76,7 +76,7 @@ fun ReaderPanel2(
     var line by remember(rp.line) { mutableStateOf(rp.line) }
     var margin by remember(rp.margin) { mutableStateOf(rp.margin.toFloat()) }
     val card = fg.copy(alpha = 0.07f)
-    MaterialTheme(colorScheme = cs) {
+    MaterialTheme(colorScheme = cs, typography = AmatlTypography) {
         Surface(
             Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -283,7 +283,7 @@ fun ReaderPanel3(
     } else {
         val cs = MaterialTheme.colorScheme.copy(onSurface = fg, background = bg, surface = bg)
         val card = fg.copy(alpha = 0.07f)
-        MaterialTheme(colorScheme = cs) {
+        MaterialTheme(colorScheme = cs, typography = AmatlTypography) {
             Surface(
                 Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),

@@ -16,13 +16,14 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 val FONTS = listOf(
-    "serif" to "Serif", "sans" to "Sans", "roboto" to "Roboto", "slab" to "Roboto Slab",
+    "literata" to "Literata", "serif" to "Serif", "sans" to "Sans", "roboto" to "Roboto", "slab" to "Roboto Slab",
     "droidserif" to "Droid Serif", "droidsans" to "Droid Sans", "courier" to "Courier",
     "minion" to "Minion", "myriad" to "Myriad"
 )
 
 fun fontCss(f: String): String = when (f) {
     "sans" -> "Roboto,Arial,sans-serif"
+    "literata" -> "AmLit,Georgia,serif"
     "roboto" -> "Roboto,sans-serif"
     "slab" -> "AmRS,\"Roboto Slab\",serif"
     "droidserif" -> "\"Droid Serif\",\"Noto Serif\",serif"

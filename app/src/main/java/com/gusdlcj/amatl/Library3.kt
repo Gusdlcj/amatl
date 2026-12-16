@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Search
@@ -100,7 +101,7 @@ fun FilterRow(labels: List<String>, sel: Int, onSel: (Int) -> Unit) {
                 Text(t, color = col, style = MaterialTheme.typography.bodyMedium,
                     fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
                 Spacer(Modifier.height(6.dp))
-                Box(Modifier.height(2.dp).fillMaxWidth().background(line))
+                Box(Modifier.height(2.dp).width(24.dp).background(line))
             }
         }
     }
@@ -137,7 +138,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 32.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 48.dp),
         horizontalArrangement = Arrangement.spacedBy(20.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
         modifier = Modifier.fillMaxSize()
@@ -146,7 +147,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
             Column {
                 Row(verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f)) {
-                        Text("Amatl.", fontSize = 36.sp, color = fg)
+                        Text("Amatl.", fontFamily = Literata, fontSize = 36.sp, color = fg)
                         Text("UNA BIBLIOTECA PERSONAL", style = MaterialTheme.typography.labelMedium,
                             letterSpacing = 1.sp, color = fg.copy(alpha = 0.6f))
                     }
@@ -165,8 +166,8 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     )
                     HorizontalDivider(Modifier.padding(top = 6.dp), color = accent)
                 }
-                HorizontalDivider(Modifier.padding(top = 18.dp, bottom = 28.dp), color = fg.copy(alpha = 0.14f))
-                Text("Tus libros, tus historias.", fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = fg)
+                HorizontalDivider(Modifier.padding(top = 14.dp, bottom = 14.dp), color = fg.copy(alpha = 0.14f))
+                Text("Tus libros, tus historias.", fontFamily = Literata, fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = fg)
                 Spacer(Modifier.height(6.dp))
                 Text((if (books.size == 1) "1 libro" else books.size.toString() + " libros") + " en tu biblioteca",
                     color = fg.copy(alpha = 0.65f))
@@ -199,10 +200,10 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                                 Box(Modifier.fillMaxWidth(contP).fillMaxHeight().background(accent))
                             }
                             Spacer(Modifier.height(8.dp))
-                            Text("Continuar lectura · " + (contP * 100).toInt() + "%",
+                            Text(if (contP < 0.01f) "Aún sin comenzar" else "Continuar lectura · " + (contP * 100).toInt() + "%",
                                 color = fg.copy(alpha = 0.65f), style = MaterialTheme.typography.bodySmall)
                         }
-                        Text("→", color = accent, fontSize = 22.sp, modifier = Modifier.padding(start = 12.dp))
+                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.padding(start = 12.dp), tint = accent)
                     }
                     HorizontalDivider(Modifier.padding(top = 24.dp), color = fg.copy(alpha = 0.14f))
                 }
@@ -214,7 +215,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     Text("En tu biblioteca", Modifier.weight(1f), fontSize = 22.sp,
                         fontWeight = FontWeight.SemiBold, color = fg)
                     if (canMore) {
-                        Text(if (all) "Ver menos" else "Ver todos →", color = fg.copy(alpha = 0.65f),
+                        Text(if (all) "Ver menos" else "Ver todos", color = fg.copy(alpha = 0.65f),
                             modifier = Modifier.clickable(
                                 interactionSource = remember { MutableInteractionSource() }, indication = null
                             ) { all = !all })

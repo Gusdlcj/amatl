@@ -238,7 +238,7 @@ fun Stepper(label: String, value: String, onMinus: () -> Unit, onPlus: () -> Uni
 fun ReaderPanel(rp: ReaderPrefs, bg: Color, fg: Color, appBg: Color, appFg: Color, onChange: (ReaderPrefs) -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     val cs = MaterialTheme.colorScheme.copy(onSurface = fg, background = bg, surface = bg)
-    MaterialTheme(colorScheme = cs) {
+    MaterialTheme(colorScheme = cs, typography = AmatlTypography) {
         Surface(
             Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),

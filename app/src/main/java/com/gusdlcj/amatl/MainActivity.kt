@@ -141,7 +141,7 @@ fun AmatlApp() {
         }
     }
 
-    MaterialTheme(colorScheme = scheme) {
+    MaterialTheme(colorScheme = scheme, typography = AmatlTypography) {
         sheetBook?.let { b -> BookSheet(b, { sheetBook = null }) { sheetBook = null; reading = b; screen = "reader" } }
         Scaffold(
             containerColor = bg,

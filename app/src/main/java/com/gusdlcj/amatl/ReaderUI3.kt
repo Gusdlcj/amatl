@@ -209,6 +209,7 @@ fun EpubView3(
                         val empty = WebResourceResponse("text/plain", "UTF-8", ByteArrayInputStream(ByteArray(0)))
                         if (request.url.host != "amatl.local") return empty
                         val p = request.url.path?.trimStart('/') ?: return empty
+                        if (p == "__f/literata.ttf") return try { WebResourceResponse("font/ttf", "UTF-8", c.resources.openRawResource(R.font.literata)) } catch (x: Exception) { empty }
                         if (p.startsWith("__f/")) return try { WebResourceResponse("font/ttf", "UTF-8", c.assets.open("fonts/" + p.removePrefix("__f/"))) } catch (x: Exception) { empty }
                         val e = doc.zip.getEntry(p) ?: return empty
                         return try {
