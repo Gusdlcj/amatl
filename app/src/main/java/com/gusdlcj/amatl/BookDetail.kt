@@ -49,7 +49,7 @@ fun DetailHead(b: Book, onBack: () -> Unit) {
         HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.14f))
         Spacer(Modifier.height(28.dp))
         Box(
-            Modifier.fillMaxWidth(0.58f).aspectRatio(2f / 3f).clip(RoundedCornerShape(4.dp))
+            Modifier.fillMaxWidth(0.40f).aspectRatio(2f / 3f).clip(RoundedCornerShape(4.dp))
                 .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center
         ) {
@@ -157,6 +157,17 @@ fun BookDetail(b: Book, onBack: () -> Unit, onRead: () -> Unit) {
                     Text("Regenerar")
                 }
             }
+            Spacer(Modifier.height(28.dp))
+            HorizontalDivider(color = fg.copy(alpha = 0.14f))
+            Spacer(Modifier.height(20.dp))
+            Text("INFORMACIÓN", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp, color = fg.copy(alpha = 0.6f))
+            listOf("Formato" to b.format.uppercase(), "Tamaño" to "%.1f MB".format(Library.bookFile(ctx, b).length() / 1048576.0), "Subrayados" to Notes.load(ctx).count { it.bookId == b.id }.toString(), "Progreso" to (prog * 100).toInt().toString() + "%").forEach { (k, v) ->
+                Row(Modifier.fillMaxWidth().padding(top = 16.dp)) {
+                    Text(k, Modifier.weight(1f), color = fg.copy(alpha = 0.65f))
+                    Text(v, fontWeight = FontWeight.SemiBold, color = fg)
+                }
+            }
+            Spacer(Modifier.height(16.dp))
             Text("Generado con IA, puede tener errores.", style = MaterialTheme.typography.bodySmall,
                 color = fg.copy(alpha = 0.5f))
         }
