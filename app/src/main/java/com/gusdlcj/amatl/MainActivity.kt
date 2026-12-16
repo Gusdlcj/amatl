@@ -142,7 +142,6 @@ fun AmatlApp() {
     }
 
     MaterialTheme(colorScheme = scheme, typography = AmatlTypography) {
-        sheetBook?.let { b -> BookSheet(b, { sheetBook = null }) { sheetBook = null; reading = b; screen = "reader" } }
         Scaffold(
             containerColor = bg,
             bottomBar = {
@@ -152,6 +151,7 @@ fun AmatlApp() {
             }
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
+                if (screen != "reader") LeafBackdrop()
                 Crossfade(
                     targetState = if (screen == "main") "main:" + tab else screen,
                     animationSpec = androidx.compose.animation.core.tween(160),
@@ -161,7 +161,7 @@ fun AmatlApp() {
                         "main:0" -> LibraryScreen3(
                             books,
                             { screen = "scan" },
-                            { b -> sheetBook = b }
+                            { b -> sheetBook = b; screen = "book" }
                         ) { b ->
                             Library.delete(ctx, b)
                             books = books.filter { it.id != b.id }
@@ -198,6 +198,7 @@ fun AmatlApp() {
                         "reading" -> ReadSettings { screen = "settings" }
                         "timer" -> TimerSettings { screen = "settings" }
                         "folders" -> FolderSettings { screen = "settings" }
+                        "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
                         "ai" -> AiScreen2 { screen = "settings" }
                         "about" -> AboutScreen { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
