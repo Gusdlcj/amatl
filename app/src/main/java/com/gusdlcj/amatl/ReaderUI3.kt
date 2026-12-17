@@ -162,7 +162,7 @@ fun EpubView3(
     }
 
     LaunchedEffect(web, ch) { web?.loadUrl(url()) }
-    SideEffect { READER.web = web; READER.open = { n -> pendingFrac = 0f; ch = n }; READER.onPage = { web?.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) } } }
+    SideEffect { READER.turn = { n -> turn(n) }; READER.web = web; READER.open = { n -> pendingFrac = 0f; ch = n }; READER.onPage = { web?.evaluateJavascript("AM.frac()") { f -> report(f?.toFloatOrNull() ?: 0f) } } }
     DisposableEffect(Unit) { onDispose { READER.detach() } }
 
     LaunchedEffect(notes) {

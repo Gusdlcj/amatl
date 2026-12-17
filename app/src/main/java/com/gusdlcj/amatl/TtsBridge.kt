@@ -9,6 +9,7 @@ object READER {
     var open: ((Int) -> Unit)? = null
     var onPage: (() -> Unit)? = null
     var color = "rgba(212,175,90,0.4)"
+    var turn: ((Boolean) -> Unit)? = null
     private var wantCh = -1
     private var text = ""
     private var hint = 0
@@ -50,6 +51,7 @@ object READER {
         open = null
         onPage = null
         curCh = -1
+        turn = null
     }
 }
 

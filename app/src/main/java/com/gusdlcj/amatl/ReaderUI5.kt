@@ -73,7 +73,7 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
         pdfSel = null
     }
 
-    DisposableEffect(Unit) { onDispose { tts.release() } }
+    DisposableEffect(Unit) { onDispose { tts.release(); READER.turn = null } }
     LaunchedEffect(progress) {
         if (progress > 0f) sp.edit().putFloat("prog_" + book.id, progress).putLong("last_" + book.id, System.currentTimeMillis()).apply()
     }
@@ -81,7 +81,7 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
         READER.color = "rgba(" + (accent.red * 255).toInt() + "," + (accent.green * 255).toInt() + "," + (accent.blue * 255).toInt() + ",0.4)"
     }
     DisposableEffect(Unit) {
-        val sv = sp.getFloat("r_bright", -1f)
+        val sv = -1f
         if (sv >= 0f) {
             val lp = act.window.attributes
             lp.screenBrightness = sv
@@ -148,21 +148,19 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
             TopChrome(
                 visible = chrome,
                 modifier = Modifier.align(Alignment.TopCenter),
-                enter = fadeIn() + slideInVertically { -it },
-                exit = fadeOut() + slideOutVertically { -it }
+                enter = fadeIn(androidx.compose.animation.core.tween(160)),
+                exit = fadeOut(androidx.compose.animation.core.tween(200))
             ) {
                 Column {
                     ReaderBar(book, bg, fg, accent, tm.left, onBack, { menu = true }, { settings = true })
-                    Spacer(Modifier.height(8.dp))
-                    BrightnessBar(act, accent, fg, bg)
                 }
             }
             TopChrome(
                 visible = chrome && !settings && !menu && !tts.open,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) { PageBar(progress, label, accent, fg, bg, doJump) }
+                enter = fadeIn(androidx.compose.animation.core.tween(160)),
+                exit = fadeOut(androidx.compose.animation.core.tween(200))
+            ) { PageBar2(book, progress, label, accent, fg, bg, doJump) }
             if (tts.open) TtsPanel(tts, bg, fg, accent, Modifier.align(Alignment.BottomCenter))
             val s = sel
             if (s != null && !settings) {

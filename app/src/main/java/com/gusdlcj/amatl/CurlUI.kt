@@ -89,7 +89,7 @@ fun CurlOverlay(a: CurlAnim?, done: () -> Unit) {
     if (a == null) return
     val p = remember(a.id) { Animatable(0f) }
     LaunchedEffect(a.id) {
-        p.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
+        p.animateTo(1f, tween(170, easing = FastOutSlowInEasing))
         done()
     }
     Canvas(Modifier.fillMaxSize()) { drawCurl(a, p.value) }

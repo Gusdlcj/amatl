@@ -160,6 +160,7 @@ fun PagesView3(
     }
     val start = prefs.getInt("page_" + book.id, 0).coerceIn(0, src.count - 1)
     val state = rememberPagerState(initialPage = start) { src.count }
+    SideEffect { READER.turn = { n -> scope.launch { state.animateScrollToPage((state.currentPage + (if (n) 1 else -1)).coerceIn(0, src.count - 1)) } } }
     LaunchedEffect(state) {
         snapshotFlow { state.currentPage }.collect { p ->
             prefs.edit().putInt("page_" + book.id, p).apply()
