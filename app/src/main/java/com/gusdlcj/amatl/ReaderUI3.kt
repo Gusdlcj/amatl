@@ -219,6 +219,7 @@ fun EpubView3(
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
                     override fun onPageFinished(view: WebView, url: String?) {
                         view.evaluateJavascript(jsNow(pendingFrac), null)
+                        view.evaluateJavascript(alignJs(ctx), null)
                         view.evaluateJavascript(HL_JS, null)
                         view.evaluateJavascript(AMT_JS, null)
                         READER.loaded(ch)

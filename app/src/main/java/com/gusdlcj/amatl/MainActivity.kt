@@ -172,7 +172,7 @@ fun AmatlApp() {
                         "profile" -> ProfileScreen5(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
-                            if (b != null) ReaderScreen4(b) { screen = "main" }
+                            if (b != null) ReaderScreen5(b) { screen = "main" }
                         }
                         "scan" -> ScanScreen2({ screen = "main" }) { picked ->
                             scope.launch {

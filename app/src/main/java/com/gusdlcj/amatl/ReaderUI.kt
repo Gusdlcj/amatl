@@ -47,18 +47,18 @@ import kotlinx.coroutines.delay
 import java.io.ByteArrayInputStream
 
 data class ReaderPrefs(
-    val size: Int = 19,
-    val line: Float = 1.6f,
-    val margin: Int = 22,
-    val font: String = "serif",
+    val size: Int = 20,
+    val line: Float = 1.55f,
+    val margin: Int = 26,
+    val font: String = "literata",
     val theme: String = "app"
 )
 
 fun loadRp(c: Context): ReaderPrefs {
     val p = c.getSharedPreferences("amatl", Context.MODE_PRIVATE)
     return ReaderPrefs(
-        p.getInt("r_size", 19), p.getFloat("r_line", 1.6f), p.getInt("r_margin", 22),
-        p.getString("r_font", "serif") ?: "serif", p.getString("r_theme", "app") ?: "app"
+        p.getInt("r_size", 20), p.getFloat("r_line", 1.55f), p.getInt("r_margin", 26),
+        p.getString("r_font", "literata") ?: "literata", p.getString("r_theme", "app") ?: "app"
     )
 }
 
