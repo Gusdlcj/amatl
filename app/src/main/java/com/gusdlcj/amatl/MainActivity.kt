@@ -167,8 +167,8 @@ fun AmatlApp() {
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
-                        "main:2" -> NotesScreen2(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:1" -> StoreScreen(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
+                        "main:2" -> NotesScreen3(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
+                        "main:1" -> StoreScreen2(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
                         "profile" -> ProfileScreen5(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
@@ -184,7 +184,7 @@ fun AmatlApp() {
                                 screen = "main"
                             }
                         }
-                        "settings" -> SettingsScreen3({ screen = "main" }) { screen = it }
+                        "settings" -> SettingsScreen4({ screen = "main" }) { screen = it }
                         "appearance" -> AppearanceScreen3(accentKey, { accentKey = it; prefs.edit().putString("accent", it).apply() },
                             mode, { mode = it; prefs.edit().putString("theme", it).apply() },
                             dark,

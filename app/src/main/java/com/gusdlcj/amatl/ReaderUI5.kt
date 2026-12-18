@@ -156,7 +156,7 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
                 }
             }
             TopChrome(
-                visible = chrome && !settings && !menu && !tts.open,
+                visible = false,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
                 enter = fadeIn(androidx.compose.animation.core.tween(160)),
                 exit = fadeOut(androidx.compose.animation.core.tween(200))
