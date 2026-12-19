@@ -34,15 +34,15 @@ fun alignJs(c: Context): String =
 @Composable
 private fun RPill(label: String, on: Boolean, fg: Color, bg: Color, dot: Color?, onClick: () -> Unit) {
     Row(
-        Modifier.clip(RoundedCornerShape(50)).background(if (on) fg else fg.copy(alpha = 0.08f))
+        Modifier.clip(RoundedCornerShape(6.dp)).border(if (on) 2.dp else 1.dp, if (on) fg else fg.copy(alpha = 0.25f), RoundedCornerShape(6.dp))
             .clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (dot != null) {
-            Box(Modifier.size(18.dp).clip(CircleShape).background(dot).border(1.dp, fg.copy(alpha = 0.3f), CircleShape))
+            Box(Modifier.size(16.dp).clip(RoundedCornerShape(3.dp)).background(dot).border(1.dp, fg.copy(alpha = 0.3f), RoundedCornerShape(3.dp)))
             Spacer(Modifier.width(8.dp))
         }
-        Text(label, color = if (on) bg else fg, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        Text(label, color = fg, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal, style = MaterialTheme.typography.labelLarge, maxLines = 1)
     }
 }
 
@@ -64,8 +64,8 @@ fun ReaderSettingsSheet(
     var line by remember(rp.line) { mutableStateOf(rp.line) }
     var margin by remember(rp.margin) { mutableStateOf(rp.margin.toFloat()) }
     ModalBottomSheet(
-        onDismissRequest = onClose, sheetState = st, containerColor = bg, contentColor = fg,
-        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp), dragHandle = null
+        onDismissRequest = onClose, sheetState = st, containerColor = bg, contentColor = fg, sheetMaxWidth = androidx.compose.ui.unit.Dp.Unspecified,
+        shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp), dragHandle = null
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 20.dp)) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -126,8 +126,8 @@ fun ReaderSettingsSheet(
 fun ReaderMenuSheet(bg: Color, fg: Color, items: List<Triple<ImageVector, String, () -> Unit>>, onClose: () -> Unit) {
     val st = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
-        onDismissRequest = onClose, sheetState = st, containerColor = bg, contentColor = fg,
-        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp), dragHandle = null
+        onDismissRequest = onClose, sheetState = st, containerColor = bg, contentColor = fg, sheetMaxWidth = androidx.compose.ui.unit.Dp.Unspecified,
+        shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp), dragHandle = null
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 12.dp)) {
             Text("MENÚ", Modifier.padding(start = 20.dp, top = 20.dp, bottom = 8.dp),

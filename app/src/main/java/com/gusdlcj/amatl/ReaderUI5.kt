@@ -176,7 +176,8 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
         StatusLine2(progress, label, fg, accent, tm.left)
     }
 
-    if (menu) {
+    val cfgO = androidx.compose.ui.platform.LocalConfiguration.current.orientation
+    if (menu) key(cfgO) {
         ReaderMenuSheet(bg, fg, listOf(
             Triple(Icons.Outlined.Info, "Información del libro") { info = true },
             Triple(Icons.Outlined.Headphones, "Leer en voz alta") { tts.show() },
@@ -189,7 +190,7 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
             }
         )) { menu = false }
     }
-    if (settings) {
+    if (settings) key(cfgO) {
         ReaderSettingsSheet(
             book.format == "epub", rp, orient, align, bg, fg, appBg, appFg,
             { n -> rp = n; saveRp(ctx, n) },

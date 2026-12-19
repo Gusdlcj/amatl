@@ -64,7 +64,7 @@ fun ScanScreen3(onBack: () -> Unit, onAdd: (List<Found>) -> Unit) {
                 Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 2.dp)
+                SkeletonList()
                 Spacer(Modifier.height(16.dp))
                 Text("Buscando libros...", color = fg.copy(alpha = 0.65f))
             }

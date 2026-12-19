@@ -39,7 +39,7 @@ fun GCover2(u: String, mod: Modifier) {
     Box(mod.clip(RoundedCornerShape(3.dp)).background(a.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else Icon(Icons.Outlined.MenuBook, null, tint = a)
+        else if (u.isEmpty()) Icon(Icons.Outlined.MenuBook, null, tint = a) else Box(Modifier.fillMaxSize().shimmer())
     }
 }
 
@@ -176,7 +176,7 @@ fun StoreScreen2(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> U
         }
         item {
             Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (busy) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                if (busy) { if (list.isEmpty()) SkeletonList() else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) }
                 else if (err.isNotEmpty()) Text(err, color = MaterialTheme.colorScheme.error)
                 else if (list.isEmpty()) Text("Sin resultados.", color = fg.copy(alpha = 0.65f))
                 else if (next != null) TextButton(onClick = { more() }) { Text("Cargar más") }

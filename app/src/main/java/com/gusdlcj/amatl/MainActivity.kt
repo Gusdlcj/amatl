@@ -194,7 +194,7 @@ fun AmatlApp() {
                         "medals" -> MedalsScreen(books) { screen = "profile" }
                         "editprofile" -> EditProfileScreen { screen = "profile" }
                         "history" -> HistoryScreen { screen = "profile" }
-                        "dict" -> DictScreen { screen = "settings" }
+                        "dict" -> DictScreen2 { screen = "settings" }
                         "reading" -> ReadSettings { screen = "settings" }
                         "timer" -> TimerSettings { screen = "settings" }
                         "folders" -> FolderSettings { screen = "settings" }
