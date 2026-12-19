@@ -43,14 +43,14 @@ fun ReadSettings(onBack: () -> Unit) {
     }
     val card = fg.copy(alpha = 0.07f)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Libros y lectura", onBack)
-        SectionTitle("Vista previa")
-        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(pbg).padding(20.dp)) {
+        EditorialHeader("Libros y lectura", onBack)
+        EdSection("Vista previa")
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp)).background(pbg).padding(20.dp)) {
             Text("Era un día frío y brillante de abril y los relojes daban las trece.", color = pfg,
                 fontSize = size.sp, lineHeight = (size * line).sp, fontFamily = fam)
         }
-        SectionTitle("Texto")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(card).padding(16.dp)) {
+        EdSection("Texto")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp)) {
             SliderRow(Icons.Outlined.TextFields, "Tamaño de letra", size, 12f..34f, size.roundToInt().toString(), accent, fg,
                 { size = it }, { upd(rp.copy(size = size.roundToInt())) })
             SliderRow(Icons.Outlined.FormatLineSpacing, "Interlineado", line, 1.2f..2.4f,
@@ -59,12 +59,12 @@ fun ReadSettings(onBack: () -> Unit) {
             SliderRow(Icons.Outlined.SwapHoriz, "Márgenes", margin, 6f..60f, margin.roundToInt().toString(), accent, fg,
                 { margin = it }, { upd(rp.copy(margin = margin.roundToInt())) })
         }
-        SectionTitle("Fuente")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(card).padding(16.dp)) {
+        EdSection("Fuente")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp)) {
             FontPicker(Modifier.fillMaxWidth(), rp.font) { upd(rp.copy(font = it)) }
         }
-        SectionTitle("Tema de lectura")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(card).padding(16.dp),
+        EdSection("Tema de lectura")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp),
             horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("app" to "App", "cream" to "Crema", "sepia" to "Sepia", "dark" to "Oscuro", "amoled" to "AMOLED").forEach { (k, l) ->
                 val c = readerColors(k, appBg, fg)
@@ -78,8 +78,8 @@ fun ReadSettings(onBack: () -> Unit) {
                 }
             }
         }
-        SectionTitle("Pantalla")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(card).padding(16.dp),
+        EdSection("Pantalla")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Text("Giro al leer", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
             Segmented(listOf("auto" to "Sistema", "portrait" to "Vertical", "landscape" to "Horizontal"), orient) {

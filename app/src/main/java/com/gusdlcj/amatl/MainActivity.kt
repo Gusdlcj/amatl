@@ -174,7 +174,7 @@ fun AmatlApp() {
                             val b = reading
                             if (b != null) ReaderScreen5(b) { screen = "main" }
                         }
-                        "scan" -> ScanScreen2({ screen = "main" }) { picked ->
+                        "scan" -> ScanScreen3({ screen = "main" }) { picked ->
                             scope.launch {
                                 val added = withContext(Dispatchers.IO) {
                                     picked.mapNotNull { Library.add(ctx, File(it.path)) }

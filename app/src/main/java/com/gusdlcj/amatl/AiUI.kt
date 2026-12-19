@@ -27,7 +27,7 @@ private fun AiBox(content: @Composable ColumnScope.() -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp),
+            .clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(20.dp),
         content = content
     )
 }
@@ -49,7 +49,7 @@ private fun AiHead(icon: ImageVector, title: String, sub: String) {
 private fun ValueChip(text: String, onClick: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     Box(
-        Modifier.padding(top = 12.dp).clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.1f))
+        Modifier.padding(top = 12.dp).clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.1f))
             .clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp)
     ) { Text(text, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall) }
 }
@@ -81,8 +81,8 @@ fun AiScreen2(onBack: () -> Unit) {
     )
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Integración IA", onBack)
-        SectionTitle("Proveedor de IA")
+        EditorialHeader("Integración IA", onBack)
+        EdSection("Proveedor de IA")
         AiBox {
             AiHead(Icons.Outlined.AutoAwesome, "Proveedor", "Elige tu proveedor de IA")
             ValueChip(prov.name) { provSheet = true }
@@ -100,7 +100,7 @@ fun AiScreen2(onBack: () -> Unit) {
                 Switch(checked = safe, onCheckedChange = { safe = it; AI.setSafe(ctx, it) })
             }
         }
-        SectionTitle("Credenciales")
+        EdSection("Credenciales")
         AiBox {
             Text("Clave API de " + prov.name, style = MaterialTheme.typography.titleMedium)
             Text("Obtener en " + prov.keyHint, style = MaterialTheme.typography.bodyMedium, color = fg.copy(alpha = 0.7f))
@@ -117,12 +117,12 @@ fun AiScreen2(onBack: () -> Unit) {
                 TextButton(onClick = { openUrl(ctx, prov.url) }) { Text("Obtener clave") }
             }
         }
-        SectionTitle("Selección de modelo")
+        EdSection("Selección de modelo")
         AiBox {
             AiHead(Icons.Outlined.Tune, "Modelo automático", "Amatl detecta el mejor modelo disponible en tu cuenta.")
             ValueChip(model) { }
         }
-        SectionTitle("Comportamiento del prompt")
+        EdSection("Comportamiento del prompt")
         AiBox {
             Text("Prompt del sistema", style = MaterialTheme.typography.titleMedium)
             Text("Personaliza cómo describe la IA tus libros.", style = MaterialTheme.typography.bodyMedium,
@@ -144,7 +144,7 @@ fun AiScreen2(onBack: () -> Unit) {
                 OutlinedButton(onClick = { sys = AI.DEF_PROMPT; AI.setSys(ctx, sys); sysSaved = sys }) { Text("Restablecer") }
             }
         }
-        SectionTitle("Informe de uso de IA")
+        EdSection("Informe de uso de IA")
         AiBox {
             AiHead(Icons.Outlined.Insights, "Consumo total", (use[0] + use[1]).toString() + " tokens registrados")
             Text("Prompt: " + use[0] + " | Salida: " + use[1], Modifier.padding(start = 38.dp),
@@ -182,7 +182,7 @@ fun AiScreen2(onBack: () -> Unit) {
                 PROVS.forEach { p ->
                     val sel = p.id == prov.id
                     Row(
-                        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(28.dp))
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(6.dp))
                             .background(if (sel) accent else fg.copy(alpha = 0.07f))
                             .clickable { AI.setProv(ctx, p.id); prov = p; provSheet = false }
                             .padding(horizontal = 24.dp, vertical = 20.dp),
@@ -204,7 +204,7 @@ fun AiScreen2(onBack: () -> Unit) {
                 prov.models.forEach { m ->
                     val sel = m == model
                     Row(
-                        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(28.dp))
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(6.dp))
                             .background(if (sel) accent else fg.copy(alpha = 0.07f))
                             .clickable { AI.setModel(ctx, m); model = m; modelSheet = false }
                             .padding(horizontal = 24.dp, vertical = 20.dp),

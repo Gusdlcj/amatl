@@ -1,5 +1,6 @@
 package com.gusdlcj.amatl
 
+import androidx.compose.foundation.border
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -45,24 +46,24 @@ fun TimerSettings(onBack: () -> Unit) {
     fun save(l: List<Int>) { p = l; sp.edit().putString("t_presets", l.joinToString(",")).apply() }
     fun chg(i: Int, d: Int) = save(p.mapIndexed { j, v -> if (j == i) (v + d).coerceIn(5, 240) else v })
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Temporizador", onBack)
-        SectionTitle("Tiempos rápidos")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
-            .background(fg.copy(alpha = 0.07f)).padding(16.dp)) {
+        EditorialHeader("Temporizador", onBack)
+        EdSection("Tiempos rápidos")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+            .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp)) {
             p.forEachIndexed { i, v -> StepRow("Opción " + (i + 1), v.toString() + " min", { chg(i, -5) }, { chg(i, 5) }) }
             Text("Aparecen al tocar el reloj dentro de un libro.", style = MaterialTheme.typography.bodySmall,
                 color = fg.copy(alpha = 0.6f))
         }
-        SectionTitle("Meta diaria")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
-            .background(fg.copy(alpha = 0.07f)).padding(16.dp)) {
+        EdSection("Meta diaria")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+            .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp)) {
             StepRow("Leer cada día", goal.toString() + " min",
                 { goal = (goal - 5).coerceAtLeast(5); Stats.setGoal(ctx, goal) },
                 { goal = (goal + 5).coerceAtMost(240); Stats.setGoal(ctx, goal) })
         }
-        SectionTitle("Avisos")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
-            .background(fg.copy(alpha = 0.07f)).padding(horizontal = 20.dp, vertical = 16.dp),
+        EdSection("Avisos")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+            .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Notificar al terminar", style = MaterialTheme.typography.titleMedium)

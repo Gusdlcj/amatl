@@ -1,5 +1,6 @@
 package com.gusdlcj.amatl
 
+import androidx.compose.foundation.border
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -45,10 +46,10 @@ fun FolderSettings(onBack: () -> Unit) {
         if (l.isNotEmpty()) { fm = l; sp.edit().putString("s_formats", l.joinToString(",")).apply() }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Carpetas y filtros", onBack)
-        SectionTitle("Formatos a buscar")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
-            .background(fg.copy(alpha = 0.07f)).padding(horizontal = 20.dp, vertical = 8.dp)) {
+        EditorialHeader("Carpetas y filtros", onBack)
+        EdSection("Formatos a buscar")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+            .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(horizontal = 20.dp, vertical = 8.dp)) {
             listOf("epub" to "EPUB", "pdf" to "PDF", "cbz" to "CBZ (cómics)").forEach { (k, l) ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(l, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
@@ -56,16 +57,16 @@ fun FolderSettings(onBack: () -> Unit) {
                 }
             }
         }
-        SectionTitle("Tamaño mínimo")
+        EdSection("Tamaño mínimo")
         PillTabs(listOf("2 KB", "100 KB", "500 KB", "1 MB"), mi) {
             mi = it
             sp.edit().putLong("s_min", mins[it]).apply()
         }
         Text("Los archivos más pequeños se ignoran al buscar.", Modifier.padding(horizontal = 28.dp),
             style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.6f))
-        SectionTitle("Carpetas ignoradas")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
-            .background(fg.copy(alpha = 0.07f)).padding(16.dp)) {
+        EdSection("Carpetas ignoradas")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+            .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(16.dp)) {
             Text("Escribe el nombre de la carpeta, por ejemplo WhatsApp. Se ignora en cualquier lugar donde aparezca.",
                 style = MaterialTheme.typography.bodyMedium, color = fg.copy(alpha = 0.7f))
             Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {

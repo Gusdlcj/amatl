@@ -1,5 +1,6 @@
 package com.gusdlcj.amatl
 
+import androidx.compose.foundation.border
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -26,13 +27,13 @@ fun SupportScreen(onBack: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Apoyo", onBack)
-        SectionTitle("Comparte, apoya o reporta")
+        EditorialHeader("Apoyo", onBack)
+        EdSection("Comparte, apoya o reporta")
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f))
+                .clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
         ) {
-            PrefRow(Icons.Outlined.PersonAdd, "Comparte con un amigo", "", false) {
+            PrefRow2(Icons.Outlined.PersonAdd, "Comparte con un amigo", "", false) {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT,
@@ -41,11 +42,11 @@ fun SupportScreen(onBack: () -> Unit) {
                 ctx.startActivity(Intent.createChooser(send, "Compartir Amatl"))
             }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow(Icons.Outlined.Star, "Ver el código y dar una estrella", "", false) { openUrl(ctx, REPO) }
+            PrefRow2(Icons.Outlined.Star, "Ver el código y dar una estrella", "", false) { openUrl(ctx, REPO) }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow(Icons.Outlined.LocalCafe, "Invítame un café", "", COFFEE_URL.isBlank()) { openUrl(ctx, COFFEE_URL) }
+            PrefRow2(Icons.Outlined.LocalCafe, "Invítame un café", "", COFFEE_URL.isBlank()) { openUrl(ctx, COFFEE_URL) }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow(Icons.Outlined.BugReport, "Informar de un problema", "", false) { openUrl(ctx, REPO + "/issues") }
+            PrefRow2(Icons.Outlined.BugReport, "Informar de un problema", "", false) { openUrl(ctx, REPO + "/issues") }
         }
         Spacer(Modifier.height(32.dp))
         Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {

@@ -25,7 +25,7 @@ private fun OptCard(
 ) {
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(6.dp)
     Column(
         modifier.clip(shape)
             .border(if (sel) 2.dp else 1.dp, if (sel) accent else fg.copy(alpha = 0.14f), shape)
@@ -48,10 +48,10 @@ fun AppearanceScreen3(
 ) {
     val fg = MaterialTheme.colorScheme.onSurface
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AccentHeader("Apariencia", onBack)
+        EditorialHeader("Apariencia", onBack)
         Text("Personaliza el ambiente de tu biblioteca.", Modifier.padding(horizontal = 24.dp),
             color = fg.copy(alpha = 0.7f))
-        SectionTitle("Modo")
+        EdSection("Modo")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OptCard(mode == "light", "Claro", Color(0xFFF3EBDD), Icons.Outlined.LightMode, Color(0xFF292722),
                 Modifier.weight(1f)) { onMode("light") }
@@ -61,7 +61,7 @@ fun AppearanceScreen3(
                 Modifier.weight(1f)) { onMode("system") }
         }
         HorizontalDivider(Modifier.padding(horizontal = 24.dp, vertical = 20.dp), color = fg.copy(alpha = 0.12f))
-        SectionTitle("Identidad cromática")
+        EdSection("Identidad cromática")
         ACCENTS.chunked(3).forEach { row ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -71,10 +71,10 @@ fun AppearanceScreen3(
                 }
             }
         }
-        SectionTitle("Fondo")
+        EdSection("Fondo")
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(16.dp))
-                .background(fg.copy(alpha = 0.06f)).padding(horizontal = 20.dp, vertical = 16.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
+                .border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp)).padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
