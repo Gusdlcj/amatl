@@ -85,7 +85,7 @@ object Dict {
         return "Importado: " + bookName(dir)
     }
 
-    private fun wikt(word: String): String? {
+    fun wikt(word: String): String? {
         val q = URLEncoder.encode(word.trim(), "UTF-8")
         val url = "https://es.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1" +
             "&exsectionformat=plain&redirects=1&format=json&titles=" + q
@@ -120,9 +120,9 @@ object Dict {
                 }
             }
         }
-        if (out.isEmpty() && online) {
+        if (out.isEmpty()) {
             for (t in uniq) {
-                val r = try { wikt(t) } catch (e: Exception) { null }
+                val r = try { wiktCached(c, t, online) } catch (e: Exception) { null }
                 if (r != null) {
                     out.add(DefRes("Wikcionario", r))
                     break

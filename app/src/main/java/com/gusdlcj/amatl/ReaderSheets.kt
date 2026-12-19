@@ -150,7 +150,7 @@ fun ReaderMenuSheet(bg: Color, fg: Color, items: List<Triple<ImageVector, String
 @Composable
 fun ReaderBar(book: Book, bg: Color, fg: Color, accent: Color, left: Int, onBack: () -> Unit, onMenu: () -> Unit, onSettings: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(bg)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 18.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Volver", tint = fg) }
             Column(Modifier.weight(1f)) {
                 Text(book.title, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis,

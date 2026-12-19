@@ -121,7 +121,7 @@ object DictNet {
         try {
             val con = open(d.url)
             if (con.responseCode !in 200..299) throw Exception("Error " + con.responseCode)
-            XZInputStream(BufferedInputStream(con.inputStream)).use { untar(it, dir) }
+            (if (d.url.endsWith(".gz") || d.url.endsWith(".tgz")) GZIPInputStream(BufferedInputStream(con.inputStream)) else XZInputStream(BufferedInputStream(con.inputStream))).use { untar(it, dir) }
             File(dir, "d.dict.dz").let { if (it.exists()) gunzip(it, File(dir, "d.dict")) }
             File(dir, "d.idx.gz").let { if (it.exists()) gunzip(it, File(dir, "d.idx")) }
         } catch (e: Exception) {

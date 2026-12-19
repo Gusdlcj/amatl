@@ -107,6 +107,7 @@ fun DictScreen2(onBack: () -> Unit) {
                 HorizontalDivider(color = fg.copy(alpha = 0.1f))
             }
         }
+        DictUrlSection { ver += 1 }
         EdSection("Importar manualmente")
         Text("Si ya tienes un diccionario StarDict, elige juntos sus archivos .ifo, .idx y .dict o .dict.dz.",
             Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.75f))

@@ -44,8 +44,6 @@ fun SupportScreen(onBack: () -> Unit) {
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
             PrefRow2(Icons.Outlined.Star, "Ver el código y dar una estrella", "", false) { openUrl(ctx, REPO) }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow2(Icons.Outlined.LocalCafe, "Invítame un café", "", COFFEE_URL.isBlank()) { openUrl(ctx, COFFEE_URL) }
-            HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
             PrefRow2(Icons.Outlined.BugReport, "Informar de un problema", "", false) { openUrl(ctx, REPO + "/issues") }
         }
         Spacer(Modifier.height(32.dp))
@@ -57,7 +55,7 @@ fun SupportScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             Text("Gracias por estar aquí", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
-            Text("Amatl es gratis, de código abierto y sin anuncios. Si te ayuda a leer, una estrella en GitHub o un café me alegra el día.",
+            Text("Amatl es gratis, de código abierto y sin anuncios. Si te ayuda a leer, una estrella en GitHub me alegra el día.",
                 textAlign = TextAlign.Center, color = fg.copy(alpha = 0.7f))
         }
         Spacer(Modifier.height(40.dp))

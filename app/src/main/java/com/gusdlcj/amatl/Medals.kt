@@ -45,7 +45,7 @@ fun computeMStats(c: Context, books: List<Book>): MStats {
     }
     val sp = c.getSharedPreferences("amatl", Context.MODE_PRIVATE)
     val nm = sp.getString("p_name", "Lector") ?: "Lector"
-    val prof = File(c.filesDir, "p_avatar.jpg").exists() && nm.isNotBlank() && nm != "Lector"
+    val prof = nm.isNotBlank() && nm != "Lector"
     return MStats(
         books.size, notes.size, notes.count { it.note.isNotBlank() }, bestRun, Stats.total(c),
         Stats.day(c, end), Stats.goal(c), best, books.map { it.format }.toSet().size, prof
@@ -77,7 +77,7 @@ val MEDALS = listOf(
     MedalDef("run30", Icons.Outlined.Stars, "Racha de 30", "Lee 30 días seguidos.", 2, true) { it.bestRun >= 30 },
     MedalDef("day2h", Icons.Outlined.Speed, "Maratón", "Lee 2 horas en un solo día.", 2, false) { it.bestDay >= 7200L },
     MedalDef("fmt3", Icons.Outlined.Category, "Todoterreno", "Ten un EPUB, un PDF y un CBZ.", 1, true) { it.formats >= 3 },
-    MedalDef("prof", Icons.Outlined.Face, "Perfil completo", "Pon tu nombre y tu foto de perfil.", 0, false) { it.profileOk }
+    MedalDef("prof", Icons.Outlined.Face, "Perfil completo", "Pon tu nombre en el perfil.", 0, false) { it.profileOk }
 )
 
 data class MedalRes(val def: MedalDef, val ok: Boolean, val date: Long)
