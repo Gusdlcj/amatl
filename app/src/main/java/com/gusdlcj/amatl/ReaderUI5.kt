@@ -199,7 +199,7 @@ fun ReaderScreen5(book: Book, onBack: () -> Unit) {
         )
     }
     TimerDialogs(tm)
-    TimerSheet(tm)
+    TimerFull(tm)
     if (info) InfoSheet(book) { info = false }
     defText?.let { DefineSheet(it) { defText = null } }
     noteFor?.let { i ->

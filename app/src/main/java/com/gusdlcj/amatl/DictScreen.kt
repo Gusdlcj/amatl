@@ -68,6 +68,7 @@ fun DictScreen(onBack: () -> Unit) {
             Button(onClick = { pick.launch(arrayOf("*/*")) }, enabled = !busy) { Text("Importar diccionario") }
             if (msg.isNotEmpty()) Text(msg, Modifier.padding(top = 10.dp), color = MaterialTheme.colorScheme.primary)
         }
+        DictSources()
         if (dicts.isNotEmpty()) {
             EdSection("Importados")
             Column(
