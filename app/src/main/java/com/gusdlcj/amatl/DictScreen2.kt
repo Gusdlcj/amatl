@@ -95,7 +95,6 @@ fun DictScreen2(onBack: () -> Unit) {
             }
             Switch(checked = online, onCheckedChange = { online = it; Dict.setOnline(ctx, it) })
         }
-        DictCatalogSection(ver) { ver += 1 }
         if (dicts.isNotEmpty()) {
             EdSection("Instalados")
             HorizontalDivider(color = fg.copy(alpha = 0.14f))
@@ -107,7 +106,7 @@ fun DictScreen2(onBack: () -> Unit) {
                 HorizontalDivider(color = fg.copy(alpha = 0.1f))
             }
         }
-        DictUrlSection { ver += 1 }
+        DictGuide()
         EdSection("Importar manualmente")
         Text("Si ya tienes un diccionario StarDict, elige juntos sus archivos .ifo, .idx y .dict o .dict.dz.",
             Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.75f))

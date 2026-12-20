@@ -175,9 +175,9 @@ fun HlModeBar(
     bg: Color, fg: Color, sel: String, onSel: (String) -> Unit,
     onClose: () -> Unit, modifier: Modifier
 ) {
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(6.dp)
     Row(
-        modifier.padding(12.dp).shadow(8.dp, shape).clip(shape).background(bg)
+        modifier.padding(12.dp).clip(shape).background(bg)
             .border(1.dp, fg.copy(alpha = 0.15f), shape)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -200,9 +200,9 @@ fun SelectionBar2(
     bg: Color, fg: Color, onColor: (String) -> Unit, onNote: () -> Unit, onWiki: () -> Unit, onDefine: () -> Unit,
     onClose: () -> Unit, modifier: Modifier
 ) {
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(6.dp)
     Row(
-        modifier.padding(12.dp).shadow(8.dp, shape).clip(shape).background(bg)
+        modifier.padding(12.dp).clip(shape).background(bg)
             .border(1.dp, fg.copy(alpha = 0.15f), shape)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically

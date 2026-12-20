@@ -191,16 +191,16 @@ fun AmatlApp() {
                             amoled, { amoled = it; prefs.edit().putBoolean("amoled", it).apply() }
                         ) { screen = "settings" }
                         "support" -> SupportScreen { screen = "settings" }
-                        "medals" -> MedalsScreen(books) { screen = "profile" }
+                        "medals" -> MedalsScreen2(books) { screen = "profile" }
                         "editprofile" -> EditProfileScreen2 { screen = "profile" }
-                        "history" -> HistoryScreen { screen = "profile" }
+                        "history" -> HistoryScreen2 { screen = "profile" }
                         "dict" -> DictScreen2 { screen = "settings" }
                         "reading" -> ReadSettings { screen = "settings" }
                         "timer" -> TimerSettings { screen = "settings" }
                         "folders" -> FolderSettings { screen = "settings" }
                         "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
                         "ai" -> AiScreen2 { screen = "settings" }
-                        "about" -> AboutScreen { screen = "settings" }
+                        "about" -> AboutScreen2 { screen = "settings" }
                         else -> Placeholder(tabs[tab].label)
                     }
                 }
