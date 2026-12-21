@@ -108,7 +108,7 @@ fun FilterRow(labels: List<String>, sel: Int, onSel: (Int) -> Unit) {
 }
 
 @Composable
-fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, onDelete: (Book) -> Unit) {
+fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, onIdentity: () -> Unit = {}, onDelete: (Book) -> Unit) {
     val ctx = LocalContext.current
     val sp = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
     val fg = MaterialTheme.colorScheme.onSurface
@@ -117,6 +117,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
     var searching by remember { mutableStateOf(false) }
     var filter by remember { mutableStateOf(0) }
     var all by remember { mutableStateOf(false) }
+    var hint by remember { mutableStateOf(identityHintWanted(sp)) }
     var toDelete by remember { mutableStateOf<Book?>(null) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(searching) { if (searching) focus.requestFocus() }
@@ -147,7 +148,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
             Column {
                 Row(verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f)) {
-                        Text("Amatl.", fontFamily = Literata, fontSize = 36.sp, color = fg)
+                        Text("Amatl.", Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { sp.edit().putBoolean("hint_id", true).apply(); hint = false; onIdentity() }, fontFamily = Literata, fontSize = 36.sp, color = fg)
                         Text("UNA BIBLIOTECA PERSONAL", style = MaterialTheme.typography.labelMedium,
                             letterSpacing = 1.sp, color = fg.copy(alpha = 0.6f))
                     }
@@ -156,6 +157,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     }
                     IconButton(onClick = onScan) { Icon(Icons.Outlined.Add, "Agregar libros", tint = fg) }
                 }
+                IdentityHint(hint, { sp.edit().putBoolean("hint_id", true).apply(); hint = false; onIdentity() }, { identityHintClose(); hint = false })
                 if (searching) {
                     Spacer(Modifier.height(12.dp))
                     BasicTextField(

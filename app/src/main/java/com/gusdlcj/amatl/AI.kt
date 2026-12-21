@@ -13,13 +13,7 @@ import java.util.Locale
 data class Prov(val id: String, val name: String, val models: List<String>, val keyHint: String, val url: String)
 
 val PROVS = listOf(
-    Prov("gemini", "Google Gemini", listOf("gemini-2.5-flash", "gemini-2.5-flash-lite"), "aistudio.google.com", "https://aistudio.google.com/apikey"),
-    Prov("claude", "Anthropic Claude", listOf("claude-haiku-5-5", "claude-sonnet-5-5"), "console.anthropic.com", "https://console.anthropic.com/"),
-    Prov("openai", "OpenAI", listOf("gpt-4o-mini", "gpt-4o"), "platform.openai.com", "https://platform.openai.com/api-keys"),
-    Prov("deepseek", "DeepSeek", listOf("deepseek-chat"), "platform.deepseek.com", "https://platform.deepseek.com/api_keys"),
-    Prov("groq", "Groq", listOf("llama-3.3-70b-versatile", "llama-3.1-8b-instant"), "console.groq.com", "https://console.groq.com/keys"),
-    Prov("mistral", "Mistral", listOf("mistral-small-latest", "mistral-large-latest"), "console.mistral.ai", "https://console.mistral.ai/api-keys"),
-    Prov("xai", "xAI Grok", listOf("grok-3-mini"), "console.x.ai", "https://console.x.ai/")
+    Prov("gemini", "Google Gemini", listOf("gemini-2.5-flash", "gemini-2.5-flash-lite"), "aistudio.google.com", "https://aistudio.google.com/apikey")
 )
 
 object AI {
@@ -28,8 +22,8 @@ object AI {
     private fun sp(c: Context) = c.getSharedPreferences("amatl_ai", Context.MODE_PRIVATE)
     fun prov(c: Context): Prov = PROVS.firstOrNull { it.id == sp(c).getString("prov", "gemini") } ?: PROVS[0]
     fun setProv(c: Context, id: String) { sp(c).edit().putString("prov", id).apply() }
-    fun key(c: Context, p: Prov = prov(c)): String = sp(c).getString("key_" + p.id, "") ?: ""
-    fun setKey(c: Context, k: String) { sp(c).edit().putString("key_" + prov(c).id, k.trim()).apply() }
+    fun key(c: Context, p: Prov = prov(c)): String = SecureKey.get(c, p.id)
+    fun setKey(c: Context, k: String) { SecureKey.set(c, prov(c).id, k) }
     fun model(c: Context, p: Prov = prov(c)): String = sp(c).getString("model_" + p.id, p.models[0]) ?: p.models[0]
     fun setModel(c: Context, m: String) { sp(c).edit().putString("model_" + prov(c).id, m.trim()).apply() }
     fun safe(c: Context): Boolean = sp(c).getBoolean("safe", true)
@@ -96,7 +90,7 @@ object AI {
         val txt = (if (code in 200..299) con.inputStream else con.errorStream)?.bufferedReader()?.readText() ?: ""
         if (code !in 200..299) throw Exception(
             when (code) {
-                400 -> "Solicitud rechazada (revisa el modelo)"
+                400 -> if (txt.contains("API key not valid") || txt.contains("API_KEY_INVALID")) "Clave inválida" else "Solicitud rechazada (revisa el modelo)"
                 401, 403 -> "Clave inválida o sin permiso"
                 404 -> "Modelo no encontrado"
                 429 -> "Límite de uso alcanzado"

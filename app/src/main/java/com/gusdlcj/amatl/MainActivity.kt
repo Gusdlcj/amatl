@@ -47,6 +47,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         StoreWarm.warm(applicationContext)
+        SecureKey.purgeOthers(applicationContext, PROVS.map { it.id }.toSet())
+        AI.key(applicationContext)
         setContent { AmatlApp() }
     }
 }
@@ -96,6 +98,7 @@ fun AmatlApp() {
     var screen by remember { mutableStateOf("main") }
     var reading by remember { mutableStateOf<Book?>(null) }
     var sheetBook by remember { mutableStateOf<Book?>(null) }
+    var whatFrom by remember { mutableStateOf("about") }
     var books by remember { mutableStateOf(Library.load(ctx)) }
 
     val sysDark = isSystemInDarkTheme()
@@ -137,7 +140,7 @@ fun AmatlApp() {
             "appearance", "about", "support", "ai", "dict", "reading", "timer", "folders" -> "settings"
             "editprofile", "medals", "history" -> "profile"
             "profile" -> "settings"
-            "whatis" -> "about"
+            "whatis" -> whatFrom
             else -> "main"
         }
     }
@@ -162,7 +165,8 @@ fun AmatlApp() {
                         "main:0" -> LibraryScreen3(
                             books,
                             { screen = "scan" },
-                            { b -> sheetBook = b; screen = "book" }
+                            { b -> sheetBook = b; screen = "book" },
+                            onIdentity = { whatFrom = "main"; screen = "whatis" }
                         ) { b ->
                             Library.delete(ctx, b)
                             books = books.filter { it.id != b.id }
@@ -200,9 +204,9 @@ fun AmatlApp() {
                         "timer" -> TimerSettings { screen = "settings" }
                         "folders" -> FolderSettings { screen = "settings" }
                         "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
-                        "ai" -> AiScreen2 { screen = "settings" }
-                        "whatis" -> WhatIsAmatl { screen = "about" }
-                        "about" -> AboutScreen2({ screen = "settings" }) { screen = "whatis" }
+                        "ai" -> AiScreen3 { screen = "settings" }
+                        "whatis" -> WhatIsAmatl { screen = whatFrom }
+                        "about" -> AboutScreen2({ screen = "settings" }) { whatFrom = "about"; screen = "whatis" }
                         else -> Placeholder(tabs[tab].label)
                     }
                 }

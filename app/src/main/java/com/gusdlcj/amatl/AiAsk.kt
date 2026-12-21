@@ -73,7 +73,7 @@ object AI2 {
         } catch (e: Exception) {
             forgetModel(c, p)
             AI.record(c, p, m, 0L, 0L, e.message ?: "Error")
-            throw e
+            throw (if (e is java.io.IOException) Exception("Sin conexión o el servidor no respondió") else e)
         }
     }
 
