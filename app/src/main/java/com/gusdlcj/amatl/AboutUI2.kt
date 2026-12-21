@@ -1,6 +1,9 @@
 package com.gusdlcj.amatl
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -13,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun AboutScreen2(onBack: () -> Unit) {
+fun AboutScreen2(onBack: () -> Unit, onIdentity: () -> Unit) {
     val ctx = LocalContext.current
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
@@ -28,12 +31,14 @@ fun AboutScreen2(onBack: () -> Unit) {
         "Roboto Slab: tipografía de Google Fonts.",
         "Reconocimiento de texto en PDF: ML Kit de Google.",
         "Catálogo de libros: Project Gutenberg, mediante Gutendex.",
-        "Definiciones: Wikcionario y Reader Dict."
+        "Definiciones: Wikcionario y Reader Dict.",
+        "Bibliotecas: Jetpack Compose y AndroidX (Apache 2.0)."
     )
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         EditorialHeader("Acerca de", onBack)
         Column(Modifier.padding(horizontal = 20.dp, vertical = 28.dp)) {
-            Text("Amatl.", fontFamily = Literata, fontSize = 44.sp, color = fg)
+            Text("Amatl.", Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onIdentity), fontFamily = Literata, fontSize = 44.sp, color = fg)
+            Text("Toca el nombre para conocer su historia", Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.55f))
             Text("Lee con calma. Subraya lo que importa.", Modifier.padding(top = 6.dp), color = fg.copy(alpha = 0.75f))
             Text("VERSIÓN 0.1.0 · CÓDIGO ABIERTO", Modifier.padding(top = 14.dp),
                 style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp, color = accent)

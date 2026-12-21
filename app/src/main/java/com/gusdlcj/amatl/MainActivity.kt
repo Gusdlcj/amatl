@@ -137,6 +137,7 @@ fun AmatlApp() {
             "appearance", "about", "support", "ai", "dict", "reading", "timer", "folders" -> "settings"
             "editprofile", "medals", "history" -> "profile"
             "profile" -> "settings"
+            "whatis" -> "about"
             else -> "main"
         }
     }
@@ -151,7 +152,7 @@ fun AmatlApp() {
             }
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
-                if (screen != "reader") LeafBackdrop()
+                if (screen != "reader" && screen != "whatis") LeafBackdrop()
                 Crossfade(
                     targetState = if (screen == "main") "main:" + tab else screen,
                     animationSpec = androidx.compose.animation.core.tween(160),
@@ -200,7 +201,8 @@ fun AmatlApp() {
                         "folders" -> FolderSettings { screen = "settings" }
                         "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
                         "ai" -> AiScreen2 { screen = "settings" }
-                        "about" -> AboutScreen2 { screen = "settings" }
+                        "whatis" -> WhatIsAmatl { screen = "about" }
+                        "about" -> AboutScreen2({ screen = "settings" }) { screen = "whatis" }
                         else -> Placeholder(tabs[tab].label)
                     }
                 }

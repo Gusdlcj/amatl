@@ -33,7 +33,7 @@ fun SupportScreen(onBack: () -> Unit) {
             Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                 .clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.14f), RoundedCornerShape(6.dp))
         ) {
-            PrefRow2(Icons.Outlined.PersonAdd, "Comparte con un amigo", "", false) {
+            PrefRow2(Icons.Outlined.PersonAdd, "Comparte con un amigo", "Ayuda a que más personas descubran Amatl", false) {
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT,
@@ -42,9 +42,9 @@ fun SupportScreen(onBack: () -> Unit) {
                 ctx.startActivity(Intent.createChooser(send, "Compartir Amatl"))
             }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow2(Icons.Outlined.Star, "Ver el código y dar una estrella", "", false) { openUrl(ctx, REPO) }
+            PrefRow2(Icons.Outlined.Star, "Ver el código y dar una estrella", "El proyecto es libre y abierto", false) { openUrl(ctx, REPO) }
             HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
-            PrefRow2(Icons.Outlined.BugReport, "Informar de un problema", "", false) { openUrl(ctx, REPO + "/issues") }
+            PrefRow2(Icons.Outlined.BugReport, "Informar de un problema", "Ayúdanos a mejorar la aplicación", false) { openUrl(ctx, REPO + "/issues") }
         }
         Spacer(Modifier.height(32.dp))
         Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
