@@ -42,9 +42,9 @@ fun WhatIsAmatl(onBack: () -> Unit) {
                 fontStyle = FontStyle.Italic, fontSize = 22.sp, color = fg.copy(alpha = 0.8f))
         }
         Spacer(Modifier.height(16.dp))
-        AmateImage(Modifier.fillMaxWidth(0.9f).aspectRatio(1.1f).align(Alignment.CenterHorizontally)
+        AmateImage(Modifier.fillMaxWidth(0.9f).align(Alignment.CenterHorizontally)
             .reveal().clip(RoundedCornerShape(8.dp)))
-        Text("Papel amate, tradición artesanal mesoamericana.", Modifier.padding(horizontal = 24.dp, vertical = 10.dp),
+        Text("Papel amate, tradición artesanal mesoamericana. Fotografía: Hilos en Nogada.", Modifier.padding(horizontal = 24.dp, vertical = 10.dp),
             style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.65f))
         Column(Modifier.padding(horizontal = 20.dp)) {
             Head("¿Qué es Amatl?")

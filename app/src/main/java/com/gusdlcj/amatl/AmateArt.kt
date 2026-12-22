@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.MaterialTheme
@@ -97,12 +98,12 @@ fun AmateImage(modifier: Modifier) {
     val ctx = LocalContext.current
     val id = remember { ctx.resources.getIdentifier("amate", "drawable", ctx.packageName) }
     if (id == 0) {
-        AmateTexture(modifier)
+        AmateTexture(modifier.aspectRatio(1.1f))
         return
     }
     Column(modifier) {
-        Image(painterResource(id), "Fotografía de papel amate artesanal", Modifier.fillMaxWidth().weight(1f),
-            contentScale = ContentScale.Crop)
+        Image(painterResource(id), "Fotografía de papel amate artesanal", Modifier.fillMaxWidth(),
+            contentScale = ContentScale.FillWidth)
         AmateTexture(Modifier.fillMaxWidth().height(56.dp))
     }
 }
