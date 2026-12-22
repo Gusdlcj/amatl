@@ -258,7 +258,7 @@ fun SelectionBar(
     bg: Color, fg: Color, onColor: (String) -> Unit, onNote: () -> Unit,
     onClose: () -> Unit, modifier: Modifier
 ) {
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(6.dp)
     Row(
         modifier.padding(12.dp).shadow(8.dp, shape).clip(shape).background(bg)
             .border(1.dp, fg.copy(alpha = 0.15f), shape)

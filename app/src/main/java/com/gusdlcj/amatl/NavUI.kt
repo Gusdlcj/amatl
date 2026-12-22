@@ -36,7 +36,7 @@ fun FloatingNav2(
                 val fill by animateColorAsState(
                     if (sel) accent.copy(alpha = 0.2f) else Color.Transparent, label = "navfill")
                 Box(
-                    Modifier.weight(w).height(52.dp).clip(RoundedCornerShape(28.dp))
+                    Modifier.weight(w).height(52.dp).clip(RoundedCornerShape(6.dp))
                         .background(fill).clickable { onSelect(i) },
                     contentAlignment = Alignment.Center
                 ) {

@@ -43,7 +43,7 @@ fun StoreRow(g: GBook, book: Book?, loading: Boolean, onGet: () -> Unit, onRead:
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(12.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         GCover(g.cover, Modifier.width(64.dp).height(94.dp))
@@ -162,7 +162,7 @@ fun StoreScreen(books: List<Book>, onAdded: (Book) -> Unit, onRead: (Book) -> Un
                     value = q, onValueChange = { q = it }, singleLine = true,
                     placeholder = { Text("Buscar título o autor") },
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                    shape = RoundedCornerShape(28.dp),
+                    shape = RoundedCornerShape(6.dp),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = fg.copy(alpha = 0.07f),
                         unfocusedContainerColor = fg.copy(alpha = 0.07f),

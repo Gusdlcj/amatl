@@ -49,7 +49,7 @@ fun DetailHead(b: Book, onBack: () -> Unit) {
         HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.14f))
         Spacer(Modifier.height(28.dp))
         Box(
-            Modifier.fillMaxWidth(0.40f).aspectRatio(2f / 3f).clip(RoundedCornerShape(4.dp))
+            Modifier.fillMaxWidth(0.40f).widthIn(max = 170.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(4.dp))
                 .background(accent.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center
         ) {
@@ -112,7 +112,7 @@ fun BookDetail(b: Book, onBack: () -> Unit, onRead: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                Text(if (prog > 0.001f) "Continuar leyendo" else "Leer libro",
+                Text(if (prog > 0.001f) "Continuar leyendo" else "Comenzar a leer",
                     style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 if (prog > 0.001f) Text((prog * 100).toInt().toString() + "% leído",
                     style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.65f))

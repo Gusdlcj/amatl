@@ -57,7 +57,7 @@ fun MedalBadge(m: Medal, modifier: Modifier = Modifier) {
 fun StatChip(icon: ImageVector, value: String, label: String) {
     val fg = MaterialTheme.colorScheme.onSurface
     Row(
-        Modifier.clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f))
+        Modifier.clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f))
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -82,15 +82,15 @@ fun BigNum(value: String, label: String, modifier: Modifier) {
 fun FootCard(title: String, count: String, onAll: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val bg = MaterialTheme.colorScheme.background
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(fg.copy(alpha = 0.07f)).padding(10.dp)) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(bg).padding(16.dp), content = content)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(10.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(bg).padding(16.dp), content = content)
         Row(Modifier.fillMaxWidth().padding(start = 14.dp, top = 8.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.width(10.dp))
             Text(count, color = fg.copy(alpha = 0.5f))
             Spacer(Modifier.weight(1f))
-            Box(Modifier.clip(RoundedCornerShape(20.dp)).background(fg.copy(alpha = 0.08f))
+            Box(Modifier.clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.08f))
                 .clickable(onClick = onAll).padding(horizontal = 18.dp, vertical = 12.dp)) {
                 Text("Ver todo", style = MaterialTheme.typography.labelLarge)
             }
@@ -193,7 +193,7 @@ fun ProfileScreen3(bookCount: Int, onSettings: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
                 .background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Meta de hoy", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)

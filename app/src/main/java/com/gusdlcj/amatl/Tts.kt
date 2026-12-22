@@ -283,7 +283,7 @@ class TtsC(private val c: Context, val b: Book) {
 
 @Composable
 fun TtsPanel(t: TtsC, bg: Color, fg: Color, accent: Color, modifier: Modifier) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(6.dp)
     Column(
         modifier.padding(12.dp).shadow(10.dp, shape).clip(shape).background(bg)
             .border(1.dp, fg.copy(alpha = 0.12f), shape).padding(12.dp)
@@ -314,7 +314,7 @@ fun TtsPanel(t: TtsC, bg: Color, fg: Color, accent: Color, modifier: Modifier) {
                     listOf(0.75f, 1f, 1.25f, 1.5f, 2f).forEach { r ->
                         val on = r == t.rate
                         Box(
-                            Modifier.clip(RoundedCornerShape(16.dp))
+                            Modifier.clip(RoundedCornerShape(6.dp))
                                 .background(if (on) accent.copy(alpha = 0.2f) else fg.copy(alpha = 0.08f))
                                 .clickable { t.changeRate(r) }.padding(horizontal = 12.dp, vertical = 8.dp)
                         ) { Text(r.toString() + "x", color = if (on) accent else fg, style = MaterialTheme.typography.labelLarge) }

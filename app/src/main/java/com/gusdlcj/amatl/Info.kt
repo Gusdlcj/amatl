@@ -83,7 +83,7 @@ fun InfoSheet(b: Book, onClose: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp), tint = accent)
                     Spacer(Modifier.width(8.dp))
@@ -104,7 +104,7 @@ fun InfoSheet(b: Book, onClose: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
                 Text("RECOMENDACIONES", style = MaterialTheme.typography.labelLarge, color = fg.copy(alpha = 0.6f))
                 Spacer(Modifier.height(10.dp))
                 val r = rec

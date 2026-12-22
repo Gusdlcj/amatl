@@ -29,7 +29,7 @@ import java.util.Locale
 fun MedalCard(r: MedalRes, fmt: SimpleDateFormat, modifier: Modifier, onClick: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     Column(
-        modifier.clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f))
+        modifier.clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f))
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -104,7 +104,7 @@ fun MedalsScreen(books: List<Book>, onBack: () -> Unit) {
             Box(Modifier.align(Alignment.CenterHorizontally).size(width = 44.dp, height = 5.dp)
                 .clip(RoundedCornerShape(3.dp)).background(fg.copy(alpha = 0.3f)))
             Spacer(Modifier.height(16.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(64.dp).clip(CircleShape).background(fg.copy(alpha = 0.08f)),
                         contentAlignment = Alignment.Center) { Icon(Icons.Outlined.EmojiEvents, null, Modifier.size(30.dp)) }

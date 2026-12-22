@@ -62,12 +62,12 @@ fun TimerSheet(tm: TimerSt) {
                 .navigationBarsPadding().padding(bottom = 16.dp)
         ) {
             Row(Modifier.padding(start = 4.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(accent.copy(alpha = 0.2f)),
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(6.dp)).background(accent.copy(alpha = 0.2f)),
                     contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Timer, null, tint = accent) }
                 Spacer(Modifier.width(14.dp))
                 Text(if (running) "Sesión en curso" else "Temporizador de lectura", style = MaterialTheme.typography.titleLarge)
             }
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(card)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card)) {
                 if (running) {
                     SheetRow(Icons.Outlined.Timer, "Tiempo restante", mmss(tm.left), accent, null)
                     HorizontalDivider(Modifier.padding(horizontal = 18.dp), color = fg.copy(alpha = 0.08f))
@@ -88,12 +88,12 @@ fun TimerSheet(tm: TimerSt) {
             }
             Spacer(Modifier.height(12.dp))
             if (running) {
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(card)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card)) {
                     SheetRow(Icons.Outlined.Close, "Detener sesión", "", fg) { tm.stop() }
                 }
             } else {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(card).padding(16.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card).padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     OutlinedTextField(

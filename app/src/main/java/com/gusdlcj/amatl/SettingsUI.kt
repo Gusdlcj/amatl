@@ -38,7 +38,7 @@ fun BigHeader(title: String, onBack: () -> Unit) {
 fun SettingItem(icon: ImageVector, tint: Color, title: String, subtitle: String, onClick: (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(6.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .clickable(enabled = onClick != null) { onClick?.invoke() }
             .padding(horizontal = 20.dp, vertical = 16.dp),
@@ -95,7 +95,7 @@ fun FlatRow(icon: ImageVector, title: String, subtitle: String = "", trailing: @
 fun Segmented(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
     val on = MaterialTheme.colorScheme.onSurface
-    Row(Modifier.clip(RoundedCornerShape(16.dp)).background(on.copy(alpha = 0.08f)).padding(4.dp)) {
+    Row(Modifier.clip(RoundedCornerShape(6.dp)).background(on.copy(alpha = 0.08f)).padding(4.dp)) {
         options.forEach { (k, l) ->
             val sel = k == selected
             Box(
@@ -122,7 +122,7 @@ fun AppearanceScreen(
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(24.dp))
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
         ) {
             FlatRow(Icons.Outlined.Brightness6, "Tema") {

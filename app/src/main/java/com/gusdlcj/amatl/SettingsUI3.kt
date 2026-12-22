@@ -121,7 +121,7 @@ fun SettingsScreen3(onBack: () -> Unit, go: (String) -> Unit) {
             SectionTitle(s.name)
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f))
+                    .clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f))
             ) {
                 s.items.forEachIndexed { i, p ->
                     if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = fg.copy(alpha = 0.08f))
@@ -147,12 +147,12 @@ fun AppearanceScreen2(
         AccentHeader("Apariencia", onBack)
         SectionTitle("Tema")
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(28.dp)).background(card).padding(12.dp)) {
+            .clip(RoundedCornerShape(6.dp)).background(card).padding(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("dark" to "Oscuro", "light" to "Claro", "system" to "Sistema").forEach { (k, l) ->
                     val sel = mode == k
                     Row(
-                        Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(28.dp))
+                        Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(6.dp))
                             .background(if (sel) accent else fg.copy(alpha = 0.08f))
                             .clickable { onMode(k) },
                         horizontalArrangement = Arrangement.Center,
@@ -169,7 +169,7 @@ fun AppearanceScreen2(
         }
         SectionTitle("Color de acento")
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
                 .background(card).horizontalScroll(rememberScrollState()).padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -192,7 +192,7 @@ fun AppearanceScreen2(
         }
         SectionTitle("Fondo")
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
                 .background(card).padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -205,7 +205,7 @@ fun AppearanceScreen2(
         }
         SectionTitle("Icono")
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(28.dp)).background(card)) {
+            .clip(RoundedCornerShape(6.dp)).background(card)) {
             PrefRow(Icons.Outlined.Apps, "Icono de la app", "6 variantes del logo", true) { }
         }
         Spacer(Modifier.height(32.dp))

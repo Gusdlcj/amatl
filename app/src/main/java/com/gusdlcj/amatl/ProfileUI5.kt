@@ -106,7 +106,7 @@ fun ProfileScreen5(
         }
         Spacer(Modifier.height(16.dp))
         Column(Modifier.padding(horizontal = 16.dp)) {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Meta de hoy", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                     Text(fmtTime(today) + " / " + goal + " min", style = MaterialTheme.typography.labelLarge, color = accent)

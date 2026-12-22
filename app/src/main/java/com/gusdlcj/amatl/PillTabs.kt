@@ -24,7 +24,7 @@ fun PillTabs(opts: List<String>, sel: Int, onSel: (Int) -> Unit) {
     val onAcc = if (accent.luminance() > 0.4f) Color(0xFF1E1A10) else Color.White
     BoxWithConstraints(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
-            .clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.08f)).padding(5.dp)
+            .clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.08f)).padding(5.dp)
     ) {
         val w = maxWidth / opts.size
         val x by animateDpAsState(w * sel, label = "pill")

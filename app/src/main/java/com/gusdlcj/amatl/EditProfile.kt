@@ -100,7 +100,7 @@ fun EditProfileScreen(onBack: () -> Unit) {
                 Text("Editar perfil", style = MaterialTheme.typography.titleLarge)
             }
             Box(Modifier.fillMaxWidth().height(215.dp).padding(horizontal = 16.dp)) {
-                Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(28.dp))
+                Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(6.dp))
                     .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.6f), accent.copy(alpha = 0.15f))))) {
                     if (banner != null) Image(banner, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                     Box(Modifier.align(Alignment.TopEnd).padding(12.dp).size(44.dp).clip(CircleShape)

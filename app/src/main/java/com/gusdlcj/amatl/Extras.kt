@@ -33,7 +33,7 @@ fun BrightnessBar(act: Activity, accent: Color, fg: Color, bg: Color) {
         lp.screenBrightness = x
         act.window.attributes = lp
     }
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(6.dp)
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(shape).background(bg.copy(alpha = 0.95f))
             .border(1.dp, fg.copy(alpha = 0.12f), shape).padding(start = 8.dp, end = 16.dp),

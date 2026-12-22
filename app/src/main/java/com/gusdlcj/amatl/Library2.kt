@@ -97,7 +97,7 @@ fun LibraryScreen2(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     value = q, onValueChange = { q = it }, singleLine = true,
                     placeholder = { Text("Buscar libros o autores") },
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                    shape = RoundedCornerShape(28.dp),
+                    shape = RoundedCornerShape(6.dp),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = fg.copy(alpha = 0.07f),
                         unfocusedContainerColor = fg.copy(alpha = 0.07f),
@@ -111,9 +111,9 @@ fun LibraryScreen2(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     listOf("Todos los libros", "En lectura", "Terminados").forEachIndexed { i, t ->
                         val on = i == filter
                         Box(
-                            Modifier.clip(RoundedCornerShape(24.dp))
+                            Modifier.clip(RoundedCornerShape(6.dp))
                                 .background(if (on) accent.copy(alpha = 0.2f) else Color.Transparent)
-                                .border(1.5.dp, if (on) accent else fg.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
+                                .border(1.5.dp, if (on) accent else fg.copy(alpha = 0.3f), RoundedCornerShape(6.dp))
                                 .clickable { filter = i }.padding(horizontal = 20.dp, vertical = 12.dp)
                         ) { Text(t, color = if (on) accent else fg) }
                     }
@@ -121,7 +121,7 @@ fun LibraryScreen2(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                 if (cont != null && filter == 0 && q.isEmpty()) {
                     Spacer(Modifier.height(18.dp))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(accent.copy(alpha = 0.14f))
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(accent.copy(alpha = 0.14f))
                             .clickable { onOpen(cont) }.padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -148,7 +148,7 @@ fun LibraryScreen2(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                     Text("EN TU ESTANTERÍA", Modifier.weight(1f).padding(start = 4.dp),
                         style = MaterialTheme.typography.labelLarge, color = fg.copy(alpha = 0.6f))
                     Row(
-                        Modifier.clip(RoundedCornerShape(16.dp)).clickable { sort = 1 - sort }.padding(8.dp),
+                        Modifier.clip(RoundedCornerShape(6.dp)).clickable { sort = 1 - sort }.padding(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(Icons.Outlined.Sort, null, Modifier.size(20.dp))
@@ -174,7 +174,7 @@ fun LibraryScreen2(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
             items(sorted, key = { it.id }, span = { GridItemSpan(maxLineSpan) }) { b ->
                 val p = prog(b)
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(fg.copy(alpha = 0.06f))
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.06f))
                         .combinedClickable(onClick = { onOpen(b) }, onLongClick = { toDelete = b }).padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

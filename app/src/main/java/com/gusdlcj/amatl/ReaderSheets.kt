@@ -70,11 +70,13 @@ fun ReaderSettingsSheet(
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 20.dp)) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, "Cerrar", tint = fg) }
-                Text("Ajustes de lectura", style = MaterialTheme.typography.titleLarge, color = fg)
+                Text("Ajustes de lectura", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = fg)
+                TextButton(onClick = { onChange(ReaderPrefs()); onOrient("auto"); onAlign("justify") }) { Text("Restablecer", color = fg) }
             }
             HorizontalDivider(color = fg.copy(alpha = 0.12f))
             Column(Modifier.padding(horizontal = 20.dp)) {
                 if (epub) {
+                    ReaderPreview(rp.font, size, line, margin, fg)
                     RLabel("TEMA", fg)
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         listOf("app" to "App", "cream" to "Crema", "sepia" to "Sepia", "dark" to "Oscuro", "amoled" to "AMOLED").forEach { (k, l) ->

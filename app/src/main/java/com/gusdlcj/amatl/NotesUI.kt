@@ -42,7 +42,7 @@ fun NotesScreen(books: List<Book>, onOpen: (Book, Note) -> Unit) {
                 items(list, key = { it.id }) { n ->
                     val b = books.firstOrNull { it.id == n.bookId }
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
                             .background(fg.copy(alpha = 0.07f))
                             .clickable(enabled = b != null) { if (b != null) onOpen(b, n) }
                             .padding(16.dp)

@@ -54,7 +54,7 @@ fun ScanScreen2(onBack: () -> Unit, onAdd: (List<Found>) -> Unit) {
         val list = found
         when {
             !granted -> Column(
-                Modifier.padding(16.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                Modifier.padding(16.dp).fillMaxWidth().clip(RoundedCornerShape(6.dp))
                     .background(fg.copy(alpha = 0.07f)).padding(20.dp)
             ) {
                 Text("Para encontrar tus libros, Amatl necesita ver los archivos del teléfono. Solo busca EPUB, PDF y CBZ, y nada sale de tu dispositivo.")
@@ -78,7 +78,7 @@ fun ScanScreen2(onBack: () -> Unit, onAdd: (List<Found>) -> Unit) {
                     value = q, onValueChange = { q = it }, singleLine = true,
                     placeholder = { Text("Buscar por nombre") },
                     leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                    shape = RoundedCornerShape(28.dp),
+                    shape = RoundedCornerShape(6.dp),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = fg.copy(alpha = 0.07f),
                         unfocusedContainerColor = fg.copy(alpha = 0.07f),
@@ -99,7 +99,7 @@ fun ScanScreen2(onBack: () -> Unit, onAdd: (List<Found>) -> Unit) {
                         val on = f.path in selected
                         val ext = f.name.substringAfterLast('.').uppercase()
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
                                 .background(if (on) accent.copy(alpha = 0.18f) else fg.copy(alpha = 0.07f))
                                 .clickable { selected = if (on) selected - f.path else selected + f.path }
                                 .padding(14.dp),
@@ -134,7 +134,7 @@ fun ScanScreen2(onBack: () -> Unit, onAdd: (List<Found>) -> Unit) {
                         onClick = { adding = true; onAdd(list.filter { it.path in selected }) },
                         enabled = selected.isNotEmpty() && !adding,
                         modifier = Modifier.weight(1f).height(56.dp),
-                        shape = RoundedCornerShape(28.dp)
+                        shape = RoundedCornerShape(6.dp)
                     ) { Text(if (adding) "Agregando..." else "Agregar (" + selected.size + ")") }
                 }
             }

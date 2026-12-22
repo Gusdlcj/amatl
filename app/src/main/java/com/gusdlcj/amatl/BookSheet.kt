@@ -67,7 +67,7 @@ fun BookSheet(b: Book, onClose: () -> Unit, onRead: () -> Unit) {
                 .navigationBarsPadding().padding(bottom = 24.dp)
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Button(onClick = onRead, shape = RoundedCornerShape(28.dp)) {
+                Button(onClick = onRead, shape = RoundedCornerShape(6.dp)) {
                     Icon(Icons.Outlined.MenuBook, null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("Leer")
@@ -91,7 +91,7 @@ fun BookSheet(b: Book, onClose: () -> Unit, onRead: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp), tint = accent)
                     Spacer(Modifier.width(8.dp))
@@ -127,7 +127,7 @@ fun BookSheet(b: Book, onClose: () -> Unit, onRead: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
                 listOf("Formato" to b.format.uppercase(), "Tamaño" to "%.1f MB".format(size),
                     "Subrayados" to hl.toString()).forEachIndexed { i, (k, v) ->
                     if (i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = fg.copy(alpha = 0.08f))
@@ -150,7 +150,7 @@ fun AiScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         AccentHeader("Inteligencia artificial", onBack)
         SectionTitle("Clave de API")
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp))
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
             .background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
             Text("Amatl usa tu propia clave de la API de Claude para describir de qué trata cada libro. La clave se guarda solo en este teléfono y se usa solo cuando abres la ficha de un libro.",
                 color = fg.copy(alpha = 0.8f))

@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 fun RowScope.ActionTile(icon: ImageVector, label: String, url: String) {
     val ctx = LocalContext.current
     Column(
-        Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
+        Modifier.weight(1f).clip(RoundedCornerShape(6.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .clickable { openUrl(ctx, url) }
             .padding(vertical = 16.dp),
@@ -83,7 +83,7 @@ fun AboutScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         Surface(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(6.dp),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
         ) {
             Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {

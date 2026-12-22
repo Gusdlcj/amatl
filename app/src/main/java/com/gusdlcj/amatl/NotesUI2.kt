@@ -38,7 +38,7 @@ fun NoteCard(n: Note, enabled: Boolean, onOpen: () -> Unit, onDel: () -> Unit) {
     }
     val where = if (n.page >= 0) "Pág. " + (n.page + 1) else "Cap. " + (n.ch + 1)
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp))
             .background(fg.copy(alpha = 0.07f))
             .clickable(enabled = enabled) { onOpen() }
             .padding(16.dp)

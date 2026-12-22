@@ -63,7 +63,7 @@ fun DefineSheet(text: String, onClose: () -> Unit) {
                     Text("Buscando...")
                 }
             } else if (r.isEmpty()) {
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(18.dp)) {
                     Text("No se encontró esta palabra.", style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(6.dp))
                     Text(
@@ -75,7 +75,7 @@ fun DefineSheet(text: String, onClose: () -> Unit) {
             } else {
                 r.forEach {
                     Column(
-                        Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(24.dp))
+                        Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(6.dp))
                             .background(fg.copy(alpha = 0.07f)).padding(18.dp)
                     ) {
                         Text(it.src.uppercase(), style = MaterialTheme.typography.labelLarge, color = accent)

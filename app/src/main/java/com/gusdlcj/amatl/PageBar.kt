@@ -34,7 +34,7 @@ fun jumpTo(sp: SharedPreferences, book: Book, label: String, f: Float): Boolean 
 fun PageBar(progress: Float, label: String, accent: Color, fg: Color, bg: Color, onJump: (Float) -> Unit) {
     var v by remember { mutableStateOf(progress) }
     var drag by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(6.dp)
     val n = Regex("(\\d+)/(\\d+)").find(label)?.groupValues?.get(2)?.toIntOrNull() ?: 0
     val pre = if (label.startsWith("Pág")) "Pág. " else "Cap. "
     val shownText = if (drag && n > 0) {

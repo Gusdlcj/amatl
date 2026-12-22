@@ -26,7 +26,7 @@ fun fmtTime(s: Long): String =
 fun StatBox(value: String, label: String, modifier: Modifier) {
     val fg = MaterialTheme.colorScheme.onSurface
     Column(
-        modifier.clip(RoundedCornerShape(24.dp)).background(fg.copy(alpha = 0.07f))
+        modifier.clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f))
             .padding(vertical = 18.dp, horizontal = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -64,7 +64,7 @@ fun ProfileScreen2(bookCount: Int, onSettings: () -> Unit) {
             StatBox(fmtTime(total), "Tiempo total", Modifier.weight(1f))
         }
         Spacer(Modifier.height(20.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Meta de hoy", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 Text(fmtTime(today) + " / " + goal + " min", style = MaterialTheme.typography.labelLarge, color = accent)
@@ -87,7 +87,7 @@ fun ProfileScreen2(bookCount: Int, onSettings: () -> Unit) {
             Stats.setGoal(ctx, goals[it])
         }
         Spacer(Modifier.height(12.dp))
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
             Text("Últimos 7 días", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(16.dp))
             Row(

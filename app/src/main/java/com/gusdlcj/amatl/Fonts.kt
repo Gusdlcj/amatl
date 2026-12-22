@@ -43,7 +43,7 @@ fun FontPicker(modifier: Modifier, sel: String, onSel: (String) -> Unit) {
         FONTS.forEach { (k, l) ->
             val on = k == sel
             Box(
-                Modifier.clip(RoundedCornerShape(16.dp))
+                Modifier.clip(RoundedCornerShape(6.dp))
                     .background(if (on) accent else fg.copy(alpha = 0.1f))
                     .clickable { onSel(k) }.padding(horizontal = 14.dp, vertical = 8.dp)
             ) { Text(l, color = if (on) onAcc else fg, style = MaterialTheme.typography.labelLarge) }

@@ -76,7 +76,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                 .clip(RoundedCornerShape(3.dp)).background(fg.copy(alpha = 0.3f)))
             Spacer(Modifier.height(16.dp))
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f))
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f))
                     .pointerInput(month) {
                         detectHorizontalDragGestures(
                             onDragEnd = {
@@ -137,7 +137,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(fg.copy(alpha = 0.07f)).padding(20.dp)) {
                 val days = (n downTo 1).filter { secs[it - 1] > 0L }
                 if (days.isEmpty()) {
                     Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {

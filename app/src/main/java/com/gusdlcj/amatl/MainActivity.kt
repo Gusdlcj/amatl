@@ -61,7 +61,7 @@ private data class Tab(val label: String, val icon: ImageVector)
 
 @Composable
 private fun FloatingNav(tabs: List<Tab>, selected: Int, onSelect: (Int) -> Unit, accent: Color, fg: Color, bg: Color) {
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(6.dp)
     Box(Modifier.fillMaxWidth().background(bg).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(
             Modifier.fillMaxWidth().shadow(6.dp, shape).clip(shape).background(bg)
@@ -202,7 +202,7 @@ fun AmatlApp() {
                         "dict" -> DictScreen2 { screen = "settings" }
                         "reading" -> ReadSettings { screen = "settings" }
                         "timer" -> TimerSettings { screen = "settings" }
-                        "folders" -> FolderSettings { screen = "settings" }
+                        "folders" -> FolderSettings2 { screen = "settings" }
                         "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
                         "ai" -> AiScreen3 { screen = "settings" }
                         "whatis" -> WhatIsAmatl { screen = whatFrom }

@@ -91,7 +91,7 @@ fun ReaderPanel2(
                 Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 12.dp)
                     .size(width = 36.dp, height = 4.dp).clip(RoundedCornerShape(2.dp))
                     .background(fg.copy(alpha = 0.3f)))
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card).padding(16.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card).padding(16.dp)) {
                     SliderRow(Icons.Outlined.TextFields, "Tamaño de letra", size, 12f..34f,
                         size.roundToInt().toString(), accent, fg, { size = it },
                         { onChange(rp.copy(size = size.roundToInt())) })
@@ -104,7 +104,7 @@ fun ReaderPanel2(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card)
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -113,7 +113,7 @@ fun ReaderPanel2(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card)
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -127,7 +127,7 @@ fun ReaderPanel2(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card).padding(16.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card).padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     listOf("app" to "App", "cream" to "Crema", "sepia" to "Sepia", "dark" to "Oscuro", "amoled" to "AMOLED")
@@ -296,7 +296,7 @@ fun ReaderPanel3(
                         .size(width = 36.dp, height = 4.dp).clip(RoundedCornerShape(2.dp))
                         .background(fg.copy(alpha = 0.3f)))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card).padding(16.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card).padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(Icons.Outlined.Info, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
@@ -306,7 +306,7 @@ fun ReaderPanel3(
                     }
                     Spacer(Modifier.height(10.dp))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(card)
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(card)
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

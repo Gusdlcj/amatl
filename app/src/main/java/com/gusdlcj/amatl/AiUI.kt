@@ -131,7 +131,7 @@ fun AiScreen2(onBack: () -> Unit) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 presets.forEach { (n, t) ->
                     Box(
-                        Modifier.clip(RoundedCornerShape(20.dp)).border(1.dp, fg.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
+                        Modifier.clip(RoundedCornerShape(6.dp)).border(1.dp, fg.copy(alpha = 0.3f), RoundedCornerShape(6.dp))
                             .clickable { sys = t }.padding(horizontal = 16.dp, vertical = 10.dp)
                     ) { Text(n) }
                 }
