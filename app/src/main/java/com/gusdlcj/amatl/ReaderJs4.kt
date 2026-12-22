@@ -33,11 +33,12 @@ document.getElementById('amimg').textContent='#am img,#am svg{max-width:100%!imp
 window.AM={
 pages:function(){return Math.max(1,Math.ceil((d.scrollWidth-12)/window.innerWidth));},
 cur:function(){return Math.round(d.scrollLeft/window.innerWidth);},
-go:function(i){d.scrollLeft=i*window.innerWidth;},
+go:function(i){AM.cp=i;d.scrollLeft=i*window.innerWidth;},
 next:function(){var c=AM.cur(),n=AM.pages(),b=d.scrollLeft;if(c<n-1){AM.go(c+1);if(Math.abs(d.scrollLeft-b)>2)return 1;}return 0;},
 prev:function(){var c=AM.cur();if(c>0){AM.go(c-1);return 1;}return 0;},
 frac:function(){return AM.cur()/AM.pages();}
 };
+d.addEventListener('scroll',function(){var t=(AM.cp||0)*window.innerWidth;if(Math.abs(d.scrollLeft-t)>2){d.scrollLeft=t;}});window.addEventListener('scroll',function(){window.scrollTo(0,0);});
 function place(){var f=$frac;if(f<0){AM.go(AM.pages()-1);}else{AM.go(Math.floor(f*AM.pages()+1e-6));}}
 function redo(){var f=AM.frac();lay();AM.go(Math.floor(f*AM.pages()+1e-6));}
 lay();cap();

@@ -14,6 +14,7 @@ class GPage(val items: List<GBook>, val next: String?)
 
 object Store {
     var dir: File? = null
+    var base = "https://gutendex.com/"
     val mem = java.util.concurrent.ConcurrentHashMap<String, String>()
     val covers = java.util.concurrent.ConcurrentHashMap<String, Bitmap>()
 
@@ -27,7 +28,7 @@ object Store {
     }
 
     fun url(q: String, lang: String): String {
-        var u = "https://gutendex.com/books/?"
+        var u = base + "books/?"
         if (lang.isNotEmpty()) u += "languages=" + lang + "&"
         if (q.isNotBlank()) u += "search=" + URLEncoder.encode(q.trim(), "UTF-8")
         return u
