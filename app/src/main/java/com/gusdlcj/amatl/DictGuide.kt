@@ -28,6 +28,8 @@ fun DictGuide() {
         Modifier.padding(horizontal = 20.dp, vertical = 4.dp), color = fg.copy(alpha = 0.75f))
     Spacer(Modifier.height(8.dp))
     HorizontalDivider(color = fg.copy(alpha = 0.14f))
+    DictFlow()
+    HorizontalDivider(color = fg.copy(alpha = 0.1f))
     GuideStep(1, "Ve al sitio con el botón de abajo.")
     GuideStep(2, "Descarga el diccionario en formato StarDict. Es un archivo .zip.")
     GuideStep(3, "Descomprímelo con tu gestor de archivos: mantén pulsado el .zip y elige Extraer.")

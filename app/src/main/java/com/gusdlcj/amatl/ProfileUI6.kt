@@ -133,12 +133,12 @@ fun ProfileScreen6(books: List<Book>, onBack: () -> Unit, onEdit: () -> Unit, on
                 color = accent, style = MaterialTheme.typography.labelLarge)
         }
         HorizontalDivider(Modifier.padding(top = 18.dp), color = fg.copy(alpha = 0.14f))
-        ProfStats(books.size, total, streak, notesN)
+        ProfStats2(books.size, total, streak, notesN)
         HorizontalDivider(color = fg.copy(alpha = 0.14f))
         SectionAction("Meta de hoy", "", {})
         ProfGoal(today, goal)
         SectionAction("Este año", "", {})
-        ProfChart(months, cur)
+        ProfChart2(months, cur)
         Text(
             if (months[best] > 0L) "Mejor mes: " + java.time.Month.of(best + 1)
                 .getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault()) else "Aún sin lecturas este año",

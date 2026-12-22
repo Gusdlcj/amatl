@@ -140,7 +140,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 48.dp),
-        horizontalArrangement = Arrangement.spacedBy(20.dp),
+        horizontalArrangement = Arrangement.spacedBy(36.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
         modifier = Modifier.fillMaxSize()
     ) {
@@ -188,7 +188,7 @@ fun LibraryScreen3(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit
                         ) { onOpen(cont) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Cover2(cont, Modifier.width(76.dp).height(114.dp))
+                        Cover2(cont, Modifier.width(60.dp).height(90.dp))
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(cont.title, maxLines = 2, overflow = TextOverflow.Ellipsis,

@@ -47,11 +47,12 @@ fun GCover2(u: String, mod: Modifier) {
 fun StoreLine(g: GBook, book: Book?, loading: Boolean, onGet: () -> Unit, onRead: (Book) -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
-    Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        GCover2(g.cover, Modifier.width(52.dp).height(78.dp))
-        Spacer(Modifier.width(16.dp))
+    Row(Modifier.fillMaxWidth().padding(vertical = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        GCover2(g.cover, Modifier.width(62.dp).height(93.dp))
+        Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
             Text(g.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+            Spacer(Modifier.height(4.dp))
             val sub = (if (g.author.isNotBlank()) g.author + " · " else "") + g.lang.uppercase()
             Text(sub, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.65f))

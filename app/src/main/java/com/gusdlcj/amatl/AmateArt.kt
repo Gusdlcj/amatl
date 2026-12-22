@@ -8,6 +8,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -57,7 +63,7 @@ fun Modifier.reveal(delayMs: Int = 0): Modifier {
 }
 
 @Composable
-fun AmateImage(modifier: Modifier) {
+fun AmateTexture(modifier: Modifier) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.3f
     val base = if (dark) Color(0xFF4A3F31) else Color(0xFFD8C4A0)
     val light = if (dark) Color(0xFF6B5C47) else Color(0xFFEBDDBF)
@@ -83,5 +89,20 @@ fun AmateImage(modifier: Modifier) {
             )
         }
         drawRect(Brush.radialGradient(listOf(Color.Transparent, shade.copy(alpha = 0.35f)), center, max(w, h) * 0.75f))
+    }
+}
+
+@Composable
+fun AmateImage(modifier: Modifier) {
+    val ctx = LocalContext.current
+    val id = remember { ctx.resources.getIdentifier("amate", "drawable", ctx.packageName) }
+    if (id == 0) {
+        AmateTexture(modifier)
+        return
+    }
+    Column(modifier) {
+        Image(painterResource(id), "Fotografía de papel amate artesanal", Modifier.fillMaxWidth().weight(1f),
+            contentScale = ContentScale.Crop)
+        AmateTexture(Modifier.fillMaxWidth().height(56.dp))
     }
 }

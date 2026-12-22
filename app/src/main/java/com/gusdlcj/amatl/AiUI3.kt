@@ -31,7 +31,7 @@ fun AiScreen3(onBack: () -> Unit) {
     val shape = RoundedCornerShape(6.dp)
     var prov by remember { mutableStateOf(AI.prov(ctx)) }
     var safe by remember { mutableStateOf(AI.safe(ctx)) }
-    var key by remember { mutableStateOf(AI.key(ctx)) }
+    var key by remember { mutableStateOf("") }
     var saved by remember { mutableStateOf(AI.key(ctx)) }
     var show by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(false) }
@@ -60,7 +60,7 @@ fun AiScreen3(onBack: () -> Unit) {
                 Modifier.fillMaxWidth().clickable(enabled = PROVS.size > 1) {
                     AI.setProv(ctx, p.id)
                     prov = p
-                    key = AI.key(ctx, p)
+                    key = ""
                     saved = key
                     status = ""
                 }.padding(horizontal = 20.dp, vertical = 16.dp),
@@ -85,7 +85,7 @@ fun AiScreen3(onBack: () -> Unit) {
                     }
                 }
                 Text(
-                    if (safe) "Activado: envía un fragmento corto del libro." else "Desactivado: envía un fragmento más largo.",
+                    if (safe) "Activado: envía un fragmento corto a Google. Toca (i) para ver detalles." else "Desactivado: envía un fragmento más largo a Google. Toca (i) para ver detalles.",
                     style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.65f)
                 )
             }
@@ -94,11 +94,12 @@ fun AiScreen3(onBack: () -> Unit) {
         HorizontalDivider(color = fg.copy(alpha = 0.1f))
         EdSection("Credenciales")
         Column(Modifier.padding(horizontal = 20.dp)) {
+            AiStatusRow(saved, model, ver)
             Text("Clave API de " + prov.name, style = MaterialTheme.typography.titleMedium)
             Text("Obtenla en " + prov.keyHint + ". Se guarda cifrada en este teléfono.",
                 style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.65f))
             OutlinedTextField(
-                value = key, onValueChange = { key = it; status = "" }, singleLine = true, shape = shape,
+                value = key, onValueChange = { key = it; status = "" }, singleLine = true, shape = shape, label = { Text(if (saved.isEmpty()) "Pega tu clave" else "Nueva clave (reemplaza la guardada)") },
                 visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     IconButton(onClick = { show = !show }) {
@@ -125,6 +126,8 @@ fun AiScreen3(onBack: () -> Unit) {
                             } else {
                                 forgetModel(ctx, prov)
                                 saved = t
+                                key = ""
+                                AiState.set(ctx, r)
                                 bad = false
                                 status = when (r) {
                                     0 -> "Clave verificada y guardada de forma cifrada."
@@ -147,6 +150,7 @@ fun AiScreen3(onBack: () -> Unit) {
                             forgetModel(ctx, prov)
                             key = ""
                             saved = ""
+                            AiState.set(ctx, -1)
                             bad = false
                             status = "Clave borrada de este teléfono."
                             ver += 1
@@ -168,6 +172,7 @@ fun AiScreen3(onBack: () -> Unit) {
             Text("Modelo en uso: " + (if (model == "Automático") "aún sin detectar" else model),
                 Modifier.padding(top = 8.dp), color = accent)
         }
+        AiPrivacy()
         EdSection("Comportamiento del prompt")
         HorizontalDivider(color = fg.copy(alpha = 0.14f))
         Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {

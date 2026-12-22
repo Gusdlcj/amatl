@@ -29,13 +29,13 @@ fun SettingsScreen4(onBack: () -> Unit, go: (String) -> Unit) {
     val secs = listOf(
         SSec4("PERSONALIZACIÓN", listOf(
             SItem4(Icons.Outlined.Person, "Perfil", "Estadísticas, medallas e historial", "profile"),
-            SItem4(Icons.Outlined.Palette, "Apariencia", "Modo, identidad cromática y fondo", "appearance"),
-            SItem4(Icons.Outlined.AutoStories, "Libros y lectura", "Texto, fuente, tema y giro", "reading"))),
+            SItem4(Icons.Outlined.Palette, "Apariencia", "Modo claro u oscuro, color de la app y fondo", "appearance"),
+            SItem4(Icons.Outlined.AutoStories, "Libros y lectura", "Tamaño de letra, fuente, tema de lectura y giro de pantalla", "reading"))),
         SSec4("HERRAMIENTAS", listOf(
-            SItem4(Icons.Outlined.Timer, "Temporizador", "Sesiones de lectura y meta diaria", "timer"),
-            SItem4(Icons.Outlined.Translate, "Diccionario", "En línea y sin conexión", "dict"),
-            SItem4(Icons.Outlined.AutoAwesome, "Inteligencia artificial", "Proveedor, modelo y clave", "ai"),
-            SItem4(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Formatos, tamaño y carpetas ignoradas", "folders"))),
+            SItem4(Icons.Outlined.Timer, "Temporizador", "Duraciones rápidas, aviso al terminar y meta diaria de lectura", "timer"),
+            SItem4(Icons.Outlined.Translate, "Diccionario", "Define palabras al mantener pulsado un texto, con o sin internet", "dict"),
+            SItem4(Icons.Outlined.AutoAwesome, "Inteligencia artificial", "Descripciones y recomendaciones de tus libros con Gemini", "ai"),
+            SItem4(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Qué archivos busca Amatl y qué carpetas debe ignorar", "folders"))),
         SSec4("INFORMACIÓN", listOf(
             SItem4(Icons.Outlined.Favorite, "Apoyo", "Comparte o reporta un problema", "support"),
             SItem4(Icons.Outlined.Info, "Acerca de", "Amatl, autor y código abierto", "about")))
