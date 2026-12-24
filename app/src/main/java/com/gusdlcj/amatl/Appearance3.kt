@@ -71,6 +71,7 @@ fun AppearanceScreen3(
                 }
             }
         }
+        IconPicker()
         EdSection("Fondo")
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(6.dp))
