@@ -104,6 +104,5 @@ fun AmateImage(modifier: Modifier) {
     Column(modifier) {
         Image(painterResource(id), "Fotografía de papel amate artesanal", Modifier.fillMaxWidth(),
             contentScale = ContentScale.FillWidth)
-        AmateTexture(Modifier.fillMaxWidth().height(56.dp))
     }
 }

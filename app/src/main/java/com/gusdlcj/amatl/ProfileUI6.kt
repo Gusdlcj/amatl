@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -117,8 +118,8 @@ fun ProfileScreen6(books: List<Book>, onBack: () -> Unit, onEdit: () -> Unit, on
     val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        IconButton(onClick = onBack, Modifier.padding(start = 8.dp, top = 8.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Volver", tint = fg)
+        IconButton(onClick = onBack, Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp)) {
+            Icon(Icons.Outlined.Settings, "Ajustes", tint = fg)
         }
         Column(Modifier.padding(horizontal = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -129,17 +129,20 @@ fun AmatlApp() {
     }
 
     val tabs = listOf(
+        Tab("Inicio", Icons.Outlined.Home),
         Tab("Biblioteca", Icons.Outlined.MenuBook),
         Tab("Libros", Icons.Outlined.CloudDownload),
         Tab("Notas", Icons.Outlined.Bookmark),
-        Tab("Ajustes", Icons.Outlined.Settings)
+        Tab("Temporizador", Icons.Outlined.Timer),
+        Tab("Perfil", Icons.Outlined.Person)
     )
 
     BackHandler(enabled = screen != "main") {
         screen = when (screen) {
             "appearance", "about", "support", "ai", "dict", "reading", "timer", "folders" -> "settings"
             "editprofile", "medals", "history" -> "profile"
-            "profile" -> "settings"
+            "profile" -> "main"
+            "settings" -> "profile"
             "whatis" -> whatFrom
             else -> "main"
         }
@@ -149,8 +152,8 @@ fun AmatlApp() {
         Scaffold(
             containerColor = bg,
             bottomBar = {
-                if (screen == "main" || screen == "settings") {
-                    AmatlNav(tabs.map { it.icon }, tabs.map { it.label }, if (screen == "settings") 3 else tab, { i -> if (i == 3) screen = "settings" else { tab = i; screen = "main" } }, accent, fg, bg)
+                if (screen == "main" || screen == "profile") {
+                    AmatlNav2(tabs.map { it.icon }, tabs.map { it.label }, if (screen == "profile") 5 else tab, { i -> if (i == 5) screen = "profile" else { tab = i; screen = "main" } }, accent, fg, bg)
                 }
             }
         ) { padding ->
@@ -172,8 +175,10 @@ fun AmatlApp() {
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
-                        "main:2" -> NotesScreen3(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
-                        "main:1" -> StoreScreen2(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
+                        "main:3" -> NotesScreen3(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
+                        "main:1" -> LibraryTab(books, { screen = "scan" }, { b -> sheetBook = b; screen = "book" }) { b -> Library.delete(ctx, b); books = books.filter { it.id != b.id }; Library.save(ctx, books) }
+                        "main:4" -> TimerTab()
+                        "main:2" -> StoreScreen2(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
                         "profile" -> ProfileScreen6(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
@@ -189,7 +194,7 @@ fun AmatlApp() {
                                 screen = "main"
                             }
                         }
-                        "settings" -> SettingsScreen4({ screen = "main" }) { screen = it }
+                        "settings" -> SettingsScreen4({ screen = "profile" }) { screen = it }
                         "appearance" -> AppearanceScreen3(accentKey, { accentKey = it; prefs.edit().putString("accent", it).apply() },
                             mode, { mode = it; prefs.edit().putString("theme", it).apply() },
                             dark,

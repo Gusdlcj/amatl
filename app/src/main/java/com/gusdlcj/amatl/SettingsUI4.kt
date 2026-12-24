@@ -28,7 +28,6 @@ fun SettingsScreen4(onBack: () -> Unit, go: (String) -> Unit) {
     var q by remember { mutableStateOf("") }
     val secs = listOf(
         SSec4("PERSONALIZACIÓN", listOf(
-            SItem4(Icons.Outlined.Person, "Perfil", "Estadísticas, medallas e historial", "profile"),
             SItem4(Icons.Outlined.Palette, "Apariencia", "Modo claro u oscuro, color de la app y fondo", "appearance"),
             SItem4(Icons.Outlined.AutoStories, "Libros y lectura", "Tamaño de letra, fuente, tema de lectura y giro de pantalla", "reading"))),
         SSec4("HERRAMIENTAS", listOf(
