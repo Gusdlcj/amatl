@@ -54,7 +54,7 @@ fun HistoryScreen(onBack: () -> Unit) {
     val rows = cells.chunked(7)
     val mname = month.month.getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())
         .replaceFirstChar { it.uppercase() } + " de " + month.year
-    val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
+    val f = remember { DateTimeFormatter.ofPattern(Lang.dayFmt, Locale.getDefault()) }
     val canNext = month.isBefore(nowM)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -106,7 +106,7 @@ fun HistoryScreen(onBack: () -> Unit) {
                 }
                 HorizontalDivider(Modifier.padding(vertical = 14.dp), color = fg.copy(alpha = 0.12f))
                 Row(Modifier.fillMaxWidth()) {
-                    "LMXJVSD".forEach {
+                    Lang.weekInit.forEach {
                         Text(it.toString(), Modifier.weight(1f), textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.5f))
                     }

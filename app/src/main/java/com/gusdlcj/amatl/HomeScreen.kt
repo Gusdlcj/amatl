@@ -41,7 +41,7 @@ fun HomeScreen(
     val streak = remember { Stats.streak(ctx) }
     val week = remember { (6 downTo 0).map { today.minusDays(it.toLong()) } }
     val weekSecs = remember { week.map { Stats.day(ctx, it) } }
-    val days = week.mapIndexed { i, d -> Triple("LMXJVSD"[d.dayOfWeek.value - 1], weekSecs[i] > 0L, d == today) }
+    val days = week.mapIndexed { i, d -> Triple(Lang.weekInit[d.dayOfWeek.value - 1], weekSecs[i] > 0L, d == today) }
     val act = remember(books) { buildActivity(ctx, books) }
     val goal = remember { Stats.goal(ctx) }
     val notesN = remember { Notes.load(ctx).size }

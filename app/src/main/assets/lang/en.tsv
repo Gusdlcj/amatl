@@ -1,0 +1,576 @@
+AMATL / BIBLIOTECA / LIBRO	AMATL / LIBRARY / BOOK
+ANDROID Y EL CÓDIGO ABIERTO	ANDROID AND OPEN SOURCE
+Abajo, toca Importar archivos y selecciona juntos todos los archivos de la carpeta extraída.	Below, tap Import files and select all the files of the extracted folder together.
+Abrir ajustes de notificaciones	Open notification settings
+Acerca de	About
+Actividad reciente	Recent activity
+Adelante 10	Forward 10
+Agrega tu clave de IA en Preferencias, Inteligencia artificial, para generar la descripción de este libro.	Add your AI key in Settings, Artificial intelligence, to generate this book's description.
+Agrega tu clave en Ajustes, Inteligencia artificial, para ver la descripción y las recomendaciones.	Add your key in Settings, Artificial intelligence, to see the description and recommendations.
+Agrega tu clave en Preferencias, Inteligencia artificial, para ver la descripción y las recomendaciones.	Add your key in Settings, Artificial intelligence, to see the description and recommendations.
+Agrega tu primer libro a la biblioteca.	Add your first book to the library.
+Agrega tu primer libro	Add your first book
+Agregar libros	Add books
+Agregar nota	Add note
+Ahora no	Not now
+Ajustes de lectura	Reading settings
+Al generar la descripción de un EPUB, Amatl envía a Gemini el título, el autor y un fragmento del comienzo del libro. Con el modo activado el fragmento es corto (unas 500 letras); desactivado, más largo (unas 2.000). Con PDF y CBZ, y en las recomendaciones, solo se envían título y autor.\n\nMenos texto significa menos tokens y respuestas más rápidas. No es una protección de privacidad: lo que se envía llega igualmente a Google y se rige por sus condiciones.	When generating the description of an EPUB, Amatl sends Gemini the title, the author and an excerpt from the beginning of the book. With the mode on, the excerpt is short (about 500 characters); off, longer (about 2,000). With PDF and CBZ, and for recommendations, only title and author are sent.\n\nLess text means fewer tokens and faster answers. It is not a privacy protection: what is sent still reaches Google and is governed by its terms.
+Amatl 0.1.0, autor y código abierto	Amatl 0.1.0, author and open source
+Amatl 0.1.0, toca para más info.	Amatl 0.1.0, tap for more info.
+Amatl detecta el mejor modelo disponible en tu cuenta.	Amatl detects the best model available on your account.
+Amatl es gratis, de código abierto y sin anuncios. Si te ayuda a leer, una estrella en GitHub me alegra el día.	Amatl is free, open source and ad-free. If it helps you read, a star on GitHub makes my day.
+Amatl es una palabra de origen náhuatl relacionada con el papel. Su historia está vinculada con una de las tradiciones más antiguas de Mesoamérica: la elaboración artesanal del papel amate.	Amatl is a word of Nahuatl origin related to paper. Its history is tied to one of the oldest traditions of Mesoamerica: the handmade production of amate paper.
+Amatl le pregunta a Google qué modelos tiene tu clave y elige uno rápido y económico de la familia Flash. Lo detecta la primera vez que generas una descripción y vuelve a detectarlo si falla.	Amatl asks Google which models your key has and picks a fast, inexpensive one from the Flash family. It detects it the first time you generate a description and detects it again if it fails.
+Amatl nace de una idea sencilla: recuperar el placer de leer. En un mundo lleno de distracciones, notificaciones y contenido inmediato, queremos ofrecer un espacio donde puedas detenerte, abrir un libro y disfrutar de la lectura a tu propio ritmo.	Amatl was born from a simple idea: to bring back the joy of reading. In a world full of distractions, notifications and instant content, we want to offer a space where you can pause, open a book and enjoy reading at your own pace.
+Amatl no buscará libros dentro de carpetas con estos nombres, en cualquier lugar del teléfono. Útil para chats, descargas temporales o carpetas de apps.	Amatl will not look for books inside folders with these names, anywhere on the phone. Useful for chats, temporary downloads or app folders.
+Amatl no trae diccionarios incluidos. Reader Dict ofrece uno gratuito con definiciones en español que funciona sin internet.	Amatl does not include dictionaries. Reader Dict offers a free one with Spanish definitions that works offline.
+Amatl usa tu propia clave de la API de Claude para describir de qué trata cada libro. La clave se guarda solo en este teléfono y se usa solo cuando abres la ficha de un libro.	Amatl uses your own Claude API key to describe what each book is about. The key is stored only on this phone and used only when you open a book's page.
+Amatl, autor y código abierto	Amatl, author and open source
+Apaga el ruido, abre un libro.	Turn off the noise, open a book.
+Apagar tras	Turn off after
+Aparecen al tocar el reloj dentro de un libro.	They appear when you tap the clock inside a book.
+Arrastra la medalla para girarla	Drag the medal to rotate it
+Atrás 10	Back 10
+Automático	Automatic
+Ayuda a que más personas descubran Amatl	Help more people discover Amatl
+Ayúdanos a mejorar la aplicación	Help us improve the app
+Añadidos recientemente	Recently added
+Añadir marcador	Add bookmark
+Aún no hay actividad. Empieza a leer y aparecerá aquí.	No activity yet. Start reading and it will show up here.
+Aún no hay lecturas registradas.	No readings recorded yet.
+Aún no tienes libros. Toca + para buscarlos en tu teléfono.	You don't have any books yet. Tap + to find them on your phone.
+Aún no tienes libros. Toca + para importarlos desde tu teléfono.	You don't have any books yet. Tap + to import them from your phone.
+Aún no tienes libros. Toca + para importarlos.	You don't have any books yet. Tap + to import them.
+Aún no tienes libros. Toca el + para buscarlos en tu teléfono.	You don't have any books yet. Tap + to find them on your phone.
+Aún no tienes libros. Toca la lupa para buscarlos en tu teléfono.	You don't have any books yet. Tap the magnifier to find them on your phone.
+Aún no tienes subrayados con nota.	You don't have any highlights with notes yet.
+Aún no tienes subrayados. Mantén pulsado un texto mientras lees un EPUB y elige un color o agrega una nota.	You don't have any highlights yet. Press and hold a text while reading an EPUB and choose a color or add a note.
+Aún no tienes subrayados. Mantén pulsado un texto mientras lees y elige un color o agrega una nota.	You don't have any highlights yet. Press and hold a text while you read and choose a color or add a note.
+Aún no tienes subrayados. Mantén pulsado un texto mientras lees, en EPUB o PDF, y elige un color o agrega una nota.	You don't have any highlights yet. Press and hold a text while you read, in EPUB or PDF, and choose a color or add a note.
+Aún por conseguir	Still to earn
+Aún sin comenzar	Not started yet
+Aún sin comenzar.	Not started yet.
+Aún sin lecturas este año	No readings this year yet
+Aún sin recomendaciones.	No recommendations yet.
+Biblioteca de 5	Library of 5
+Bibliotecas: Jetpack Compose y AndroidX (Apache 2.0).	Libraries: Jetpack Compose and AndroidX (Apache 2.0).
+Bienvenido a Amatl. Esta te la regala la casa.	Welcome to Amatl. This one is on the house.
+Borrar clave	Delete key
+Borrar nota	Delete note
+Borrar registros	Clear logs
+Brillo del sistema	System brightness
+Buenas noches	Good evening
+Buenas tardes	Good afternoon
+Buenos días	Good morning
+Busca archivos en formato StarDict. Descomprime el paquete con un gestor de archivos y luego impórtalo aquí, eligiendo juntos sus archivos .ifo, .idx y .dict o .dict.dz.	Look for files in StarDict format. Unzip the package with a file manager and then import it here, choosing its .ifo, .idx and .dict or .dict.dz files together.
+Buscando libros...	Looking for books...
+Buscando recomendaciones...	Looking for recommendations...
+Buscar ajustes	Search settings
+Buscar ajustes...	Search settings...
+Buscar en el teléfono	Search on the phone
+Buscar libros o autores	Search books or authors
+Buscar libros	Search books
+Buscar por nombre	Search by name
+CBZ (cómics)	CBZ (comics)
+CONSEGUIDAS  	EARNED  
+CONTINUAR LEYENDO	CONTINUE READING
+Cada día de lectura cuenta.	Every reading day counts.
+Cambia tu meta en Editar perfil	Change your goal in Edit profile
+Cambiar banner	Change banner
+Cambiar foto de perfil	Change profile photo
+Cambiar foto	Change photo
+Cambiar meta diaria (minutos)	Change daily goal (minutes)
+Cambiar portada	Change cover
+Cambiar vista	Change view
+Carpetas ignoradas	Ignored folders
+Carpetas y filtros	Folders and filters
+Cerrar aviso	Close notice
+Clave API de 	API key for 
+Clave borrada de este teléfono.	Key deleted from this phone.
+Clave de API	API key
+Clave guardada, aún sin verificar.	Key saved, not verified yet.
+Clave guardada, pero no se pudo verificar ahora.	Key saved, but it could not be verified right now.
+Clave guardada, pero sin verificar: no hay conexión.	Key saved, but unverified: no connection.
+Clave guardada, sin verificar (sin conexión).	Key saved, unverified (offline).
+Clave guardada. Google indicó un límite de uso.	Key saved. Google reported a usage limit.
+Clave guardada. No se pudo verificar porque Google indicó un límite de uso.	Key saved. It could not be verified because Google reported a usage limit.
+Clave guardada.	Key saved.
+Clave inválida o sin permiso	Invalid key or no permission
+Clave inválida	Invalid key
+Clave verificada y guardada de forma cifrada.	Key verified and saved encrypted.
+Coleccionista de citas	Quote collector
+Color de acento	Accent color
+Comenzar a leer	Start reading
+Comparte con un amigo	Share with a friend
+Comparte o reporta un problema	Share or report a problem
+Comparte, apoya o reporta	Share, support or report
+Comparte, da una estrella o invítame un café	Share, give a star or buy me a coffee
+Compartir Amatl	Share Amatl
+Comportamiento del prompt	Prompt behavior
+Con nota	With note
+Conectado a Google Gemini.	Connected to Google Gemini.
+Conseguir un diccionario	Get a dictionary
+Consumo total	Total usage
+Continuar leyendo	Continue reading
+Continúa donde lo dejaste	Pick up where you left off
+Continúa leyendo	Keep reading
+Créditos	Credits
+Crítico literario	Literary critic
+Cumple tu meta de hoy	Reach today's goal
+Cumple tu meta diaria de lectura.	Reach your daily reading goal.
+Código abierto · Licencia MIT	Open source · MIT license
+Código en GitHub	Code on GitHub
+Cómo conectarla	How to connect it
+DESACTIVADO: envía más texto del libro y gasta más tokens.	OFF: sends more of the book's text and uses more tokens.
+ACTIVADO: rápido y barato. Envía datos mínimos.	ON: fast and cheap. Sends minimal data.
+Dar permiso	Grant permission
+Dedica un momento a tu lectura.	Take a moment for your reading.
+Define el tono con que la IA describe tus libros.	Sets the tone the AI uses to describe your books.
+Define palabras al mantener pulsado un texto, con o sin internet	Define words by pressing and holding a text, online or offline
+Define palabras al mantenerlas pulsadas. (Próximamente)	Define words by pressing and holding them. (Coming soon)
+Definiciones: Wikcionario y Reader Dict.	Definitions: Wiktionary and Reader Dict.
+Desactivado: envía un fragmento más largo a Google. Toca (i) para ver detalles.	Off: sends a longer excerpt to Google. Tap (i) for details.
+Activado: envía un fragmento corto a Google. Toca (i) para ver detalles.	On: sends a short excerpt to Google. Tap (i) for details.
+Desarrollador principal	Lead developer
+Descarga el diccionario en formato StarDict. Es un archivo .zip.	Download the dictionary in StarDict format. It is a .zip file.
+Descargar .zip	Download .zip
+Descargar desde Amatl	Download from Amatl
+Descargar desde un enlace	Download from a link
+Descargar e instalar	Download and install
+Descomprímelo con tu gestor de archivos: mantén pulsado el .zip y elige Extraer.	Unzip it with your file manager: press and hold the .zip and choose Extract.
+Descripciones y recomendaciones de tus libros con Gemini	Descriptions and recommendations for your books with Gemini
+Descripción	Description
+Desliza de lado o usa las flechas para ver otros meses.	Swipe sideways or use the arrows to see other months.
+Desliza para elegir el tiempo.	Swipe to choose the time.
+Detener sesión	Stop session
+Diccionario con IA	AI dictionary
+Diccionarios bilingües libres, con descarga en StarDict	Free bilingual dictionaries, downloadable in StarDict
+Diez horas	Ten hours
+Diez minutos de lectura también cuentan.	Ten minutes of reading count too.
+Duraciones rápidas, aviso al terminar y meta diaria de lectura	Quick durations, end-of-session alert and daily reading goal
+Duración	Duration
+DÍA DE RACHA	DAY STREAK
+DÍAS DE RACHA	DAY STREAK
+DÍAS LEÍDOS	DAYS READ
+Día de racha	Streak day
+Días de racha	Streak days
+Dónde conseguir diccionarios	Where to get dictionaries
+EN PAUSA	PAUSED
+EN TU ESTANTERÍA	ON YOUR SHELF
+ESTA SEMANA	THIS WEEK
+Editar perfil	Edit profile
+Ejemplo de archivos que debes seleccionar juntos:	Example of files you should select together:
+El paquete no trae los archivos esperados.	The package does not contain the expected files.
+El proyecto es libre y abierto	The project is free and open
+El tamaño de letra, la fuente y los temas solo funcionan en libros EPUB. Los PDF y CBZ son páginas fijas, como una imagen.	Font size, typeface and themes only work with EPUB books. PDF and CBZ are fixed pages, like an image.
+El tamaño, la fuente y el tema solo cambian en EPUB. Los PDF y CBZ son páginas fijas.	Size, font and theme only change in EPUB. PDF and CBZ are fixed pages.
+Elige cuánto quieres leer o escribe tu propio tiempo.	Choose how long you want to read or type your own time.
+Elige cómo se ve Amatl en tu pantalla de inicio. El cambio puede tardar unos segundos.	Choose how Amatl looks on your home screen. The change may take a few seconds.
+Elige tu proveedor de IA	Choose your AI provider
+En curso	In progress
+En lectura	Reading
+En línea y sin conexión (StarDict)	Online and offline (StarDict)
+En línea	Online
+En tu biblioteca	In your library
+Entre líneas	Line spacing
+Enviar una prueba	Send a test
+Era un día frío y brillante de abril y los relojes daban las trece.	Reading is a quiet way of travelling without leaving the room.
+Error 	Error 
+Escribe 10 notas.	Write 10 notes.
+Escribe el nombre de la carpeta, por ejemplo WhatsApp. Se ignora en cualquier lugar donde aparezca.	Type the folder name, for example WhatsApp. It is ignored wherever it appears.
+Escribe el nombre de una carpeta.	Type a folder name.
+Escribe solo el nombre, sin barras.	Type only the name, without slashes.
+Escribe una nota en un subrayado.	Write a note on a highlight.
+Estadísticas, medallas e historial	Statistics, medals and history
+Estantería llena	Full bookshelf
+Este año	This year
+Este material, creado a partir de fibras de corteza vegetal, fue utilizado durante siglos para escribir, representar historias, conservar conocimientos y transmitir la memoria de distintas culturas.	This material, made from plant bark fibers, was used for centuries to write, depict stories, preserve knowledge and pass on the memory of different cultures.
+Estoy leyendo con Amatl, un lector de libros gratis y de código abierto: 	I'm reading with Amatl, a free and open-source book reader: 
+Evita el aviso si ya tienes lectura registrada.	Skips the notice if you already have reading recorded.
+Falta el archivo .ifo.	The .ifo file is missing.
+Falta la clave de API	API key is missing
+Faltan archivos: se necesitan .ifo, .idx y .dict o .dict.dz.	Missing files: .ifo, .idx and .dict or .dict.dz are required.
+Fondo negro puro en modo oscuro.	Pure black background in dark mode.
+Formatos a buscar	Formats to search
+Fotografía de papel amate artesanal	Photograph of handmade amate paper
+Fotografía del papel amate: Hilos en Nogada, Pahuatlán, Puebla.	Amate paper photograph: Hilos en Nogada, Pahuatlán, Puebla.
+Frase anterior	Previous sentence
+Frase del aviso	Reminder phrase
+Frase siguiente	Next sentence
+Fuente, interlineado y márgenes	Font, line spacing and margins
+Fuente, interlineado y márgenes. (Próximamente)	Font, line spacing and margins. (Coming soon)
+Generada con IA, puede tener errores.	Generated with AI, may contain errors.
+Generado con IA, puede tener errores.	Generated with AI, may contain errors.
+Generando con IA...	Generating with AI...
+Girar pantalla	Rotate screen
+Giro al leer	Rotation while reading
+Google exigirá que toda app instalada en dispositivos Android certificados venga de un desarrollador verificado, también las que se instalan fuera de Google Play, como este APK. Google lo presenta como una medida contra el malware; F-Droid y organizaciones como la EFF advierten que limita la libertad de instalar software libre.	Google will require every app installed on certified Android devices to come from a verified developer, including those installed outside Google Play, like this APK. Google presents it as a measure against malware; F-Droid and organizations such as the EFF warn that it limits the freedom to install free software.
+Gracias por estar aquí	Thanks for being here
+Guía de diccionarios de KOReader	KOReader dictionary guide
+Haz 10 subrayados.	Make 10 highlights.
+Haz 50 subrayados.	Make 50 highlights.
+Historial de lectura	Reading history
+Hoja de papel amate con fibras vegetales visibles	Sheet of amate paper with visible plant fibers
+Hora de leer	Time to read
+Hora del recordatorio	Reminder time
+Icono de la app	App icon
+Importa un diccionario en formato StarDict. Elige juntos sus archivos .ifo, .idx y .dict o .dict.dz.	Import a StarDict dictionary. Choose its .ifo, .idx and .dict or .dict.dz files together.
+Importar archivos	Import files
+Importar diccionario	Import dictionary
+Importar libros	Import books
+Importar manualmente	Import manually
+Importar todo	Import all
+Información del libro	Book information
+Información	Information
+Informar de un problema	Report a problem
+Informe de uso de IA	AI usage report
+Instala la voz en español en Ajustes del teléfono, Salida de texto a voz.	Install the voice in your phone's Settings, Text-to-speech output.
+Integración IA	AI integration
+Inteligencia artificial	Artificial intelligence
+Interfaz y apariencia	Interface and appearance
+Ir a reader-dict.com	Go to reader-dict.com
+LECTURA FÍSICA	PHYSICAL READING
+La clave guardada no es válida.	The saved key is not valid.
+La clave no es válida. Cópiala completa desde Google AI Studio y vuelve a intentarlo.	The key is not valid. Copy it in full from Google AI Studio and try again.
+La hora puede variar unos minutos para cuidar la batería. En algunos teléfonos (Xiaomi, Huawei y otros) hay que permitir el inicio automático y quitar el ahorro de batería para Amatl.	The time may vary by a few minutes to save battery. On some phones (Xiaomi, Huawei and others) you must allow autostart and remove battery saving for Amatl.
+La lectura en voz alta solo funciona con EPUB.	Read aloud only works with EPUB.
+Las consultas salen de tu teléfono directamente a Google. Amatl no tiene servidores propios ni recibe tus libros. Lo que se envía (título, autor y un fragmento) se rige por las condiciones de Google.	Requests go straight from your phone to Google. Amatl has no servers of its own and never receives your books. What is sent (title, author and an excerpt) is governed by Google's terms.
+Las notificaciones están desactivadas para Amatl, así que el aviso no se mostrará.	Notifications are turned off for Amatl, so the reminder will not be shown.
+Lector de Amatl	Amatl reader
+Lector incansable	Tireless reader
+Lectura en voz alta	Read aloud
+Lectura física	Physical reading
+Lecturas del mes	Readings this month
+Lee 1 hora en total	Read 1 hour in total
+Lee 1 hora en total.	Read 1 hour in total.
+Lee 10 horas en total	Read 10 hours in total
+Lee 10 horas en total.	Read 10 hours in total.
+Lee 10 minutos en total.	Read 10 minutes in total.
+Lee 2 horas en un solo día.	Read 2 hours in a single day.
+Lee 3 días seguidos	Read 3 days in a row
+Lee 3 días seguidos.	Read 3 days in a row.
+Lee 30 días seguidos.	Read 30 days in a row.
+Lee 50 horas en total.	Read 50 hours in total.
+Lee 7 días seguidos	Read 7 days in a row
+Lee 7 días seguidos.	Read 7 days in a row.
+Lee con calma. Subraya lo que importa.	Read calmly. Highlight what matters.
+Lee hoy para comenzar tu racha.	Read today to start your streak.
+Leer cada día	Read every day
+Leer con calma es el mejor descanso del día.	Reading calmly is the best rest of the day.
+Leer con calma. Subrayar lo que importa. Amatl busca ser una biblioteca personal, sencilla y accesible, donde tus libros tengan un lugar y puedas regresar a ellos cuando quieras.	Read calmly. Highlight what matters. Amatl aims to be a personal, simple and accessible library, where your books have a place and you can return to them whenever you want.
+Leer con calma.\nSubrayar lo que importa.	Read calmly.\nHighlight what matters.
+Leer de nuevo	Read again
+Leer en voz alta	Read aloud
+Leyendo con Amatl	Reading with Amatl
+Libros en tu biblioteca	Books in your library
+Libros y lectura	Books and reading
+Licencia MIT	MIT license
+Lista de fuentes con diccionarios StarDict	List of sources with StarDict dictionaries
+Literata y DM Sans: tipografías con licencia SIL OFL.	Literata and DM Sans: typefaces under the SIL OFL license.
+Lo terminaste. Léelo de nuevo cuando quieras.	You finished it. Read it again whenever you like.
+Los archivos más pequeños se ignoran al buscar.	Smaller files are ignored when searching.
+Los nombres reales cambian según el diccionario. Si la carpeta trae más archivos, selecciónalos todos: Amatl ignora los que no necesita.	The real names change depending on the dictionary. If the folder has more files, select them all: Amatl ignores the ones it does not need.
+Límite de uso alcanzado	Usage limit reached
+MEJOR DÍA	BEST DAY
+Maratón	Marathon
+Menú	Menu
+Mes anterior	Previous month
+Mes siguiente	Next month
+Meta cumplida	Goal reached
+Meta de hoy	Today's goal
+Meta diaria	Daily goal
+Mi estante	My shelf
+Mide tu tiempo mientras lees.	Track your time while you read.
+Minutos (1 a 600)	Minutes (1 to 600)
+Minutos de meta diaria	Daily goal minutes
+Modelo automático	Automatic model
+Modelo no encontrado	Model not found
+Modo claro u oscuro, color de la app y fondo	Light or dark mode, app color and background
+Modo negro AMOLED	AMOLED black mode
+Modo token seguro	Safe token mode
+Mostrar clave	Show key
+Muestra un aviso cuando acaba la sesión.	Shows an alert when the session ends.
+Márgenes	Margins
+Más en lectura	More in progress
+Más información	More information
+Más	More
+NOMBRE DE USUARIO	USERNAME
+Negro puro. Requiere tema oscuro.	Pure black. Requires dark theme.
+Ninguna carpeta ignorada	No ignored folders
+Ninguna lectura este mes	No readings this month
+Ninguna lectura este mes. Desliza de lado para ver otros meses.	No readings this month. Swipe sideways to see other months.
+No avisar si ya leí hoy	Don't remind me if I already read today
+No buscamos que leas más rápido. Buscamos que disfrutes más lo que lees.	We don't want you to read faster. We want you to enjoy what you read more.
+No hay diccionarios disponibles.	No dictionaries available.
+No hay libros en esta vista.	There are no books in this view.
+No se encontraron libros nuevos.	No new books found.
+No se encontró esta palabra.	This word was not found.
+No se pudo abrir el libro.	The book could not be opened.
+No se pudo abrir este EPUB.	This EPUB could not be opened.
+No se pudo abrir este archivo.	This file could not be opened.
+No se pudo cargar la lista. Revisa tu internet o usa la importación manual.	The list could not be loaded. Check your internet or use manual import.
+No se pudo cifrar la clave en este teléfono, así que no se guardó.	The key could not be encrypted on this phone, so it was not saved.
+No se pudo generar la descripción.	The description could not be generated.
+No se pudo iniciar el motor de voz.	The speech engine could not be started.
+No tienes diccionarios. Importa uno o activa Wikcionario en Preferencias, Diccionario.	You have no dictionaries. Import one or turn on Wiktionary in Settings, Dictionary.
+No volver a mostrar	Don't show again
+Nombre de carpeta	Folder name
+Notificar al terminar	Notify when finished
+Nuestra filosofía	Our philosophy
+Obtener clave	Get key
+Obtener una clave	Get a key
+Ocultar clave	Hide key
+Orden: más recientes	Order: most recent
+Orden: por título	Order: by title
+Otra duración	Another duration
+Otro modelo (nombre exacto)	Other model (exact name)
+Papel amate, tradición artesanal mesoamericana. Fotografía: Hilos en Nogada.	Amate paper, Mesoamerican handcraft tradition. Photograph: Hilos en Nogada.
+Para empezar	To start
+Para encontrar tus libros, Amatl necesita ver los archivos del teléfono. Solo busca EPUB, PDF y CBZ, y nada sale de tu dispositivo.	To find your books, Amatl needs to see the files on your phone. It only looks for EPUB, PDF and CBZ, and nothing leaves your device.
+Pega el enlace directo a un paquete StarDict (.tar.xz o .tar.gz), por ejemplo de un diccionario español-español.	Paste the direct link to a StarDict package (.tar.xz or .tar.gz), for example of a Spanish-Spanish dictionary.
+Perfil completo	Complete profile
+Personaliza cómo describe la IA tus libros.	Customize how the AI describes your books.
+Personaliza el ambiente de tu biblioteca.	Customize the atmosphere of your library.
+Personaliza tu biblioteca.	Customize your library.
+Pon tu nombre en el perfil.	Put your name on your profile.
+Por conseguir	To earn
+Por libro	By book
+Por título	By title
+Porque cada libro guarda algo más que palabras. Guarda ideas, recuerdos y mundos que merecen ser descubiertos.	Because every book holds more than words. It holds ideas, memories and worlds worth discovering.
+Primer libro	First book
+Primer paso	First step
+Primer subrayado	First highlight
+Primera nota	First note
+Primeros minutos	First minutes
+Privacidad y seguridad	Privacy and security
+Probar conexión	Test connection
+Prompt del sistema	System prompt
+Proveedor activo	Active provider
+Proveedor de IA	AI provider
+Proveedor, modelo y clave de API	Provider, model and API key
+Prueba enviada. Si no la ves, revisa el permiso de notificaciones.	Test sent. If you don't see it, check the notifications permission.
+Próximamente	Coming soon
+Quitar foto	Remove photo
+Quitar libro	Remove book
+Quitar marcador	Remove bookmark
+Quitar portada	Remove cover
+Qué archivos busca Amatl y qué carpetas debe ignorar	Which files Amatl looks for and which folders it should ignore
+Racha de 3	3-day streak
+Racha de 30	30-day streak
+Racha de 7	7-day streak
+Reconocimiento de texto en PDF: ML Kit de Google.	Text recognition in PDF: Google ML Kit.
+Recordarme leer	Remind me to read
+Recordatorio de lectura	Reading reminder
+Recordatorio de racha	Streak reminder
+Regálate un rato de silencio y lectura.	Treat yourself to a moment of silence and reading.
+Reportar un problema	Report a problem
+Reproducir o pausar	Play or pause
+Respuesta vacía	Empty response
+Resumen de lectura	Reading summary
+Retoma donde lo dejaste.	Pick up where you left off.
+Revisa la ortografía o prueba con otra forma de la palabra.	Check the spelling or try another form of the word.
+Roboto Slab: tipografía de Google Fonts.	Roboto Slab: typeface from Google Fonts.
+Rutas de búsqueda y archivos ignorados	Search paths and ignored files
+SEGUIR LEYENDO	KEEP READING
+SI TE GUSTÓ ESTA LECTURA	IF YOU LIKED THIS BOOK
+SOBRE ESTA OBRA	ABOUT THIS WORK
+Se envían el título, el autor y un fragmento corto del libro. Cada descripción se genera una vez y queda guardada.	The title, author and a short excerpt of the book are sent. Each description is generated once and saved.
+Se quitará este subrayado del libro.	This highlight will be removed from the book.
+Selección de modelo	Model selection
+Sencillo y breve	Simple and brief
+Sesiones de lectura y rachas	Reading sessions and streaks
+Sesiones de lectura y rachas. (Próximamente)	Reading sessions and streaks. (Coming soon)
+Sesión de lectura	Reading session
+Sesión en curso	Session in progress
+Sesión en curso. Toca para verla o detenerla.	Session in progress. Tap to view or stop it.
+Sesión terminada	Session finished
+Si la dejas vacía, Amatl elige una frase distinta cada día.	If you leave it empty, Amatl picks a different phrase each day.
+Si no hay resultado sin conexión, busca en es.wiktionary.org.	If there is no offline result, it searches es.wiktionary.org.
+Si ya tienes un diccionario StarDict, elige juntos sus archivos .ifo, .idx y .dict o .dict.dz.	If you already have a StarDict dictionary, choose its .ifo, .idx and .dict or .dict.dz files together.
+Sin actividad todavía.	No activity yet.
+Sin clave: la IA no está conectada.	No key: AI is not connected.
+Sin conexión o el servidor no respondió	No connection or the server did not respond
+Sin conexión	Offline
+Sin resultados	No results
+Sin resultados.	No results.
+Sitio web	Website
+Solicitud rechazada (revisa el modelo)	Request rejected (check the model)
+Solo guarda fecha, modelo, tokens y resultado. Nunca tu clave ni el texto del libro.	It only stores date, model, tokens and result. Never your key or the book's text.
+Subraya un texto mientras lees.	Highlight a text while you read.
+Subraya un texto	Highlight a text
+Sumar 10 minutos	Add 10 minutes
+Sumar 15 minutos	Add 15 minutes
+Sumar 5 minutos	Add 5 minutes
+TEMA Y FONDO	THEME AND BACKGROUND
+TIEMPO LEÍDO	TIME READ
+TIEMPO RESTANTE	TIME LEFT
+Tamaño de letra	Font size
+Tamaño de letra, fuente, tema de lectura y giro de pantalla	Font size, typeface, reading theme and screen rotation
+Tamaño mínimo	Minimum size
+Tamaño	Size
+Tema de lectura	Reading theme
+Tema, color de acento y AMOLED	Theme, accent color and AMOLED
+Tema, modo AMOLED e icono de la app.	Theme, AMOLED mode and app icon.
+Temporizador de lectura	Reading timer
+Ten 15 libros en tu estante.	Have 15 books on your shelf.
+Ten 5 libros en tu estante.	Have 5 books on your shelf.
+Ten 5 libros	Have 5 books
+Ten un EPUB, un PDF y un CBZ.	Have an EPUB, a PDF and a CBZ.
+Tiempo restante	Time left
+Tiempo total	Total time
+Tiempos rápidos	Quick times
+Toca el nombre para conocer su historia	Tap the name to learn its story
+Toca el tiempo para cambiarlo.	Tap the time to change it.
+Toca «Amatl.» para conocer su historia	Tap “Amatl.” to learn its story
+Todos los libros	All books
+Tu biblioteca	Your library
+Tu clave se guarda cifrada en este teléfono con Android Keystore y no se vuelve a mostrar completa después de guardarla.	Your key is stored encrypted on this phone with Android Keystore and is never shown in full again after saving.
+Tu espacio para leer a tu ritmo.	Your space to read at your own pace.
+Tu frase (opcional)	Your phrase (optional)
+Tu libro te espera justo donde lo dejaste.	Your book is waiting right where you left it.
+Tu nota	Your note
+Tu racha de lectura	Your reading streak
+Tus libros, tus historias.	Your books, your stories.
+Tus minutos	Your minutes
+UNA BIBLIOTECA PERSONAL	A PERSONAL LIBRARY
+Un aviso diario a la hora que elijas.	A daily reminder at the time you choose.
+Un aviso diario para leer, con una frase	A daily reminder to read, with a phrase
+Un capítulo hoy, una historia más en tu vida.	One chapter today, one more story in your life.
+Una historia escrita en papel.	A story written on paper.
+Una hora	One hour
+Una página hoy es una página menos mañana.	One page today is one page less tomorrow.
+Usar este modelo	Use this model
+Usar fondo negro puro para temas oscuros	Use pure black background for dark themes
+VERSIÓN 0.1.0 · CÓDIGO ABIERTO	VERSION 0.1.0 · OPEN SOURCE
+Ve al sitio con el botón de abajo.	Go to the site with the button below.
+Ver el código y dar una estrella	View the code and give a star
+Ver menos	See less
+Ver mi GitHub	View my GitHub
+Ver mi perfil de GitHub	View my GitHub profile
+Ver todo	See all
+Ver todos	See all
+Versión 0.1.0	Version 0.1.0
+Vista previa	Preview
+Zona subrayada	Highlighted area
+aún sin detectar	not detected yet
+se detecta al generar una descripción	detected when generating a description
+Último libro	Last book
+Últimos 7 días	Last 7 days
+Úsalo cuando leas un libro impreso. Leer en papel también importa: es parte de tu hábito de lectura.	Use it when you read a printed book. Reading on paper matters too: it is part of your reading habit.
+¡Meta cumplida!	Goal reached!
+¡Sesión completada!	Session completed!
+¿Por qué existe Amatl?	Why does Amatl exist?
+¿Qué es Amatl?	What is Amatl?
+¿Qué hace este modo?	What does this mode do?
+Todos	All
+Todas	All
+Notas	Notes
+Perfil	Profile
+Inicio	Home
+Biblioteca	Library
+Ajustes	Settings
+Libros	Books
+Libro	Book
+Guardar	Save
+Cancelar	Cancel
+Aceptar	OK
+Quitar	Remove
+Borrar	Delete
+Listo	Done
+Cerrar	Close
+Claro	Light
+Oscuro	Dark
+Sistema	System
+Modo	Mode
+Fondo	Background
+Apariencia	Appearance
+Volver	Back
+Buscar	Search
+Agregar	Add
+Editar	Edit
+Hoy	Today
+Ayer	Yesterday
+Pausar	Pause
+Reanudar	Resume
+Terminar	End
+Iniciar	Start
+Diccionario	Dictionary
+Temporizador	Timer
+Entendido	Got it
+Regenerar	Regenerate
+Leer	Read
+Definir	Define
+Copiar	Copy
+Tema	Theme
+Fuente	Font
+Giro	Rotation
+Vertical	Portrait
+Horizontal	Landscape
+Alineación	Alignment
+Justificado	Justified
+Izquierda	Left
+Restablecer	Reset
+Crema	Cream
+Letra	Font size
+Laterales	Sides
+Interlineado	Line spacing
+Terminados	Finished
+Pendientes	Pending
+Nombre	Name
+Usuario	Username
+Insignia	Badge
+Meta	Goal
+Lectura	Reading
+Medallas	Medals
+Historial	History
+Racha	Streak
+Estadísticas	Statistics
+Acuarela	Watercolor
+Tinta	Ink
+Noche	Night
+Idioma	Language
+Hora	Time
+Recordatorio	Reminder
+Enviar	Send
+Compartir	Share
+Apoyo	Support
+Formato	Format
+Progreso	Progress
+Subrayados	Highlights
+Tiempo	Time
+Días	Days
+Promedio	Average
+Proveedor	Provider
+Credenciales	Credentials
+Modelo	Model
+Consumo	Usage
+Instalados	Installed
+Wikcionario	Wiktionary
+Sugerencias	Suggestions
+Personalización	Personalization
+Herramientas	Tools
+Pronto	Soon
+Autor	Author
+Ene	Jan
+Abr	Apr
+Ago	Aug
+Dic	Dec
+Cargar más	Load more
+Privacidad	Privacy
+Sesión	Session
+Minutos	Minutes
+Segundos	Seconds
+Resumen	Summary
+Actividad	Activity
+Más tarde	Later
+Continuar	Continue
+Siguiente	Next
+Anterior	Previous
+Omitir	Skip
+Empezar	Get started
+Permisos	Permissions
+1. Abre Google AI Studio con el botón «Obtener una clave».	1. Open Google AI Studio with the “Get a key” button.
+2. Inicia sesión y crea una clave de API.	2. Sign in and create an API key.
+3. Cópiala y pégala aquí abajo.	3. Copy it and paste it below.
+Pega tu clave	Paste your key
+Nueva clave (reemplaza la guardada)	New key (replaces the saved one)

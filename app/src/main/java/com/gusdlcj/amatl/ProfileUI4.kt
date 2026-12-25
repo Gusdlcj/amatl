@@ -168,7 +168,7 @@ fun ProfileScreen4(books: List<Book>, onSettings: () -> Unit, onEdit: () -> Unit
         Spacer(Modifier.height(32.dp))
     }
     if (histAll) {
-        val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
+        val f = remember { DateTimeFormatter.ofPattern(Lang.dayFmt, Locale.getDefault()) }
         AlertDialog(
             onDismissRequest = { histAll = false },
             title = { Text("Historial de lectura") },

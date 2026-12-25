@@ -295,7 +295,7 @@ fun ProfileScreen3(bookCount: Int, onSettings: () -> Unit) {
         )
     }
     if (histAll) {
-        val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
+        val f = remember { DateTimeFormatter.ofPattern(Lang.dayFmt, Locale.getDefault()) }
         AlertDialog(
             onDismissRequest = { histAll = false },
             title = { Text("Historial de lectura") },

@@ -115,7 +115,7 @@ fun ProfileScreen6(books: List<Book>, onBack: () -> Unit, onEdit: () -> Unit, on
     val hist = remember { historyDays(ctx, 90) }
     val cur = LocalDate.now().monthValue - 1
     val best = months.indices.maxByOrNull { months[it] } ?: 0
-    val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
+    val f = remember { DateTimeFormatter.ofPattern(Lang.dayFmt, Locale.getDefault()) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         IconButton(onClick = onBack, Modifier.align(Alignment.End).padding(end = 8.dp, top = 8.dp)) {

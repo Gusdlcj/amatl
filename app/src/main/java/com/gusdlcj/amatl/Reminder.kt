@@ -62,16 +62,17 @@ object Reminder {
 
     @SuppressLint("MissingPermission")
     fun notifyNow(c: Context) {
+        Lang.load(c)
         if (Build.VERSION.SDK_INT >= 33 &&
             c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val nm = NotificationManagerCompat.from(c)
         if (!nm.areNotificationsEnabled()) return
         nm.createNotificationChannel(
-            NotificationChannelCompat.Builder(CH, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName("Recordatorio de lectura").build()
+            NotificationChannelCompat.Builder(CH, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(tr("Recordatorio de lectura")).build()
         )
         val streak = Stats.streak(c)
-        val title = if (streak > 0) "Mantén tu racha de " + streak + (if (streak == 1) " día" else " días") else "Hora de leer"
-        val text = todayPhrase(c)
+        val title = tr(if (streak > 0) "Mantén tu racha de " + streak + (if (streak == 1) " día" else " días") else "Hora de leer")
+        val text = tr(todayPhrase(c))
         val open = c.packageManager.getLaunchIntentForPackage(c.packageName)
             ?.apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP }
         val tap = open?.let { PendingIntent.getActivity(c, 4712, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }

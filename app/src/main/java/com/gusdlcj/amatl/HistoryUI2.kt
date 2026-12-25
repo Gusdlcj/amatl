@@ -49,7 +49,7 @@ fun HistoryScreen2(onBack: () -> Unit) {
     }
     val mname = month.month.getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())
         .replaceFirstChar { it.uppercase() } + " " + month.year
-    val f = remember { DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale.getDefault()) }
+    val f = remember { DateTimeFormatter.ofPattern(Lang.dayFmt, Locale.getDefault()) }
     val canNext = month.isBefore(nowM)
 
     Column(
@@ -81,7 +81,7 @@ fun HistoryScreen2(onBack: () -> Unit) {
         }
         HorizontalDivider(color = fg.copy(alpha = 0.14f))
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
-            "LMXJVSD".forEach {
+            Lang.weekInit.forEach {
                 Text(it.toString(), Modifier.weight(1f), textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.55f))
             }

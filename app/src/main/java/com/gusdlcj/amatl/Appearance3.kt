@@ -61,6 +61,7 @@ fun AppearanceScreen3(
                 Modifier.weight(1f)) { onMode("system") }
         }
         HorizontalDivider(Modifier.padding(horizontal = 24.dp, vertical = 20.dp), color = fg.copy(alpha = 0.12f))
+        LanguagePicker()
         IconPicker()
         EdSection("Fondo")
         Row(

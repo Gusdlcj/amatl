@@ -41,12 +41,17 @@ const val REPO = "https://github.com/Gusdlcj/amatl"
 const val AUTHOR = "https://github.com/Gusdlcj"
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(Lang.wrap(newBase))
+    }
+
     override fun onPause() { super.onPause(); TIMER.pause() }
     override fun onResume() { super.onResume(); TIMER.resume(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SecureKey.purgeOthers(applicationContext, PROVS.map { it.id }.toSet())
+        Lang.load(applicationContext)
         AppIcon.sync(applicationContext)
         Reminder.schedule(applicationContext)
         AI.key(applicationContext)
