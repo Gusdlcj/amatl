@@ -15,18 +15,6 @@
         <service android:name=".TtsService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
     <!-- Iconos alternativos de Amatl: solo uno esta activo a la vez -->
     <activity-alias
-        android:name=".IconMain"
-        android:targetActivity=".MainActivity"
-        android:exported="true"
-        android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
-    </activity-alias>
-    <activity-alias
         android:name=".IconMono"
         android:targetActivity=".MainActivity"
         android:exported="true"
@@ -39,34 +27,10 @@
         </intent-filter>
     </activity-alias>
     <activity-alias
-        android:name=".IconPaper"
-        android:targetActivity=".MainActivity"
-        android:exported="true"
-        android:enabled="false"
-        android:icon="@mipmap/ic_alt_paper"
-        android:roundIcon="@mipmap/ic_alt_paper">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
-    </activity-alias>
-    <activity-alias
-        android:name=".IconGreen"
-        android:targetActivity=".MainActivity"
-        android:exported="true"
-        android:enabled="false"
-        android:icon="@mipmap/ic_alt_green"
-        android:roundIcon="@mipmap/ic_alt_green">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
-    </activity-alias>
-    <activity-alias
         android:name=".IconWater"
         android:targetActivity=".MainActivity"
         android:exported="true"
-        android:enabled="false"
+        android:enabled="true"
         android:icon="@mipmap/ic_alt_water"
         android:roundIcon="@mipmap/ic_alt_water">
         <intent-filter>

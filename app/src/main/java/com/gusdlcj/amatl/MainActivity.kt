@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SecureKey.purgeOthers(applicationContext, PROVS.map { it.id }.toSet())
+        AppIcon.sync(applicationContext)
         AI.key(applicationContext)
         setContent { AmatlApp() }
     }
@@ -111,7 +112,7 @@ fun AmatlApp() {
     val fg = if (dark) Color(0xFFEEE4D2) else Color(0xFF292722)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.copy(
-        primary = accent, onPrimary = (if (accent.luminance() > 0.2f) Color(0xFF292722) else Color.White), background = bg, surface = bg,
+        primary = accent, onPrimary = (if (accent.luminance() > 0.25f) Color(0xFF292722) else Color.White), background = bg, surface = bg,
         onBackground = fg, onSurface = fg
     )
 

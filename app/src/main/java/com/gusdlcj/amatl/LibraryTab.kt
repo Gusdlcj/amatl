@@ -1,13 +1,20 @@
 package com.gusdlcj.amatl
 
 import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -15,11 +22,44 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun ShelfBook(b: Book, mod: Modifier, onOpen: () -> Unit, onLong: () -> Unit) {
+    val ctx = LocalContext.current
+    val fg = MaterialTheme.colorScheme.onSurface
+    val accent = MaterialTheme.colorScheme.primary
+    val bmp = remember(b.id) {
+        if (b.hasCover) BitmapFactory.decodeFile(Library.coverFile(ctx, b).path)?.asImageBitmap() else null
+    }
+    val src = remember { MutableInteractionSource() }
+    val pressed by src.collectIsPressedAsState()
+    val sc by animateFloatAsState(if (pressed) 0.97f else 1f, tween(120), label = "sb")
+    Box(
+        mod.aspectRatio(2f / 3f).graphicsLayer { scaleX = sc; scaleY = sc }
+            .clip(RoundedCornerShape(2.dp)).background(accent.copy(alpha = 0.14f))
+            .combinedClickable(interactionSource = src, indication = null, onClick = onOpen, onLongClick = onLong)
+            .semantics { contentDescription = b.title },
+        contentAlignment = Alignment.Center
+    ) {
+        if (bmp != null) Image(bmp, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        else Text(b.title, Modifier.padding(8.dp), fontFamily = Literata, fontSize = 12.sp, lineHeight = 15.sp,
+            textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis, color = fg)
+    }
+}
 
 @Composable
 fun LibraryTab(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, onDelete: (Book) -> Unit) {
@@ -41,19 +81,14 @@ fun LibraryTab(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, on
         }
     }
     val sorted = if (byTitle) list.sortedBy { it.title.lowercase() } else list.reversed()
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 48.dp),
-        horizontalArrangement = Arrangement.spacedBy(36.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp),
-        modifier = Modifier.fillMaxSize()
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
+    val board = fg.copy(alpha = 0.7f)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 48.dp)) {
+        item {
             Column {
                 Row(Modifier.padding(top = 28.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Biblioteca", fontFamily = Literata, fontSize = 34.sp, color = fg)
-                        Text(books.size.toString() + (if (books.size == 1) " libro" else " libros"),
+                        Text(books.size.toString() + (if (books.size == 1) " libro" else " libros") + " en tu estantería",
                             Modifier.padding(top = 4.dp), color = fg.copy(alpha = 0.65f))
                     }
                     IconButton(onClick = onScan) { Icon(Icons.Outlined.Add, "Importar libros", tint = fg) }
@@ -81,7 +116,18 @@ fun LibraryTab(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, on
                 }
             }
         }
-        itemsIndexed(sorted, key = { _, b -> b.id }) { i, b -> BookItem(b, i, { onOpen(b) }) { toDelete = b } }
+        items(sorted.chunked(3), key = { it.first().id }) { row ->
+            Column(Modifier.fillMaxWidth().padding(top = 26.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Bottom
+                ) {
+                    row.forEach { b -> ShelfBook(b, Modifier.weight(1f), { onOpen(b) }) { toDelete = b } }
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+                Box(Modifier.fillMaxWidth().height(7.dp).background(board))
+            }
+        }
     }
     toDelete?.let { b ->
         AlertDialog(

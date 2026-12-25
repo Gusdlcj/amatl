@@ -50,7 +50,7 @@ private fun TAction(label: String, icon: ImageVector, fg: Color, onClick: () -> 
 }
 
 @Composable
-private fun TEditDialog(init: Int, presets: List<Int>, onOk: (Int) -> Unit, onCancel: () -> Unit) {
+private fun TEditDialogOld(init: Int, presets: List<Int>, onOk: (Int) -> Unit, onCancel: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val shape = RoundedCornerShape(6.dp)
     var txt by remember { mutableStateOf(init.toString()) }

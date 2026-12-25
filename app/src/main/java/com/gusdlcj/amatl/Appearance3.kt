@@ -61,16 +61,6 @@ fun AppearanceScreen3(
                 Modifier.weight(1f)) { onMode("system") }
         }
         HorizontalDivider(Modifier.padding(horizontal = 24.dp, vertical = 20.dp), color = fg.copy(alpha = 0.12f))
-        EdSection("Identidad cromática")
-        ACCENTS.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { a ->
-                    OptCard(a.key == accentKey, a.name, a.swatch, null, Color.Transparent,
-                        Modifier.weight(1f)) { onAccent(a.key) }
-                }
-            }
-        }
         IconPicker()
         EdSection("Fondo")
         Row(

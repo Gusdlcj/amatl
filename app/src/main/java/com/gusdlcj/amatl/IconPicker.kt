@@ -18,10 +18,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 object AppIcon {
-    val KEYS = listOf("Main", "Mono", "Paper", "Green", "Water", "Night")
+    val KEYS = listOf("Water", "Mono", "Night")
 
-    fun current(c: Context): String =
-        c.getSharedPreferences("amatl", Context.MODE_PRIVATE).getString("app_icon", "Main") ?: "Main"
+    fun current(c: Context): String {
+        val k = c.getSharedPreferences("amatl", Context.MODE_PRIVATE).getString("app_icon", "Water") ?: "Water"
+        return if (k in KEYS) k else "Water"
+    }
 
     fun set(c: Context, key: String) {
         val pm = c.packageManager
@@ -32,14 +34,13 @@ object AppIcon {
         }
         c.getSharedPreferences("amatl", Context.MODE_PRIVATE).edit().putString("app_icon", key).apply()
     }
+
+    fun sync(c: Context) { set(c, current(c)) }
 }
 
 private val ICONS = listOf(
-    Triple("Main", "Clásico", R.drawable.ic_prev_main),
-    Triple("Mono", "Tinta", R.drawable.ic_prev_mono),
-    Triple("Paper", "Papel", R.drawable.ic_prev_paper),
-    Triple("Green", "Esmeralda", R.drawable.ic_prev_green),
     Triple("Water", "Acuarela", R.drawable.ic_prev_water),
+    Triple("Mono", "Tinta", R.drawable.ic_prev_mono),
     Triple("Night", "Noche", R.drawable.ic_prev_night)
 )
 
@@ -54,24 +55,22 @@ fun IconPicker() {
     EdSection("Icono de la app")
     Text("Elige cómo se ve Amatl en tu pantalla de inicio. El cambio puede tardar unos segundos.",
         Modifier.padding(horizontal = 20.dp, vertical = 4.dp), color = fg.copy(alpha = 0.75f))
-    ICONS.chunked(3).forEach { row ->
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            row.forEach { (k, name, res) ->
-                val on = cur == k
-                Column(
-                    Modifier.weight(1f).clip(shape)
-                        .border(if (on) 2.dp else 1.dp, if (on) accent else fg.copy(alpha = 0.14f), shape)
-                        .clickable { AppIcon.set(ctx, k); cur = k; msg = "Icono cambiado a «" + name + "»." }
-                        .padding(10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Image(painterResource(res), name, Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)))
-                    Spacer(Modifier.height(8.dp))
-                    Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        ICONS.forEach { (k, name, res) ->
+            val on = cur == k
+            Column(
+                Modifier.weight(1f).clip(shape)
+                    .border(if (on) 2.dp else 1.dp, if (on) accent else fg.copy(alpha = 0.14f), shape)
+                    .clickable { AppIcon.set(ctx, k); cur = k; msg = "Icono cambiado a «" + name + "»." }
+                    .padding(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Image(painterResource(res), name, Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)))
+                Spacer(Modifier.height(8.dp))
+                Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 1)
             }
         }
     }
