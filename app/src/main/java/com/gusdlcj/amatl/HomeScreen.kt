@@ -27,6 +27,7 @@ fun HomeScreen(
     val sp = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
     val fg = MaterialTheme.colorScheme.onSurface
     var hint by remember { mutableStateOf(identityHintWanted(sp)) }
+    var timerOpen by remember { mutableStateOf(false) }
     fun prog(b: Book): Float = sp.getFloat("prog_" + b.id, 0f)
     fun last(b: Book): Long = sp.getLong("last_" + b.id, 0L)
     val today = remember { LocalDate.now() }
@@ -66,7 +67,7 @@ fun HomeScreen(
         Spacer(Modifier.height(24.dp))
         HStreakCard(streak, days)
         Spacer(Modifier.height(16.dp))
-        HTimerCard { TIMER.dialog = true }
+        HTimerCard { timerOpen = true }
         if (current != null) {
             val p = prog(current)
             HLabel(if (p > 0.95f) "Último libro" else if (p > 0.001f) "Continúa leyendo" else "Para empezar")
@@ -82,6 +83,6 @@ fun HomeScreen(
         HSummary(weekSecs.sum(), weekSecs.count { it > 0L }, books.count { prog(it) > 0.95f }, notesN, weekSecs.last(), goal)
         Spacer(Modifier.height(48.dp))
     }
-    TimerFull(TIMER)
+    if (timerOpen) TimerHome { timerOpen = false }
     TimerDialogs(TIMER)
 }

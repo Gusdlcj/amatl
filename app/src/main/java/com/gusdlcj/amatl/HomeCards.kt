@@ -41,7 +41,7 @@ fun HTimerCard(onClick: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(10.dp)
-    val running = tm.left > 0
+    val running = tm.left > 0 || TimerPause.left > 0
     val first = remember { timerPresets(ctx)[0] }
     LaunchedEffect(Unit) {
         while (true) {
@@ -58,7 +58,7 @@ fun HTimerCard(onClick: () -> Unit) {
         Text(if (running) "Sesión en curso. Toca para verla o detenerla." else "Dedica un momento a tu lectura.",
             Modifier.padding(top = 8.dp), color = fg.copy(alpha = 0.7f))
         Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (running) mmss(tm.left) else "%02d:00".format(first), Modifier.weight(1f),
+            Text(if (running) mmss(if (tm.left > 0) tm.left else TimerPause.left) else "%02d:00".format(first), Modifier.weight(1f),
                 fontFamily = Literata, fontSize = 40.sp, color = fg)
             Text(if (running) "En curso" else "Iniciar",
                 Modifier.clip(RoundedCornerShape(6.dp)).border(1.dp, accent, RoundedCornerShape(6.dp))
