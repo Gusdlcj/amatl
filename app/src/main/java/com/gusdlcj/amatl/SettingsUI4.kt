@@ -32,6 +32,7 @@ fun SettingsScreen4(onBack: () -> Unit, go: (String) -> Unit) {
             SItem4(Icons.Outlined.AutoStories, "Libros y lectura", "Tamaño de letra, fuente, tema de lectura y giro de pantalla", "reading"))),
         SSec4("HERRAMIENTAS", listOf(
             SItem4(Icons.Outlined.Timer, "Temporizador", "Duraciones rápidas, aviso al terminar y meta diaria de lectura", "timer"),
+            SItem4(Icons.Outlined.Notifications, "Recordatorio de racha", "Un aviso diario para leer, con una frase", "reminder"),
             SItem4(Icons.Outlined.Translate, "Diccionario", "Define palabras al mantener pulsado un texto, con o sin internet", "dict"),
             SItem4(Icons.Outlined.AutoAwesome, "Inteligencia artificial", "Descripciones y recomendaciones de tus libros con Gemini", "ai"),
             SItem4(Icons.Outlined.LocalLibrary, "Carpetas y filtros", "Qué archivos busca Amatl y qué carpetas debe ignorar", "folders"))),

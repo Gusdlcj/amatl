@@ -48,6 +48,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         SecureKey.purgeOthers(applicationContext, PROVS.map { it.id }.toSet())
         AppIcon.sync(applicationContext)
+        Reminder.schedule(applicationContext)
         AI.key(applicationContext)
         setContent { AmatlApp() }
     }
@@ -205,6 +206,7 @@ fun AmatlApp() {
                         "timer" -> TimerSettings { screen = "settings" }
                         "folders" -> FolderSettings2 { screen = "settings" }
                         "book" -> { val b = sheetBook; if (b != null) BookDetail(b, { screen = "main" }) { reading = b; screen = "reader" } }
+                        "reminder" -> ReminderScreen { screen = "settings" }
                         "ai" -> AiScreen3 { screen = "settings" }
                         "whatis" -> WhatIsAmatl { screen = whatFrom }
                         "about" -> AboutScreen2({ screen = "settings" }) { whatFrom = "about"; screen = "whatis" }

@@ -24,7 +24,8 @@ fun AboutScreen2(onBack: () -> Unit, onIdentity: () -> Unit) {
         Triple(Icons.Outlined.History, "Cambios", REPO + "/releases"),
         Triple(Icons.Outlined.Code, "Código en GitHub", REPO),
         Triple(Icons.Outlined.BugReport, "Reportar un problema", REPO + "/issues"),
-        Triple(Icons.Outlined.Description, "Licencia MIT", REPO + "/blob/main/LICENSE")
+        Triple(Icons.Outlined.Description, "Licencia MIT", REPO + "/blob/main/LICENSE"),
+        Triple(Icons.Outlined.Public, "Keep Android Open", "https://keepandroidopen.org/es/")
     )
     val credits = listOf(
         "Literata y DM Sans: tipografías con licencia SIL OFL.",

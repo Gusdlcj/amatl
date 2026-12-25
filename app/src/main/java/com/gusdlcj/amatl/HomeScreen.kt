@@ -58,6 +58,7 @@ fun HomeScreen(
             IconButton(onClick = onScan) { Icon(Icons.Outlined.Add, "Importar libros", tint = fg) }
         }
         IdentityHint(hint, { tap() }, { identityHintClose(); hint = false })
+        AndroidOpenNotice()
         HorizontalDivider(Modifier.padding(top = 16.dp), color = fg.copy(alpha = 0.14f))
         Text(greet, Modifier.padding(top = 28.dp), fontFamily = Literata, fontSize = 30.sp, lineHeight = 36.sp, color = fg)
         Text("Tu espacio para leer a tu ritmo.", Modifier.padding(top = 6.dp), color = fg.copy(alpha = 0.65f))
