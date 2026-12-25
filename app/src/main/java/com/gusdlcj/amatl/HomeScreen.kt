@@ -47,29 +47,33 @@ fun HomeScreen(
     val tap = { sp.edit().putBoolean("hint_id", true).apply(); hint = false; onIdentity() }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        Row(Modifier.padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) {
+        Row(Modifier.padding(top = 20.dp), verticalAlignment = Alignment.Top) {
+            Column(Modifier.weight(1f)) {
                 Text("Amatl.", Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { tap() },
-                    fontFamily = Literata, fontSize = 26.sp, color = fg)
+                    fontFamily = Literata, fontSize = 36.sp, color = fg)
+                Text("UNA BIBLIOTECA PERSONAL", style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp,
+                    color = fg.copy(alpha = 0.6f))
             }
             IconButton(onClick = onScan) { Icon(Icons.Outlined.Add, "Importar libros", tint = fg) }
         }
         IdentityHint(hint, { tap() }, { identityHintClose(); hint = false })
-        HorizontalDivider(Modifier.padding(top = 14.dp), color = fg.copy(alpha = 0.14f))
-        Text(greet, Modifier.padding(top = 28.dp), fontFamily = Literata, fontSize = 32.sp, lineHeight = 38.sp, color = fg)
+        HorizontalDivider(Modifier.padding(top = 16.dp), color = fg.copy(alpha = 0.14f))
+        Text(greet, Modifier.padding(top = 28.dp), fontFamily = Literata, fontSize = 30.sp, lineHeight = 36.sp, color = fg)
         Text("Tu espacio para leer a tu ritmo.", Modifier.padding(top = 6.dp), color = fg.copy(alpha = 0.65f))
         if (books.isEmpty()) {
-            Text("Aún no tienes libros. Toca + para importarlos desde tu teléfono.", Modifier.padding(top = 28.dp), color = fg.copy(alpha = 0.65f))
+            Text("Aún no tienes libros. Toca + para importarlos desde tu teléfono.", Modifier.padding(top = 20.dp), color = fg.copy(alpha = 0.65f))
         }
-        HLabel("Racha de lectura")
-        HStreak(streak, days)
+        Spacer(Modifier.height(24.dp))
+        HStreakCard(streak, days)
+        Spacer(Modifier.height(16.dp))
+        HTimerCard { TIMER.dialog = true }
         if (current != null) {
             val p = prog(current)
-            HLabel(if (p > 0.95f) "Último libro" else if (p > 0.001f) "Estás leyendo" else "Para empezar")
-            HReading(current, p) { onOpen(current) }
+            HLabel(if (p > 0.95f) "Último libro" else if (p > 0.001f) "Continúa leyendo" else "Para empezar")
+            HContinueRow(current, p) { onOpen(current) }
         }
         if (others.isNotEmpty()) {
-            HLabel("Continuar leyendo")
+            HLabel("Más en lectura")
             HContinue(others.map { it to prog(it) }, onOpen)
         }
         HLabel("Actividad reciente")
@@ -78,4 +82,6 @@ fun HomeScreen(
         HSummary(weekSecs.sum(), weekSecs.count { it > 0L }, books.count { prog(it) > 0.95f }, notesN, weekSecs.last(), goal)
         Spacer(Modifier.height(48.dp))
     }
+    TimerFull(TIMER)
+    TimerDialogs(TIMER)
 }
