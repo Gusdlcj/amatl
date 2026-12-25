@@ -46,7 +46,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        StoreWarm.warm(applicationContext)
         SecureKey.purgeOthers(applicationContext, PROVS.map { it.id }.toSet())
         AI.key(applicationContext)
         setContent { AmatlApp() }
@@ -131,9 +130,7 @@ fun AmatlApp() {
     val tabs = listOf(
         Tab("Inicio", Icons.Outlined.Home),
         Tab("Biblioteca", Icons.Outlined.MenuBook),
-        Tab("Libros", Icons.Outlined.CloudDownload),
         Tab("Notas", Icons.Outlined.Bookmark),
-        Tab("Temporizador", Icons.Outlined.Timer),
         Tab("Perfil", Icons.Outlined.Person)
     )
 
@@ -153,7 +150,7 @@ fun AmatlApp() {
             containerColor = bg,
             bottomBar = {
                 if (screen == "main" || screen == "profile") {
-                    AmatlNav2(tabs.map { it.icon }, tabs.map { it.label }, if (screen == "profile") 5 else tab, { i -> if (i == 5) screen = "profile" else { tab = i; screen = "main" } }, accent, fg, bg)
+                    AmatlNav(tabs.map { it.icon }, tabs.map { it.label }, if (screen == "profile") 3 else tab, { i -> if (i == 3) screen = "profile" else { tab = i; screen = "main" } }, accent, fg, bg)
                 }
             }
         ) { padding ->
@@ -175,10 +172,8 @@ fun AmatlApp() {
                             books = books.filter { it.id != b.id }
                             Library.save(ctx, books)
                         }
-                        "main:3" -> NotesScreen3(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
+                        "main:2" -> NotesScreen3(books) { b, n -> openNote(ctx, b, n); reading = b; screen = "reader" }
                         "main:1" -> LibraryTab(books, { screen = "scan" }, { b -> sheetBook = b; screen = "book" }) { b -> Library.delete(ctx, b); books = books.filter { it.id != b.id }; Library.save(ctx, books) }
-                        "main:4" -> TimerTab()
-                        "main:2" -> StoreScreen2(books, { b -> books = books + b; Library.save(ctx, books) }) { b -> reading = b; screen = "reader" }
                         "profile" -> ProfileScreen6(books, { screen = "settings" }, { screen = "editprofile" }, { screen = "medals" }, { screen = "history" })
                         "reader" -> {
                             val b = reading
