@@ -20,15 +20,19 @@ class GLine(val x1: Float, val y1: Float, val x2: Float, val y2: Float, val w: F
 class GPoly(val pts: FloatArray, val closed: Boolean, val fill: Boolean, val w: Float) : GOp()
 class Glyph(val name: String, val ops: List<GOp>)
 
-fun DrawScope.drawGlyph(g: Glyph, topLeft: Offset, size: Float, color: Color) {
+private fun DrawScope.drawOps(g: Glyph, topLeft: Offset, size: Float, color: Color, extra: Float) {
     val k = size / 100f
+    val e = extra * k
     for (op in g.ops) {
         when (op) {
-            is GDisc -> drawCircle(color, op.r * k, Offset(topLeft.x + op.x * k, topLeft.y + op.y * k))
-            is GRing -> drawCircle(color, op.r * k, Offset(topLeft.x + op.x * k, topLeft.y + op.y * k), style = Stroke(width = op.w * k))
+            is GDisc -> drawCircle(color, op.r * k + e / 2f, Offset(topLeft.x + op.x * k, topLeft.y + op.y * k))
+            is GRing -> drawCircle(
+                color, op.r * k, Offset(topLeft.x + op.x * k, topLeft.y + op.y * k),
+                style = Stroke(width = op.w * k + e)
+            )
             is GLine -> drawLine(
                 color, Offset(topLeft.x + op.x1 * k, topLeft.y + op.y1 * k),
-                Offset(topLeft.x + op.x2 * k, topLeft.y + op.y2 * k), strokeWidth = op.w * k, cap = StrokeCap.Round
+                Offset(topLeft.x + op.x2 * k, topLeft.y + op.y2 * k), strokeWidth = op.w * k + e, cap = StrokeCap.Round
             )
             is GPoly -> {
                 val p = Path()
@@ -40,16 +44,25 @@ fun DrawScope.drawGlyph(g: Glyph, topLeft: Offset, size: Float, color: Color) {
                     i += 2
                 }
                 if (op.closed) p.close()
-                if (op.fill) drawPath(p, color)
-                else drawPath(p, color, style = Stroke(width = op.w * k, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                if (op.fill) {
+                    drawPath(p, color)
+                    if (e > 0f) drawPath(p, color, style = Stroke(width = e, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                } else {
+                    drawPath(p, color, style = Stroke(width = op.w * k + e, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                }
             }
         }
     }
 }
 
+fun DrawScope.drawGlyph(g: Glyph, topLeft: Offset, size: Float, color: Color, halo: Color = Color.Unspecified) {
+    if (halo != Color.Unspecified) drawOps(g, topLeft, size, halo, 7f)
+    drawOps(g, topLeft, size, color, 0f)
+}
+
 @Composable
-fun GlyphIcon(g: Glyph, dp: Dp, color: Color, modifier: Modifier = Modifier) {
-    Canvas(modifier.size(dp)) { drawGlyph(g, Offset.Zero, this.size.minDimension, color) }
+fun GlyphIcon(g: Glyph, dp: Dp, color: Color, modifier: Modifier = Modifier, halo: Color = Color.Unspecified) {
+    Canvas(modifier.size(dp)) { drawGlyph(g, Offset.Zero, this.size.minDimension, color, halo) }
 }
 
 val G_SOL = Glyph("sol", listOf(

@@ -1,6 +1,18 @@
 package com.gusdlcj.amatl
 
+import android.Manifest
 import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.ContextWrapper
 import android.text.format.DateFormat
@@ -114,6 +126,26 @@ private fun ObWelcome(onStart: () -> Unit, onSkip: () -> Unit) {
 }
 
 @Composable
+private fun rememberNotifRequest(): () -> Unit {
+    val ctx = LocalContext.current
+    var tried by remember { mutableStateOf(false) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    return {
+        val granted = Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (!granted && !tried) {
+            tried = true
+            launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else if (!granted || !NotificationManagerCompat.from(ctx).areNotificationsEnabled()) {
+            ctx.startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+}
+
+@Composable
 private fun PermRow(title: String, desc: String, ok: Boolean, onAsk: () -> Unit) {
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
@@ -131,6 +163,7 @@ private fun PermRow(title: String, desc: String, ok: Boolean, onAsk: () -> Unit)
 private fun ObPermissions() {
     val ctx = LocalContext.current
     val fg = MaterialTheme.colorScheme.onSurface
+    val askN = rememberNotifRequest()
     var files by remember { mutableStateOf(hasStorage(ctx)) }
     var notif by remember { mutableStateOf(NotificationManagerCompat.from(ctx).areNotificationsEnabled()) }
     LaunchedEffect(Unit) {
@@ -144,7 +177,7 @@ private fun ObPermissions() {
         HorizontalDivider(color = fg.copy(alpha = 0.14f))
         PermRow("Acceso a tus archivos", "Para encontrar tus libros EPUB, PDF y CBZ en el teléfono. Nada sale de tu dispositivo.", files) { askStorage(ctx) }
         HorizontalDivider(color = fg.copy(alpha = 0.1f))
-        PermRow("Notificaciones", "Para el recordatorio diario de lectura y el aviso del temporizador.", notif) { askNotif(ctx) }
+        PermRow("Notificaciones", "Para el recordatorio diario de lectura y el aviso del temporizador.", notif) { askN() }
         HorizontalDivider(color = fg.copy(alpha = 0.14f))
     }
 }
@@ -173,6 +206,7 @@ private fun ObLanguage() {
 private fun ObName() {
     val ctx = LocalContext.current
     val sp = remember { ctx.getSharedPreferences("amatl", Context.MODE_PRIVATE) }
+    val focus = LocalFocusManager.current
     var name by remember {
         mutableStateOf((sp.getString("p_name", "Lector") ?: "Lector").let { if (it == "Lector") "" else it })
     }
@@ -188,6 +222,8 @@ private fun ObName() {
                 ed.apply()
             },
             label = { Text("Tu nombre") }, singleLine = true, shape = RoundedCornerShape(6.dp),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -212,6 +248,7 @@ private fun ObReminder() {
     val ctx = LocalContext.current
     val fg = MaterialTheme.colorScheme.onSurface
     val accent = MaterialTheme.colorScheme.primary
+    val askN = rememberNotifRequest()
     var on by remember { mutableStateOf(Reminder.enabled(ctx)) }
     var h by remember { mutableStateOf(Reminder.hour(ctx)) }
     var m by remember { mutableStateOf(Reminder.minute(ctx)) }
@@ -221,7 +258,11 @@ private fun ObReminder() {
     ObPage(G_DIAMANTE, "Un aviso para leer", "Recibe una notificación diaria con una frase que te invite a abrir tu libro.", 110.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Recordarme leer", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            Switch(checked = on, onCheckedChange = { on = it; Reminder.setEnabled(ctx, it); if (it) askNotif(ctx) })
+            Switch(checked = on, onCheckedChange = {
+                on = it
+                Reminder.setEnabled(ctx, it)
+                if (it && !NotificationManagerCompat.from(ctx).areNotificationsEnabled()) askN()
+            })
         }
         if (on) {
             HorizontalDivider(Modifier.padding(top = 8.dp), color = fg.copy(alpha = 0.1f))
@@ -272,6 +313,8 @@ private fun OnboardingDialog(onDone: () -> Unit) {
         onDismissRequest = {},
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = false, dismissOnClickOutside = false)
     ) {
+        val focus = LocalFocusManager.current
+        LaunchedEffect(page) { focus.clearFocus() }
         BackHandler(enabled = page > 0) { go(page - 1) }
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
