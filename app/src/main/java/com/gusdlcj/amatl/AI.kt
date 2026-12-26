@@ -115,7 +115,7 @@ object AI {
             val k = key(c, p)
             if (k.isBlank()) throw Exception("Falta la clave de API")
             val safe = safe(c)
-            val prompt = "Escribe en español una sinopsis breve (" + (if (safe) "2 a 3" else "3 a 5") +
+            val prompt = "Escribe en " + Lang.aiName + " una sinopsis breve (" + (if (safe) "2 a 3" else "3 a 5") +
                 " frases, sin spoilers) del libro \"" + b.title + "\"" +
                 (if (b.author.isNotBlank()) " de " + b.author else "") +
                 ". Si no lo reconoces con seguridad, básate solo en este fragmento y no inventes datos. Responde solo con la sinopsis.\n\nFragmento:\n" +

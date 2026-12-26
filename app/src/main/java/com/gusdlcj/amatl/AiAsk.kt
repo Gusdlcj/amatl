@@ -28,7 +28,7 @@ object AI2 {
         val k = AI.key(c, p)
         if (k.isBlank()) throw Exception("Falta la clave de API")
         val m = resolveModel(c, p)
-        val sysT = AI.sys(c) + " Responde siempre en español, sin disculpas ni avisos sobre falta de información."
+        val sysT = AI.sys(c) + " Responde siempre en " + Lang.aiName + ", sin disculpas ni avisos sobre falta de información."
         try {
             val r: Triple<String, Long, Long> = when (p.id) {
                 "gemini" -> {
@@ -81,7 +81,7 @@ object AI2 {
 
     fun describe(c: Context, b: Book): Result<String> = try {
         val ex = AI.excerpt(c, b).take(if (AI.safe(c)) 500 else 2000)
-        val prompt = "Escribe en español una sinopsis de 3 a 4 frases, sin spoilers, del libro " + who(b) +
+        val prompt = "Escribe en " + Lang.aiName + " una sinopsis de 3 a 4 frases, sin spoilers, del libro " + who(b) +
             ". Usa lo que sabes del libro. Si no estás seguro de cuál es, describe con cautela lo que sugieren el título y el autor, sin inventar personajes ni hechos. Nunca menciones fragmentos, registros ni falta de información. Responde solo con la sinopsis." +
             (if (ex.isNotBlank()) "\n\nContexto opcional, inicio del libro:\n" + ex else "")
         val out = call(c, prompt, 2048)
