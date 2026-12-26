@@ -25,7 +25,8 @@ import kotlin.math.min
 import kotlin.math.sqrt
 import kotlin.random.Random
 
-val CHARS = listOf("A", "M", "A", "T", "L", "¶", "§", "&", "@", "#", "*", "†", "¿", "«", "»", "~", "%", "?", "e", "ñ")
+val CHARS = listOf("A", "M", "A", "T", "L", "¶", "§", "&", "@", "#", "*", "†", "¿")
+private const val GLYPH_N = 7
 private const val GRAV = 1100f
 
 class CharSim(val n: Int, val r: Float) {
@@ -114,7 +115,9 @@ fun PhysicsChars(modifier: Modifier) {
     val accent = MaterialTheme.colorScheme.primary
     val fg = MaterialTheme.colorScheme.onSurface
     val reduce = remember { reducedMotion(ctx) }
-    val sim = remember { CharSim(CHARS.size, 27f * density) }
+    val sim = remember { CharSim(CHARS.size + GLYPH_N, 27f * density) }
+    val picks = remember { ALL_GLYPHS.shuffled().take(GLYPH_N) }
+    val glyphColor = fg.copy(alpha = 0.5f)
     val g = remember { floatArrayOf(0f, 1f) }
     var tick by remember { mutableStateOf(0L) }
     val measurer = rememberTextMeasurer()
@@ -180,12 +183,17 @@ fun PhysicsChars(modifier: Modifier) {
         }
     ) {
         @Suppress("UNUSED_VARIABLE") val redraw = tick
-        for (i in layouts.indices) {
-            val lay = layouts[i]
+        val gs = 44.dp.toPx()
+        for (i in 0 until sim.n) {
             val cx = sim.px[i]
             val cy = sim.py[i]
             rotate(sim.ang[i] * 57.29578f, Offset(cx, cy)) {
-                drawText(lay, topLeft = Offset(cx - lay.size.width / 2f, cy - lay.size.height / 2f))
+                if (i < layouts.size) {
+                    val lay = layouts[i]
+                    drawText(lay, topLeft = Offset(cx - lay.size.width / 2f, cy - lay.size.height / 2f))
+                } else {
+                    drawGlyph(picks[i - layouts.size], Offset(cx - gs / 2f, cy - gs / 2f), gs, glyphColor)
+                }
             }
         }
     }

@@ -85,5 +85,6 @@ fun HomeScreen(
         Spacer(Modifier.height(48.dp))
     }
     if (timerOpen) TimerHome { timerOpen = false }
+    OnboardingHost()
     TimerDialogs(TIMER)
 }

@@ -35,6 +35,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.random.Random
+
+private val SHELF_SESSION = Random.nextInt()
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -82,6 +85,7 @@ fun LibraryTab(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, on
     }
     val sorted = if (byTitle) list.sortedBy { it.title.lowercase() } else list.reversed()
     val board = fg.copy(alpha = 0.7f)
+    val deco = fg.copy(alpha = 0.5f)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 48.dp)) {
         item {
             Column {
@@ -117,13 +121,31 @@ fun LibraryTab(books: List<Book>, onScan: () -> Unit, onOpen: (Book) -> Unit, on
             }
         }
         items(sorted.chunked(3), key = { it.first().id }) { row ->
+            val seed = row.first().id.hashCode() * 31 + SHELF_SESSION
+            val pick = remember(seed, row.size) {
+                val rnd = Random(seed)
+                val slot = rnd.nextInt(row.size + 1)
+                slot to ALL_GLYPHS[rnd.nextInt(ALL_GLYPHS.size)]
+            }
             Column(Modifier.fillMaxWidth().padding(top = 26.dp)) {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Bottom
+                    horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom
                 ) {
-                    row.forEach { b -> ShelfBook(b, Modifier.weight(1f), { onOpen(b) }) { toDelete = b } }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    var bi = 0
+                    for (pos in 0..3) {
+                        if (pos == pick.first) {
+                            Box(Modifier.weight(0.45f).padding(bottom = 3.dp), contentAlignment = Alignment.BottomCenter) {
+                                GlyphIcon(pick.second, 34.dp, deco)
+                            }
+                        } else if (bi < row.size) {
+                            val b = row[bi]
+                            bi += 1
+                            ShelfBook(b, Modifier.weight(1f), { onOpen(b) }) { toDelete = b }
+                        } else {
+                            Spacer(Modifier.weight(1f))
+                        }
+                    }
                 }
                 Box(Modifier.fillMaxWidth().height(7.dp).background(board))
             }
