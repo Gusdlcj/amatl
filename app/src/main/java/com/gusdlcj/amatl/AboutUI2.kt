@@ -33,7 +33,7 @@ fun AboutScreen2(onBack: () -> Unit, onIdentity: () -> Unit) {
         "Reconocimiento de texto en PDF: ML Kit de Google.",
         "Fotografía del papel amate: Hilos en Nogada, Pahuatlán, Puebla.",
         "Definiciones: Wikcionario y Reader Dict.",
-        &,
+        "Bibliotecas: Jetpack Compose y AndroidX (Apache 2.0).",
         "Descripciones con IA (opcional): Google Gemini, con tu propia clave.",
         "Símbolos de la estantería y del temporizador: dibujados para Amatl."
     )
