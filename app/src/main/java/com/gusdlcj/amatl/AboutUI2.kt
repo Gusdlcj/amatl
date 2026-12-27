@@ -31,7 +31,6 @@ fun AboutScreen2(onBack: () -> Unit, onIdentity: () -> Unit) {
         "Literata y DM Sans: tipografías con licencia SIL OFL.",
         "Roboto Slab: tipografía de Google Fonts.",
         "Reconocimiento de texto en PDF: ML Kit de Google.",
-        "Fotografía del papel amate: Hilos en Nogada, Pahuatlán, Puebla.",
         "Definiciones: Wikcionario y Reader Dict.",
         "Bibliotecas: Jetpack Compose y AndroidX (Apache 2.0).",
         "Descripciones con IA (opcional): Google Gemini, con tu propia clave.",

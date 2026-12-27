@@ -93,7 +93,6 @@ Los reportes de errores y las sugerencias son bienvenidos en [Issues](https://gi
 - Reconocimiento de texto: ML Kit de Google.
 - Definiciones: Wikcionario y Reader Dict.
 - Bibliotecas: Jetpack Compose y AndroidX (Apache 2.0).
-- Fotografía del papel amate: Hilos en Nogada, Pahuatlán, Puebla.
 - Los símbolos de la estantería y del temporizador están dibujados para Amatl.
 
 ---
