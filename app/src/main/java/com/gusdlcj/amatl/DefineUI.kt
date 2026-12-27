@@ -67,7 +67,7 @@ fun DefineSheet(text: String, onClose: () -> Unit) {
                     Text("No se encontró esta palabra.", style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        if (nDicts == 0 && !online) "No tienes diccionarios. Importa uno o activa Wikcionario en Preferencias, Diccionario."
+                        if (nDicts == 0 && !online) "No tienes diccionarios. Importa uno o activa Wikcionario en Ajustes, Diccionario."
                         else "Revisa la ortografía o prueba con otra forma de la palabra.",
                         color = fg.copy(alpha = 0.7f)
                     )

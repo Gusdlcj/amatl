@@ -55,24 +55,6 @@ fun SettingItem(icon: ImageVector, tint: Color, title: String, subtitle: String,
     }
 }
 
-@Composable
-fun SettingsScreen(onBack: () -> Unit, go: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        BigHeader("Ajustes", onBack)
-        Spacer(Modifier.height(8.dp))
-        SettingItem(Icons.Outlined.Palette, Color(0xFFD6336C), "Apariencia",
-            "Tema, modo AMOLED e icono de la app.") { go("appearance") }
-        SettingItem(Icons.Outlined.AutoStories, Color(0xFF3B6FD4), "Libros y lectura",
-            "Fuente, interlineado y márgenes. (Próximamente)")
-        SettingItem(Icons.Outlined.AutoAwesome, Color(0xFF1B8A8F), "Diccionario con IA",
-            "Define palabras al mantenerlas pulsadas. (Próximamente)")
-        SettingItem(Icons.Outlined.Timer, Color(0xFFE08A1E), "Temporizador",
-            "Sesiones de lectura y rachas. (Próximamente)")
-        SettingItem(Icons.Outlined.Info, Color(0xFF2E9E5B), "Acerca de",
-            "Amatl 0.1.0, toca para más info.") { go("about") }
-        Spacer(Modifier.height(24.dp))
-    }
-}
 
 @Composable
 fun FlatRow(icon: ImageVector, title: String, subtitle: String = "", trailing: @Composable () -> Unit) {

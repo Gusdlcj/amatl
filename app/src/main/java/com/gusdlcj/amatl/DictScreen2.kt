@@ -21,47 +21,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-@Composable
-fun DictCatalogSection(ver: Int, onChanged: () -> Unit) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val fg = MaterialTheme.colorScheme.onSurface
-    val accent = MaterialTheme.colorScheme.primary
-    var items by remember { mutableStateOf<List<DictItem>?>(null) }
-    var err by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(setOf<String>()) }
-    var msg by remember { mutableStateOf("") }
-    LaunchedEffect(Unit) {
-        try { items = withContext(Dispatchers.IO) { DictNet.catalog() } }
-        catch (e: Exception) { items = emptyList(); err = "No se pudo cargar la lista. Revisa tu internet o usa la importación manual." }
-    }
-    EdSection("Descargar desde Amatl")
-    HorizontalDivider(color = fg.copy(alpha = 0.14f))
-    val l = items
-    if (l == null) SkeletonList(3)
-    else if (l.isEmpty()) Text(if (err.isNotEmpty()) err else "No hay diccionarios disponibles.", Modifier.padding(20.dp), color = fg.copy(alpha = 0.65f))
-    else l.forEach { d ->
-        val done = remember(ver, busy) { File(Dict.root(ctx), d.name).exists() }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(d.title, style = MaterialTheme.typography.titleSmall)
-                if (d.size > 0L) Text("%.1f MB".format(d.size / 1048576.0), style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.6f))
-            }
-            if (done) Icon(Icons.Outlined.Check, "Instalado", tint = accent)
-            else if (d.name in busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = accent)
-            else IconButton(onClick = {
-                busy = busy + d.name
-                scope.launch {
-                    msg = withContext(Dispatchers.IO) { DictNet.install(ctx, d) }
-                    busy = busy - d.name
-                    onChanged()
-                }
-            }) { Icon(Icons.Outlined.Download, "Descargar", tint = fg) }
-        }
-        HorizontalDivider(color = fg.copy(alpha = 0.1f))
-    }
-    if (msg.isNotEmpty()) Text(msg, Modifier.padding(horizontal = 20.dp, vertical = 10.dp), color = accent)
-}
 
 @Composable
 fun DictScreen2(onBack: () -> Unit) {

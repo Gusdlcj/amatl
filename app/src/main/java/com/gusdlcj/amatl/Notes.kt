@@ -51,16 +51,6 @@ fun openNote(c: Context, b: Book, n: Note) {
     e.apply()
 }
 
-fun newPdfNote(c: Context, b: Book, page: Int, rect: String, color: String, crop: Bitmap?): Note {
-    val id = UUID.randomUUID().toString()
-    if (crop != null) {
-        try {
-            val d = File(c.filesDir, "hl").apply { mkdirs() }
-            File(d, "$id.jpg").outputStream().use { crop.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-        } catch (e: Exception) { }
-    }
-    return Note(id, b.id, b.title, 0, 0, 0, 0f, "", color, "", System.currentTimeMillis(), page, rect)
-}
 
 object Notes {
     private fun f(c: Context) = File(c.filesDir, "notes.json")

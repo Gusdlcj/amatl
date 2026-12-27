@@ -5,9 +5,9 @@ Abrir ajustes de notificaciones	Open notification settings
 Acerca de	About
 Actividad reciente	Recent activity
 Adelante 10	Forward 10
-Agrega tu clave de IA en Preferencias, Inteligencia artificial, para generar la descripción de este libro.	Add your AI key in Settings, Artificial intelligence, to generate this book's description.
+Agrega tu clave de IA en Ajustes, Inteligencia artificial, para generar la descripción de este libro.	Add your AI key in Settings, Artificial intelligence, to generate this book's description.
 Agrega tu clave en Ajustes, Inteligencia artificial, para ver la descripción y las recomendaciones.	Add your key in Settings, Artificial intelligence, to see the description and recommendations.
-Agrega tu clave en Preferencias, Inteligencia artificial, para ver la descripción y las recomendaciones.	Add your key in Settings, Artificial intelligence, to see the description and recommendations.
+Agrega tu clave en Ajustes, Inteligencia artificial, para ver la descripción y las recomendaciones.	Add your key in Settings, Artificial intelligence, to see the description and recommendations.
 Agrega tu primer libro a la biblioteca.	Add your first book to the library.
 Agrega tu primer libro	Add your first book
 Agregar libros	Add books
@@ -15,8 +15,8 @@ Agregar nota	Add note
 Ahora no	Not now
 Ajustes de lectura	Reading settings
 Al generar la descripción de un EPUB, Amatl envía a Gemini el título, el autor y un fragmento del comienzo del libro. Con el modo activado el fragmento es corto (unas 500 letras); desactivado, más largo (unas 2.000). Con PDF y CBZ, y en las recomendaciones, solo se envían título y autor.\n\nMenos texto significa menos tokens y respuestas más rápidas. No es una protección de privacidad: lo que se envía llega igualmente a Google y se rige por sus condiciones.	When generating the description of an EPUB, Amatl sends Gemini the title, the author and an excerpt from the beginning of the book. With the mode on, the excerpt is short (about 500 characters); off, longer (about 2,000). With PDF and CBZ, and for recommendations, only title and author are sent.\n\nLess text means fewer tokens and faster answers. It is not a privacy protection: what is sent still reaches Google and is governed by its terms.
-Amatl 0.1.0, autor y código abierto	Amatl 0.1.0, author and open source
-Amatl 0.1.0, toca para más info.	Amatl 0.1.0, tap for more info.
+Amatl 1.0.0, autor y código abierto	Amatl 1.0.0, author and open source
+Amatl 1.0.0, toca para más info.	Amatl 1.0.0, tap for more info.
 Amatl detecta el mejor modelo disponible en tu cuenta.	Amatl detects the best model available on your account.
 Amatl es gratis, de código abierto y sin anuncios. Si te ayuda a leer, una estrella en GitHub me alegra el día.	Amatl is free, open source and ad-free. If it helps you read, a star on GitHub makes my day.
 Amatl es una palabra de origen náhuatl relacionada con el papel. Su historia está vinculada con una de las tradiciones más antiguas de Mesoamérica: la elaboración artesanal del papel amate.	Amatl is a word of Nahuatl origin related to paper. Its history is tied to one of the oldest traditions of Mesoamerica: the handmade production of amate paper.
@@ -312,7 +312,7 @@ No se pudo cargar la lista. Revisa tu internet o usa la importación manual.	The
 No se pudo cifrar la clave en este teléfono, así que no se guardó.	The key could not be encrypted on this phone, so it was not saved.
 No se pudo generar la descripción.	The description could not be generated.
 No se pudo iniciar el motor de voz.	The speech engine could not be started.
-No tienes diccionarios. Importa uno o activa Wikcionario en Preferencias, Diccionario.	You have no dictionaries. Import one or turn on Wiktionary in Settings, Dictionary.
+No tienes diccionarios. Importa uno o activa Wikcionario en Ajustes, Diccionario.	You have no dictionaries. Import one or turn on Wiktionary in Settings, Dictionary.
 No volver a mostrar	Don't show again
 Nombre de carpeta	Folder name
 Notificar al terminar	Notify when finished
@@ -441,7 +441,7 @@ Una hora	One hour
 Una página hoy es una página menos mañana.	One page today is one page less tomorrow.
 Usar este modelo	Use this model
 Usar fondo negro puro para temas oscuros	Use pure black background for dark themes
-VERSIÓN 0.1.0 · CÓDIGO ABIERTO	VERSION 0.1.0 · OPEN SOURCE
+VERSIÓN 1.0.0 · CÓDIGO ABIERTO	VERSION 1.0.0 · OPEN SOURCE
 Ve al sitio con el botón de abajo.	Go to the site with the button below.
 Ver el código y dar una estrella	View the code and give a star
 Ver menos	See less
@@ -449,7 +449,7 @@ Ver mi GitHub	View my GitHub
 Ver mi perfil de GitHub	View my GitHub profile
 Ver todo	See all
 Ver todos	See all
-Versión 0.1.0	Version 0.1.0
+Versión 1.0.0	Version 1.0.0
 Vista previa	Preview
 Zona subrayada	Highlighted area
 aún sin detectar	not detected yet

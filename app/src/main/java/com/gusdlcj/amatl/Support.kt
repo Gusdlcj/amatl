@@ -19,7 +19,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-const val COFFEE_URL = ""
 
 @Composable
 fun SupportScreen(onBack: () -> Unit) {

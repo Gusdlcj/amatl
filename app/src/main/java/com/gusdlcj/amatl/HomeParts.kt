@@ -59,42 +59,6 @@ fun HStreak(streak: Int, days: List<Triple<Char, Boolean, Boolean>>) {
     }
 }
 
-@Composable
-fun HReading(b: Book, prog: Float, onOpen: () -> Unit) {
-    val fg = MaterialTheme.colorScheme.onSurface
-    val accent = MaterialTheme.colorScheme.primary
-    val p by animateFloatAsState(prog.coerceIn(0f, 1f), tween(400), label = "hp")
-    val action = when {
-        prog > 0.95f -> "Leer de nuevo"
-        prog < 0.01f -> "Comenzar a leer"
-        else -> "Continuar · " + (prog * 100).toInt() + "%"
-    }
-    Row(
-        Modifier.fillMaxWidth().clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
-    ) {
-        Cover2(b, Modifier.width(88.dp).height(132.dp))
-        Spacer(Modifier.width(18.dp))
-        Column(Modifier.weight(1f).height(132.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Column {
-                Text(b.title, fontFamily = Literata, fontSize = 20.sp, lineHeight = 26.sp, maxLines = 3,
-                    overflow = TextOverflow.Ellipsis, color = fg)
-                if (b.author.isNotBlank()) {
-                    Text(b.author, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyMedium, color = fg.copy(alpha = 0.65f))
-                }
-            }
-            Column {
-                Box(Modifier.fillMaxWidth().height(3.dp).background(fg.copy(alpha = 0.15f))) {
-                    Box(Modifier.fillMaxWidth(p).fillMaxHeight().background(accent))
-                }
-                Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(action, Modifier.weight(1f), color = accent, style = MaterialTheme.typography.labelLarge)
-                    Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(18.dp), tint = accent)
-                }
-            }
-        }
-    }
-}
 
 @Composable
 fun HContinue(items: List<Pair<Book, Float>>, onOpen: (Book) -> Unit) {

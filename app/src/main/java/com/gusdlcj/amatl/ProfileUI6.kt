@@ -41,21 +41,6 @@ fun SectionAction(title: String, action: String, onClick: () -> Unit) {
     }
 }
 
-@Composable
-fun ProfStats(books: Int, total: Long, streak: Int, notes: Int) {
-    val fg = MaterialTheme.colorScheme.onSurface
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp)) {
-        listOf(
-            books.toString() to "LIBROS", fmtTime(total) to "LEÍDO",
-            streak.toString() to (if (streak == 1) "DÍA" else "DÍAS"), notes.toString() to "NOTAS"
-        ).forEach { (v, l) ->
-            Column(Modifier.weight(1f)) {
-                Text(v, fontFamily = Literata, fontSize = 20.sp, color = fg, maxLines = 1)
-                Text(l, style = MaterialTheme.typography.labelSmall, letterSpacing = 1.sp, color = fg.copy(alpha = 0.6f))
-            }
-        }
-    }
-}
 
 @Composable
 fun ProfGoal(today: Long, goal: Int) {
@@ -74,27 +59,6 @@ fun ProfGoal(today: Long, goal: Int) {
     }
 }
 
-@Composable
-fun ProfChart(months: LongArray, cur: Int) {
-    val fg = MaterialTheme.colorScheme.onSurface
-    val accent = MaterialTheme.colorScheme.primary
-    val mx = maxOf(months.max(), 1L)
-    Row(
-        Modifier.fillMaxWidth().height(96.dp).padding(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom
-    ) {
-        months.forEachIndexed { i, v ->
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    Modifier.fillMaxWidth().height((64f * v / mx).coerceAtLeast(3f).dp).clip(RoundedCornerShape(1.dp))
-                        .background(if (i == cur) accent else if (v > 0L) accent.copy(alpha = 0.45f) else fg.copy(alpha = 0.12f))
-                )
-                Spacer(Modifier.height(6.dp))
-                Text("EFMAMJJASOND"[i].toString(), style = MaterialTheme.typography.labelSmall, color = fg.copy(alpha = 0.6f))
-            }
-        }
-    }
-}
 
 @Composable
 fun ProfileScreen6(books: List<Book>, onBack: () -> Unit, onEdit: () -> Unit, onMedals: () -> Unit, onHistory: () -> Unit) {

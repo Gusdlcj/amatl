@@ -41,7 +41,7 @@ fun AboutScreen2(onBack: () -> Unit, onIdentity: () -> Unit) {
             Text("Amatl.", Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onIdentity), fontFamily = Literata, fontSize = 44.sp, color = fg)
             Text("Toca el nombre para conocer su historia", Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.55f))
             Text("Lee con calma. Subraya lo que importa.", Modifier.padding(top = 6.dp), color = fg.copy(alpha = 0.75f))
-            Text("VERSIÓN 0.1.0 · CÓDIGO ABIERTO", Modifier.padding(top = 14.dp),
+            Text("VERSIÓN 1.0.0 · CÓDIGO ABIERTO", Modifier.padding(top = 14.dp),
                 style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp, color = accent)
         }
         HorizontalDivider(color = fg.copy(alpha = 0.14f))

@@ -49,40 +49,6 @@ private fun TAction(label: String, icon: ImageVector, fg: Color, onClick: () -> 
     }
 }
 
-@Composable
-private fun TEditDialogOld(init: Int, presets: List<Int>, onOk: (Int) -> Unit, onCancel: () -> Unit) {
-    val fg = MaterialTheme.colorScheme.onSurface
-    val shape = RoundedCornerShape(6.dp)
-    var txt by remember { mutableStateOf(init.toString()) }
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text("Duración") },
-        text = {
-            Column {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    presets.forEach { p ->
-                        Text(
-                            p.toString() + " min",
-                            Modifier.clip(shape).border(1.dp, fg.copy(alpha = 0.3f), shape)
-                                .clickable { txt = p.toString() }.padding(horizontal = 12.dp, vertical = 8.dp),
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                    }
-                }
-                OutlinedTextField(
-                    value = txt, onValueChange = { txt = it.filter { c -> c.isDigit() }.take(3) },
-                    label = { Text("Minutos (1 a 600)") }, singleLine = true, shape = shape,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { val v = txt.toIntOrNull(); if (v != null && v in 1..600) onOk(v) }) { Text("Aceptar") }
-        },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancelar") } }
-    )
-}
 
 @Composable
 fun TimerHome(onClose: () -> Unit) {

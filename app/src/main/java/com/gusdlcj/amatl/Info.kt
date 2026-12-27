@@ -98,7 +98,7 @@ fun InfoSheet(b: Book, onClose: () -> Unit) {
                         Spacer(Modifier.width(12.dp))
                         Text("Generando con IA...")
                     }
-                    !hasKey -> Text("Agrega tu clave en Preferencias, Inteligencia artificial, para ver la descripción y las recomendaciones.",
+                    !hasKey -> Text("Agrega tu clave en Ajustes, Inteligencia artificial, para ver la descripción y las recomendaciones.",
                         color = fg.copy(alpha = 0.7f))
                     else -> Text("No se pudo generar la descripción.", color = fg.copy(alpha = 0.7f))
                 }
