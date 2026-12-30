@@ -59,6 +59,26 @@ El nombre viene del náhuatl: *amatl* es el papel, y también el papel amate, un
 2. Ábrelo en tu teléfono y permite instalar aplicaciones de esta fuente cuando Android lo pida.
 3. Requiere Android 8.0 o superior.
 
+### Verificar la descarga
+
+Cada versión incluye un archivo `.sha256`. Para comprobar que el APK no cambió:
+
+~~~
+sha256sum -c amatl-1.0.0.apk.sha256
+~~~
+
+Todas las versiones se firman con la misma llave. Su huella SHA-256 es:
+
+~~~
+DE:55:F6:F4:03:EE:21:99:E7:84:68:96:F6:62:71:68:7D:78:33:A7:7F:50:29:E3:D5:07:56:70:10:D4:E0:8C
+~~~
+
+Puedes compararla con la del APK: `keytool -printcert -jarfile amatl-1.0.0.apk`.
+
+### Actualizaciones con Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) instala y actualiza aplicaciones directamente desde los Releases de GitHub. Para usarlo con Amatl: abre Obtainium, toca «Agregar aplicación», pega `https://github.com/Gusdlcj/amatl` y confirma. Te avisará cuando haya una versión nueva.
+
 ## Compilar
 
 Necesitas JDK 17 y el SDK de Android (API 34).
@@ -81,6 +101,7 @@ Google exigirá que las apps instaladas en dispositivos Android certificados pro
 - Lista de marcadores.
 - Editar el título de un libro.
 - Lectura en voz alta con resaltado en PDF.
+- Versión para F-Droid (requiere reemplazar ML Kit, una librería propietaria).
 
 ## Contribuir
 
@@ -108,6 +129,8 @@ Los reportes de errores y las sugerencias son bienvenidos en [Issues](https://gi
 **Privacy:** no servers, accounts, ads or analytics. Your books, notes and stats stay on your phone. The optional AI key is stored encrypted with Android Keystore, and requests go straight from your phone to Google.
 
 **Install:** download the APK from [Releases](https://github.com/Gusdlcj/amatl/releases). Requires Android 8.0+.
+
+**Verify and update:** every release includes a `.sha256` file (`sha256sum -c amatl-1.0.0.apk.sha256`). All releases are signed with the same key, whose SHA-256 fingerprint is `DE:55:F6:F4:03:EE:21:99:E7:84:68:96:F6:62:71:68:7D:78:33:A7:7F:50:29:E3:D5:07:56:70:10:D4:E0:8C`. You can also install and update Amatl with [Obtainium](https://github.com/ImranR98/Obtainium) by adding `https://github.com/Gusdlcj/amatl`.
 
 **Build:** JDK 17 and Android SDK 34, then `gradle assembleDebug`.
 
