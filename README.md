@@ -73,7 +73,7 @@ Todas las versiones se firman con la misma llave. Su huella SHA-256 es:
 DE:55:F6:F4:03:EE:21:99:E7:84:68:96:F6:62:71:68:7D:78:33:A7:7F:50:29:E3:D5:07:56:70:10:D4:E0:8C
 ~~~
 
-Puedes compararla con la del APK: `keytool -printcert -jarfile amatl-1.0.0.apk`.
+Puedes compararla con la del APK: `apksigner verify --print-certs amatl-1.0.0.apk` (viene con las herramientas de compilación de Android; muestra la huella en minúsculas y sin dos puntos).
 
 ### Actualizaciones con Obtainium
 
