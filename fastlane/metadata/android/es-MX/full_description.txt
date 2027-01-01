@@ -1,0 +1,24 @@
+Amatl es un lector de libros para Android, libre, sin anuncios y sin cuentas. Está pensado para leer con calma: una biblioteca personal, un lector limpio y las herramientas justas para subrayar, anotar y mantener el hábito.
+
+<b>Biblioteca</b>
+Importa tus libros EPUB, PDF y CBZ y colócalos en tu propia estantería, con búsqueda, filtros y orden.
+
+<b>Lector</b>
+Ajusta tipografía, tamaño, interlineado, márgenes y alineación. Temas claro, crema, sepia, oscuro y AMOLED. Lectura en voz alta en EPUB.
+
+<b>Subrayados y notas</b>
+Subraya en varios colores y escribe notas mientras lees.
+
+<b>Diccionario</b>
+Wikcionario en línea y diccionarios StarDict sin conexión.
+
+<b>Hábito de lectura</b>
+Racha, meta diaria, historial, medallas, temporizador de sesiones y un recordatorio diario con una frase.
+
+<b>IA opcional</b>
+Descripciones y recomendaciones de tus libros con Google Gemini, usando tu propia clave. Está desactivada hasta que agregues una.
+
+<b>Privacidad</b>
+Sin servidores propios, cuentas, anuncios ni analíticas. Tus libros, notas y estadísticas se quedan en tu teléfono.
+
+Disponible en español e inglés. Código abierto bajo licencia MIT.
