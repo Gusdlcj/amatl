@@ -48,6 +48,8 @@ El nombre viene del náhuatl: *amatl* es el papel, y también el papel amate, un
 
 ## Privacidad
 
+Consulta la [política de privacidad completa](PRIVACY.md).
+
 - Amatl **no tiene servidores, cuentas, anuncios ni analíticas**. Tus libros, notas y estadísticas se guardan solo en tu teléfono.
 - La **IA es opcional**. Si agregas una clave de Gemini, se guarda cifrada con Android Keystore y las consultas salen directamente del teléfono a Google. Se envían el título, el autor y un fragmento corto del libro. El «modo token seguro» envía un fragmento más corto.
 - El **diccionario en línea** consulta Wikcionario con la palabra que buscas.
